@@ -3,7 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/imparexa/Jasper-Shaders/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/imparexa/Jasper-Shaders?label=Release&amp;color=bc53a3&amp;logo=github"></a>
+<!-- release-badge:start -->
+  <a href="https://modrinth.com/shader/jasper-shaders/version/aEBSCaNy"><img alt="Latest Modrinth release" src="https://img.shields.io/badge/Release-v1.6.0-bc53a3?logo=github"></a>
+<!-- release-badge:end -->
   <a href="https://modrinth.com/shader/jasper-shaders/versions"><img alt="Modrinth downloads" src="https://img.shields.io/modrinth/dt/8gcPgAgn?label=Downloads&amp;color=178556&amp;logo=modrinth&amp;logoColor=white"></a>
   <a href="https://modrinth.com/shader/jasper-shaders/versions"><img alt="Supported Minecraft versions" src="https://img.shields.io/modrinth/game-versions/8gcPgAgn?label=Minecraft&amp;color=557e40"></a>
   <a href="https://discord.gg/csYfeBDNfJ"><img alt="Jasper Shaders Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FcsYfeBDNfJ%3Fwith_counts%3Dtrue&amp;query=%24.guild.name&amp;label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2"></a>
@@ -29,7 +31,17 @@
 
 ## Download Jasper Shaders 1.6.0
 
-Version 1.6.0 introduced reflections on ice, gentle plant movement and smoother edges with temporal supersampling. [Read the release notes](https://github.com/imparexa/Jasper-Shaders/releases/tag/v1.6.0).
+<!-- release-notes:start -->
+Jasper Shaders 1.6.0 for Iris on Windows.
+
+Added:
+
+- Upgraded anti aliasing system \(temporal supersampling\)
+- Subtle leaf and plant sway
+- Reflection to all ice related blocks
+
+[Read the release notes](https://modrinth.com/shader/jasper-shaders/version/aEBSCaNy).
+<!-- release-notes:end -->
 
 | Edition | What to expect | Download |
 | --- | --- | --- |

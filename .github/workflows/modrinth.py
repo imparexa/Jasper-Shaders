@@ -1,4 +1,5 @@
 """Refresh published edition links without changing source versions."""
+import html
 import json
 import re
 from pathlib import Path
@@ -13,7 +14,35 @@ def number(value):
     return tuple(map(int, value.split(".")))
 
 
+def notes_block(item):
+    # Keep paragraphs and bullets, without embedding remote HTML or images.
+    lines = []
+    for line in (item.get("changelog") or "").strip().splitlines():
+        line = line.strip()
+        bullet = line.startswith(("- ", "* ", "+ "))
+        value = html.escape(line[2:] if bullet else line, quote=False)
+        value = re.sub(r"([\\\x60*_{}\[\]()#+!|~-])", r"\\\1", value)
+        lines.append(("- " if bullet else "") + value)
+    link = f"[Read the release notes]({BASE}{item['id']})."
+    return "\n\n".join(filter(None, ["\n".join(lines), link]))
+
+
+def replace_block(text, key, content):
+    start, end = f"<!-- {key}:start -->", f"<!-- {key}:end -->"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError(f"Check README markers for {key}")
+    before, rest = text.split(start)
+    _, after = rest.split(end)
+    return before + start + "\n" + content + "\n" + end + after
+
+
+def release_order(pair):
+    version, item = pair
+    return number(version), item["date_published"], item["id"]
+
+
 def update(text, versions):
+    original = text
     latest = {}
     for item in versions:
         if (item["project_id"] != PROJECT or item["status"] != "listed"
@@ -32,30 +61,29 @@ def update(text, versions):
         else:
             continue
         version = match.group()
-        if edition not in latest or number(version) > number(latest[edition][0]):
-            latest[edition] = (version, BASE + item["id"])
+        if edition not in latest or release_order((version, item)) > release_order(latest[edition]):
+            latest[edition] = (version, item)
 
     heading = "## Download Jasper Shaders "
     current = re.search(heading + f"({VERSION})", text)[1]
-    changes = []
-    for edition, (version, url) in latest.items():
+    for edition, (version, item) in latest.items():
+        url = BASE + item["id"]
         link = re.search(rf"\[{edition} v({VERSION}) ↗\]\([^)]+\)", text)
         if not link:
             raise ValueError(f"Missing download link for {edition}")
         if number(version) > number(link[1]):
             text = text.replace(link[0], f"[{edition} v{version} ↗]({url})")
-            changes.append((number(version), edition, version, url))
-    if not changes:
-        return text, ""
-    _, edition, version, url = max(changes)
-    if number(version) > number(current):
-        text = text.replace(heading + current, heading + version)
-        text, count = re.subn(r"\[Read the release notes\]\([^)]+\)",
-                              f"[Read the release notes]({url})", text)
-        if count != 1:
-            raise ValueError("Check the release notes link")
-        return text, version
-    return text, current
+    if not latest:
+        return original, ""
+    version, item = max(latest.values(), key=release_order)
+    if number(version) >= number(current):
+        text = text.replace(heading + current, heading + version, 1)
+        badge = (f'  <a href="{BASE}{item["id"]}"><img alt="Latest Modrinth release" '
+                 f'src="https://img.shields.io/badge/Release-v{version}-bc53a3?logo=github"></a>')
+        text = replace_block(text, "release-badge", badge)
+        text = replace_block(text, "release-notes", notes_block(item))
+        current = version
+    return text, current if text != original else ""
 
 
 def refresh_labels(version):
