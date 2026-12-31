@@ -4,9 +4,9 @@
 
 ## Scope and preservation
 
-The three supplied archives were extracted and compared by output path, SHA-256 content, and line similarity. No similarly named file was substituted based on its name. All original files—including resources, licenses, documentation, settings, presets and legacy tools—are reconstructed.
+The three original archives were extracted and compared by output path, SHA-256 content, and line similarity. No similarly named file was substituted based on its name. All original files—including resources, licenses, documentation, settings, presets and legacy tools—are reconstructed.
 
-| Input | Release label requested | Files | Uncompressed bytes |
+| Input | Target release | Files | Uncompressed bytes |
 | --- | --- | ---: | ---: |
 | Jasper-shaders-v1.5.3(2).zip | Iris 1.5.3 | 319 | 541,393 |
 | Jasper-shaders-v1.4-OptiFine-Edition.zip | OptiFine 1.5 | 246 | 443,942 |
@@ -34,12 +34,12 @@ The template system shares exact common sections, not guessed semantic equivalen
 ## Validation results
 
 - Release-mode checksum regeneration and running from a different working directory with spaces passed. Original upload hashes remain unchanged.
-- Every one of the 763 output file instances matches the corresponding uploaded file byte-for-byte. ZIP metadata/compression differs; archive-byte identity is not claimed.
+- Every one of the 763 output file instances matches the corresponding original file byte-for-byte. ZIP metadata/compression differs; archive-byte identity is not claimed.
 - All ZIPs pass CRC and exact read-back checks. No duplicate names, case collisions, unsafe paths or unexpected parent folder.
 - Required dimension entry points, fragment/vertex partners, includes, cycles, conditional nesting, texture and configured-program references, profile option names and platform capability contracts pass.
 - 13 builder regression tests pass, including a single water edit propagated to all platforms, every shared preset token propagated to applicable profiles, isolated macOS edits, incompatible compute rejection, missing includes, cycles, malformed templates, output collisions, path traversal and deterministic ZIP reproduction.
 - Optional Mesa llvmpipe checks compile and link all discovered graphics and compute programs under the default settings and every named preset. Iris: 570 program links / 1,008 stage compilations. OptiFine: 360 / 720. macOS: 546 / 1,092. Total: 1,476 links / 2,820 stages. See the three `*-mesa-validation.json` reports.
-- The supplied original Iris validator additionally passed 1,825 graphics links / 3,650 stages; the OptiFine validator passed 936 / 1,872. Their logs are retained as supplementary evidence.
+- The original Iris validator additionally passed 1,825 graphics links / 3,650 stages; the OptiFine validator passed 936 / 1,872. Their logs are retained as supplementary evidence.
 - The original macOS validator aborts on a stale assertion requiring 72 graphics programs; the actual pack has 78. The new optional runner discovers programs and passes all 78 across all seven configurations. The original validator is retained unchanged for byte preservation.
 
 No Minecraft runtime, real NVIDIA/Apple GPU, Apple OpenGL driver, loader patching, screenshots, visual comparison or performance benchmark was tested. Mesa results do not prove those. Static checks cover explicit includes/resources and known forbidden platform features, not every possible GLSL semantic or future extension. The Windows batch launcher was inspected but not executed on Windows.

@@ -4,7 +4,7 @@ Reported environment: Minecraft 1.21.4 with OptiFine. The screenshot shows Overw
 
 ## Confirmed defect and likely explanation
 
-The initial master builder wrote only regular file entries into its ZIPs. The original uploaded OptiFine pack had explicit `shaders/`, `shaders/world1/`, and `shaders/world-1/` directory entries; the generated 1.5.1 pack had none. Ordinary ZIP extraction recreates these folders automatically, so the previous extracted-source compile checks could not detect the packaging difference.
+The initial master builder wrote only regular file entries into its ZIPs. The original OptiFine pack had explicit `shaders/`, `shaders/world1/`, and `shaders/world-1/` directory entries; the generated 1.5.1 pack had none. Ordinary ZIP extraction recreates these folders automatically, so the previous extracted-source compile checks could not detect the packaging difference.
 
 OptiFine documents that the presence of a dimension folder controls whether shaders are loaded from that folder instead of the default shader folder. A directory lookup in a ZIP can require an explicit entry. A missed End directory followed by loading the default Overworld programs is consistent with the reported clouds and missing custom End sky. This is a strong diagnosis, not an observed reproduction inside OptiFine 1.21.4; the exact installed OptiFine binary was not available for inspection or execution.
 

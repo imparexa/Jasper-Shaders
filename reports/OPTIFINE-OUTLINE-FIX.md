@@ -1,6 +1,6 @@
 # OptiFine outline fix, revision 2
 
-Revision 1 did not restore the outline in the user's OptiFine game. Its synthetic fragment tests covered alpha but not duplicated line geometry; passing those tests was insufficient.
+The outline was still missing in OptiFine after revision 1. Its synthetic fragment tests covered alpha but not duplicated line geometry; passing those tests was insufficient.
 
 Revision 2 replaces the dedicated gbuffers_line program with native OptiFine inputs (vaPosition, vaNormal, vaColor, modelViewMatrix, projectionMatrix, colorModulator). It explicitly expands each duplicated endpoint to a two-pixel screen-space ribbon. It does not rely on ftransform rewriting. A small vanilla-style view-space shrink keeps coplanar edges visible without disabling depth testing. The fragment shader retains the rainbow setting, stage gating, native colour/alpha and fog. Basic fallback alpha protection remains.
 

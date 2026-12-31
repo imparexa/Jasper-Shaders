@@ -1,6 +1,6 @@
 # Jasper Shaders perf3 — temporal surface-shadow test
 
-This is an Iris test candidate built on your visually approved perf2 version (about 105 FPS in your test). It targets surface-shadow filtering. It has not been benchmarked in Minecraft; the amount of this cost on your machine is still unmeasured.
+Perf3 changes how Iris filters surface shadows. The perf2 reference build passed visual review and ran at about 105 FPS in the reported test. No Minecraft timing was recorded for perf3 in this report.
 
 ## What to install
 
@@ -36,7 +36,7 @@ OptiFine and macOS are unchanged: their rebuilt ZIPs are byte-for-byte identical
 4. In Temporal, move slowly and turn quickly. Inspect fences, leaves, moving entities, water highlights and colored-glass shadows, including morning/evening. Compare noise and ghosting against Full.
 5. Test entering/exiting caves, switching dimensions, and TAA off. The latter should use the full filter, not leave static random shadow samples.
 
-Please compare the modes within this same ZIP first; that keeps the rest of the rendering pipeline matched. The requested feedback is the Full / Temporal / Diagnostic FPS figures and whether Temporal's moving edges look acceptable.
+Use one ZIP for all three modes to keep the rest of the pipeline fixed. Record FPS for Full, Temporal and Diagnostic. Check moving edges for ghosting or flicker in Temporal mode.
 
 ## Validation and limits
 
@@ -47,4 +47,4 @@ Please compare the modes within this same ZIP first; that keeps the rest of the 
 - Over 1,024 synthetic frames, the temporal average approaches the original tent with High RMSE about 0.000456 in linear channels. This long average is a statistical correctness test, **not** a claim that Minecraft's short TAA history achieves that error or is free of shimmer.
 - Exact source changes are in `reports/perf3-iris.diff`. Current results are `perf3-unit-tests.log`, `perf3-mesa.log`, and `perf3-gpu-tests.json`.
 
-Still required: your NVIDIA/Iris FPS measurement and Minecraft motion/visual checks. No RTX performance estimate is inferred from software-renderer results. This addresses one suspected bottleneck; it does not establish why every remaining millisecond differs from Complementary.
+Still required: an NVIDIA/Iris FPS measurement and Minecraft motion/visual checks. No RTX performance estimate is inferred from software-renderer results. This addresses one suspected bottleneck; it does not establish why every remaining millisecond differs from Complementary.

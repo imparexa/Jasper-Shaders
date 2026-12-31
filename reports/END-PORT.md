@@ -7,10 +7,10 @@
 - End sky composition and aurora application are shared in the atmosphere/deferred templates. Terrain fog continues to exclude celestial artwork. The macOS aurora is applied in its existing full-resolution deferred1 resolve stage, without changing cloud/ray pass scheduling or resolution.
 - Both ports gain the End Atmosphere menu, Aurora Brightness and Aurora Volume Quality controls and translations.
 - LOW/MEDIUM/HIGH/ULTRA use 16/24/32/48 aurora samples; macOS EXTREME uses 48, MACOS uses 16. The preset tokens are stored once in `config/shared-presets.json`.
-- OptiFine and macOS versions advance from 1.5 to 1.5.1. Iris stays at 1.5.3, with all its packaged files byte-identical to the uploaded master build.
+- OptiFine and macOS versions advance from 1.5 to 1.5.1. Iris stays at 1.5.3, with all its packaged files byte-identical to the reference build.
 - Existing lighting restrictions, Nether fixes, water effects, shadows and macOS optimizations remain unchanged.
 
-## Skipped as requested: terrain-shadowed planet shafts
+## Why terrain-shadowed planet shafts remain Iris-only
 
 Iris's implementation is not a standalone sky effect. It uses voxel occupancy, light cascades, a compute-generated planet-aligned depth cache, a custom image sampler, and a separate scattering/resolve path. Those dependencies are not available in these two fallback pack implementations. The port does not ship these dependencies, expose a nonfunctional shaft control, or replace them with an unshadowed imitation.
 

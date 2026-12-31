@@ -1,10 +1,10 @@
 # Jasper Shaders perf2 — clouds, sunrays and shadow-filter work
 
-This candidate follows the perf1 build that improved your result by about 5 FPS. It targets expensive rendering work, primarily on Iris. It is not benchmarked in Minecraft and does not promise a particular FPS increase.
+The reported gain of about 5 FPS was for perf1. This follow-up targets rendering costs primarily on Iris. In-game performance for perf2 had yet to be measured at the time of this report.
 
 ## Install and compare
 
-Use `Jasper-Shaders-v1.5.3-perf2-Iris.zip` on your RTX 4070 Ti. Select High and compare with perf1 in the same loaded world, position, time, weather, resolution and render distance. Let each reload settle for 30 seconds.
+Use `Jasper-Shaders-v1.5.3-perf2-Iris.zip` on an RTX 4070 Ti. Select High and compare with perf1 in the same loaded world, position, time, weather, resolution and render distance. Let each reload settle for 30 seconds.
 
 The new option is under **Clouds → Cloud / Sunray Rendering**:
 
@@ -44,4 +44,4 @@ Iris Nether and End wrappers keep their previous ordering. OptiFine gains no com
 - Include paths, GLSL conditionals, resources, platform constraints, ZIP structure and checksums validated by the builder.
 - Exact changes relative to perf1 are in `reports/perf2-iris.diff`, `perf2-optifine.diff`, `perf2-macos.diff`. Machine-readable evidence is in `PERF2-VALIDATION.json`, `perf2-gpu-pixel-tests.json`, `perf2-unit-tests.log` and `perf2-mesa.log`.
 
-Still required: actual Iris/NVIDIA, OptiFine 1.21.4 and Apple Silicon runtime tests; Minecraft visual comparison; FPS/frame-time measurements. A GPU capture is still needed to determine whether shadows, clouds, rays, CPU draw submission or another pass dominates your particular scene. No NVIDIA timing is inferred from the software renderer.
+Still required: actual Iris/NVIDIA, OptiFine 1.21.4 and Apple Silicon runtime tests; Minecraft visual comparison; FPS/frame-time measurements. A GPU capture is still needed to determine whether shadows, clouds, rays, CPU draw submission or another pass dominates the test scene. No NVIDIA timing is inferred from the software renderer.

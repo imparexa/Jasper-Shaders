@@ -12,7 +12,7 @@ The RTX 4070 Ti ran the Iris resolve on a synthetic plane with sloped edges and 
 | 3.60 | 0.09966 | 0.09058 | 0.15175 | 0.13193 |
 | 12.25 | 0.09305 | 0.07249 | 0.13763 | 0.08965 |
 
-For timing, the supplied snowy forest screenshot was tiled to 1920x1080 with uniform synthetic depth and shifted history. At 3.6 pixels per frame the median GPU time per resolve fell from 0.0985 to 0.0857 ms. Timing varies with clocks and scene. Minecraft frame rates and Apple drivers remain untested.
+For timing, a snowy forest screenshot was tiled to 1920x1080 with uniform synthetic depth and shifted history. At 3.6 pixels per frame the median GPU time per resolve fell from 0.0985 to 0.0857 ms. Timing varies with clocks and scene. Minecraft frame rates and Apple drivers remain untested.
 
 Run `python tools/benchmark_aa.py path/to/Jasper-Shaders-v1.5.7-Iris.zip` from the master with NumPy, glfw, PyOpenGL and a compatibility OpenGL driver. An optional second argument accepts a screenshot with Pillow. The default timing input is synthetic.
 

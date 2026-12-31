@@ -1,12 +1,12 @@
 # Jasper Shaders: performance audit and implemented optimizations
 
-Date: 1 November 2026. Input: the two ZIPs attached to this request. These are conservative performance candidates, not Minecraft-benchmarked releases. All three builds retain their original defaults, presets, resolutions, ray/sample budgets, features, and platform capability contracts. Visual equivalence still needs in-game A/B testing; no FPS improvement is claimed.
+1 November 2026 · Comparison of the Jasper and Complementary shader packs. The proposed changes had not yet been benchmarked in Minecraft. All three builds retain their original defaults, presets, resolutions, ray/sample budgets, features, and platform capability contracts. Visual equivalence still needs in-game A/B testing; no FPS improvement is claimed.
 
 ## What explains the gap?
 
-Your measurements correspond to 12.50 ms/frame at 80 FPS, 11.11 ms at 90 FPS, and 5.56 ms at 180 FPS. Turning colored lighting off saved approximately 1.39 ms in that test. GI off afterward saved no observed frame time. That does not identify individual GPU pass times, but it clearly does not support blaming the entire approximately 6.94 ms gap on colored lighting.
+The reported measurements correspond to 12.50 ms/frame at 80 FPS, 11.11 ms at 90 FPS, and 5.56 ms at 180 FPS. Turning colored lighting off saved approximately 1.39 ms in that test. GI off afterward saved no observed frame time. That does not identify individual GPU pass times, but it clearly does not support blaming the entire approximately 6.94 ms gap on colored lighting.
 
-The supplied packs' High presets are different rendering workloads. Complementary High explicitly sets COLORED_LIGHTING=0. More importantly, its surface shadows, cloud integration, reflection path and buffer layout differ substantially. Having similarly named effects does not mean equally expensive implementations. Below are source-derived costs and profiling candidates, not measured attribution of those milliseconds.
+The two packs’ High presets are different rendering workloads. Complementary High explicitly sets COLORED_LIGHTING=0. More importantly, its surface shadows, cloud integration, reflection path and buffer layout differ substantially. Having similarly named effects does not mean equally expensive implementations. Below are source-derived costs and profiling candidates, not measured attribution of those milliseconds.
 
 | Area | Jasper source finding | Reference comparison / action |
 |---|---|---|
@@ -26,7 +26,7 @@ Primary local reference paths: Jasper `shaders/lib/{shadows,lighting,distant_clo
 
 ## Disabled-feature investigation
 
-The uploaded master already has `(COLORED_LIGHTING == 1 || VOXEL_GI == 1)` program conditions for Overworld/Nether propagation, and for End propagation passes 1–5. However:
+The reference build already has `(COLORED_LIGHTING == 1 || VOXEL_GI == 1)` program conditions for Overworld/Nether propagation, and for End propagation passes 1–5. However:
 
 - The original `light_propagate.glsl` main body is not guarded by that condition. Its COLORED_LIGHTING==0 block contains only a comment. If the loader dispatches it, it still transports lamp values, even with both features off.
 - End's first propagation pass is explicitly forced on. It does not build the planet occlusion cache; shadowcomp6 does, reading voxelMaterial directly.
@@ -35,7 +35,7 @@ The uploaded master already has `(COLORED_LIGHTING == 1 || VOXEL_GI == 1)` progr
 
 Implemented two levels of protection: retained the program conditions and corrected End's first condition, then surrounded propagation's body with a compile-time feature guard. Both-off uses a minimal 1×1×1 workgroup dispatch containing an empty body, rather than relying on zero-group support. If a loader still dispatches it, 64 empty invocations remain, not a whole volume's image traffic. Resource allocation, loader dispatch/barrier overhead and material clears may still exist. This is not a claim of literally zero driver overhead.
 
-The supplied compute wrappers also depend on program conditions for optional propagation pass counts. This candidate does not change their active-feature behavior; verify actual dispatched passes in an Iris capture before changing it. The user's exact Iris version/runtime was not available here, so source configuration is not proof of actual scheduling.
+The compute wrappers also depend on program conditions for optional propagation pass counts. This candidate does not change their active-feature behavior; verify actual dispatched passes in an Iris capture before changing it. The exact Iris runtime was unavailable for testing. The configured pass count alone cannot establish which passes ran.
 
 Iris documentation describes compute ordering and workGroups: https://shaders.properties/current/reference/programs/overview/ and https://shaders.properties/current/reference/constants/workgroups/ . The shader-body guard makes disabled lighting's memory behavior independent of whether the loader applies the program condition to a compute-only pass.
 
@@ -72,11 +72,11 @@ See `PERFORMANCE-VALIDATION.json`, `performance-build-tests.log`, `performance-n
 
 ## Simple in-game test plan
 
-1. Keep your original shaderpack ZIP for comparison. Install the matching `-perf1` ZIP; the master ZIP is a development project, not an installable shaderpack. Select High in each pack, then explicitly match any custom options that High does not reset (such as sky style). Use the same Iris/mod versions, resource pack and world.
+1. Keep the original shaderpack ZIP for comparison. Install the matching `-perf1` ZIP; the master ZIP is a development project, not an installable shaderpack. Select High in each pack, then explicitly match any custom options that High does not reset (such as sky style). Use the same Iris/mod versions, resource pack and world.
 2. Use 2560×1440, 32 chunks, the same simulation distance, unlimited FPS and VSync off. Finish chunk loading first. Stand at a saved position/direction; fix time/weather if possible. Wait 30 seconds after each shader reload for compilation/history to settle.
 3. Compare original and perf1 in this order: A, B, A. Record three 30-second measurements per pack; use median FPS plus frame-time/1% low data if available. Do not mix active chunk generation with steady-state measurements.
 4. Repeat at: sunlit forest/buildings; sky/cloud horizon; a lake and flowing water; underwater shafts; a dark cave with colored lamps/glass; Nether; End planet/aurora/shafts. Compare screenshots and slow camera movement, especially shadow edges, foliage, water silhouettes and TAA ghosting.
-5. On Iris repeat your exact three settings: all on; colored lighting off/GI on; both off. Reload after applying settings. In the End additionally test both off with shafts on, then shafts off. Verify shafts retain island occlusion and there is no light-history flash after re-enabling lighting.
+5. On Iris, test both options enabled, then colored lighting off with GI on, then both off. Reload after applying settings. In the End additionally test both off with shafts on, then shafts off. Verify shafts retain island occlusion and there is no light-history flash after re-enabling lighting.
 6. Check OptiFine 1.21.4 for shader errors and dimension transitions. On Apple Silicon check macOS's handheld colors, water and volumetric reconstruction using both High and MACOS. Linux compile success is not a substitute for either device test.
 
 ## Remaining profiling priorities
