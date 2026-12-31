@@ -1,9 +1,15 @@
-# Python bytecode
+# Local development and packaged builds
+/tools/
+/tests/
+/docs/reports/
+/build/
+/dist/
+*.zip
+.venv/
+.pytest_cache/
 __pycache__/
 *.pyc
 
-# Generated shader packs
-dist/
-
-# macOS folder metadata
+# Desktop metadata
+Thumbs.db
 .DS_Store
