@@ -1,8 +1,13 @@
-# The builder expands these GLSL templates into Minecraft shader programs.
-*.glsl.jpt linguist-language=GLSL linguist-detectable=true
-*.vsh.jpt linguist-language=GLSL linguist-detectable=true
-*.fsh.jpt linguist-language=GLSL linguist-detectable=true
-*.csh.jpt linguist-language=GLSL linguist-detectable=true
+# Minecraft shader stages, including compute shaders (.csh also means C shell).
+*.glsl linguist-language=GLSL
 *.vsh linguist-language=GLSL
 *.fsh linguist-language=GLSL
 *.csh linguist-language=GLSL
+
+# Keep regression fixtures and test drivers out of the language breakdown.
+# The Python pack builder and validators still count.
+test_*.py linguist-detectable=false
+
+# Preserve exact shader and configuration bytes on Windows checkouts.
+shaders/** -text
+config/** -text

@@ -3,6 +3,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/imparexa/Jasper-Shaders/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/imparexa/Jasper-Shaders?label=Release&amp;color=bc53a3&amp;logo=github"></a>
+  <a href="https://modrinth.com/shader/jasper-shaders/versions"><img alt="Modrinth downloads" src="https://img.shields.io/modrinth/dt/8gcPgAgn?label=Downloads&amp;color=178556&amp;logo=modrinth&amp;logoColor=white"></a>
+  <a href="https://modrinth.com/shader/jasper-shaders/versions"><img alt="Supported Minecraft versions" src="https://img.shields.io/modrinth/game-versions/8gcPgAgn?label=Minecraft&amp;color=557e40"></a>
+  <a href="https://discord.gg/csYfeBDNfJ"><img alt="Jasper Shaders Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FcsYfeBDNfJ%3Fwith_counts%3Dtrue&amp;query=%24.guild.name&amp;label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2"></a>
+</p>
+
+<p align="center">
   <strong>Jasper Shaders · Minecraft Java Edition</strong><br>
   A medium-weight shader pack with colored lighting, realistic water, sun rays and soft shadows.
 </p>
@@ -10,7 +17,6 @@
 <p align="center">
   <a href="https://modrinth.com/shader/jasper-shaders/versions"><strong>Download on Modrinth</strong></a> ·
   <a href="https://modrinth.com/shader/jasper-shaders/gallery">Gallery</a> ·
-  <a href="https://discord.gg/csYfeBDNfJ">Discord</a> ·
   <a href="LICENSE">Personal Use Licence</a>
 </p>
 
@@ -63,7 +69,9 @@ Jasper supports NVIDIA graphics and Intel and AMD processors. Intel and AMD grap
 
 ## Source and licence
 
-Explore the [shared shaders](src/shared/shaders), [platform files](src/platform) and [templates](src/templates/shaders). The [development guide](DEVELOPMENT.md) covers building, testing and version history.
+For a local build, run `python3 tools/build.py --release` from the repository root or double-click `tools/build.bat` on Windows. The three ZIPs appear in `dist/`.
+
+Explore the [shared shaders](shaders/shared/shaders), [platform files](shaders/platform) and [templates](shaders/templates/shaders). The [development guide](docs/DEVELOPMENT.md) covers building, testing and version history.
 
 **© 2026 Jasper** · [Jasper Shaders Personal Use Licence](LICENSE)
 

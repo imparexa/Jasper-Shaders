@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional Linux Mesa/EGL compile/link audit. Run build.py first.
+"""Optional Linux Mesa/EGL compile/link audit. Run python3 tools/build.py first.
 Reuses each pack's original include-expansion, macro injection and EGL helpers.
 Discovers programs instead of relying on legacy hard-coded program counts.
 Does not emulate Minecraft loaders or test images, performance or Apple drivers.
@@ -100,7 +100,7 @@ def audit(platform):
                     dp(program)
             report['checks'].append({'profile':name,'linked_programs':len(programs),'compiled_stages':stages})
             print(platform,name,len(programs),'programs passed',flush=True)
-        (ROOT/'reports'/f'{platform}-mesa-validation.json').write_text(json.dumps(report,indent=2)+'\n')
+        (ROOT/'docs/reports'/f'{platform}-mesa-validation.json').write_text(json.dumps(report,indent=2)+'\n')
 
 if __name__=='__main__':
     for variant in sys.argv[1:] or ['iris','optifine','macos']:audit(variant)

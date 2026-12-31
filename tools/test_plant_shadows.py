@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];platform=sys.argv[1]
 c=json.loads((ROOT/'config'/f'{platform}.json').read_text())
 with tempfile.TemporaryDirectory() as tmp:
  with zipfile.ZipFile(ROOT/'dist'/f"Jasper-Shaders-v{c['version']}-{c['edition']}.zip") as z:z.extractall(tmp)
- sys.path.insert(0,str(ROOT/'src/platform/iris-optifine/tools'))
+ sys.path.insert(0,str(ROOT/'shaders/platform/iris-optifine/tools'))
  sys.path.insert(0,str(Path(tmp)/'tools'))
  import render_smoke as g
  import validate as v
@@ -54,4 +54,4 @@ void main(){gl_Position=gl_Vertex;texcoord=gl_MultiTexCoord0.xy;tint=vec4(1,1,1,
    assert draw(p,'plant',8,material=12101).all(),'Glass regression'
   results.append({'dimension':dim or 'overworld','plant_lily_opaque_masks_exact':True,'ao_entity_water_player_checks':True})
  report={'platform':platform,'minecraft_tested':False,'checks':results,'old_solid_stage_rectangle_reproduced':platform!='optifine'}
- (ROOT/'reports'/f'{platform}-plant-shadows.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
+ (ROOT/'docs/reports'/f'{platform}-plant-shadows.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

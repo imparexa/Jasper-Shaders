@@ -2,6 +2,8 @@
 
 These notes cover individual builds and experiments. For the current packs, see [Releases](https://github.com/imparexa/Jasper-Shaders/releases). For build commands and the in-game checklist, see the [development guide](../DEVELOPMENT.md).
 
+Older reports use the directory names from the build they describe. The former `src/`, `baseline/` and `reports/` directories now live in `shaders/`, `tests/baseline/` and `docs/reports/`.
+
 ## Rendering
 
 | Area | Reports |
@@ -17,4 +19,4 @@ Start with the [performance audit](PERFORMANCE-AUDIT.md), then compare the [perf
 
 ## Build history
 
-The [migration report](ANALYSIS.md) compares the original packs with the first shared build. The [baseline hashes](../baseline) refer to those original files. Later builds intentionally differ.
+The [migration report](ANALYSIS.md) compares the original packs with the first shared build. The [baseline hashes](../../tests/baseline) refer to those original files. Later builds intentionally differ.

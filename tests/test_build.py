@@ -1,11 +1,11 @@
-"""Run: python -m unittest -v test_build"""
+"""Run: python -m unittest -v tests.test_build"""
 import copy
 import json
 from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-import build
+from tools import build
 
 class BuilderTests(unittest.TestCase):
     @classmethod
@@ -14,7 +14,7 @@ class BuilderTests(unittest.TestCase):
         cls.packs = {v:build.assemble(build.ROOT,c) for v,c in cls.configs.items()}
 
     def test_only_reviewed_performance_files_change_from_input(self):
-        inputs=json.loads((build.ROOT/'reports/performance-input-hashes.json').read_text())
+        inputs=json.loads((build.ROOT/'docs/reports/performance-input-hashes.json').read_text())
         shared={'shaders/lib/deferred.fsh','shaders/lib/shadow.vsh','shaders/lib/shadow.fsh','shaders/lib/geometry.fsh','shaders/block.properties','shaders/lib/settings.glsl','shaders/shaders.properties'}
         pc={'shaders/lib/distant_clouds.glsl','shaders/lib/final.fsh','shaders/lib/lighting.glsl',
             'shaders/lib/sunrays.glsl','shaders/lib/taa.fsh','shaders/lib/water.glsl'}
@@ -163,7 +163,7 @@ class BuilderTests(unittest.TestCase):
         self.assertNotIn(b'endAuroraVolume(',pack['shaders/lib/cloud_volume.fsh'])
 
     def test_shared_water_edit_propagates_once(self):
-        source=build.source_bytes(build.ROOT,'src/templates/shaders/lib/water.glsl.jpt')
+        source=build.source_bytes(build.ROOT,'shaders/templates/shaders/lib/water.glsl')
         old=b'float amplitude=0.055/pow(3.6,octave);'
         new=b'float amplitude=0.056/pow(3.6,octave);'
         self.assertEqual(source.count(old),1)
@@ -172,7 +172,7 @@ class BuilderTests(unittest.TestCase):
             self.assertEqual(build.render(edited,v),self.packs[v]['shaders/lib/water.glsl'].replace(old,new))
 
     def test_shared_preset_edits_reach_every_applicable_platform(self):
-        source=build.source_bytes(build.ROOT,'src/templates/shaders/shaders.properties.jpt')
+        source=build.source_bytes(build.ROOT,'shaders/templates/shaders/shaders.properties.jpt')
         presets=json.loads((build.ROOT/'config/shared-presets.json').read_text())
         import re
         for key,token in presets.items():
@@ -199,7 +199,7 @@ class BuilderTests(unittest.TestCase):
             with self.assertRaises(ValueError):build.safe_path(path)
 
     def test_collision_rejected(self):
-        c=copy.deepcopy(self.configs['iris']);c['files']['LICENCE']={'source':'src/shared/LICENCE','template':False}
+        c=copy.deepcopy(self.configs['iris']);c['files']['LICENCE']={'source':'shaders/shared/LICENCE','template':False}
         with self.assertRaises(ValueError):build.assemble(build.ROOT,c)
 
     def test_missing_include_rejected(self):
@@ -246,7 +246,7 @@ class BuilderTests(unittest.TestCase):
 
     def test_new_shared_file_automatically_in_all_variants(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);p=root/'src/shared/shaders/lib/new_effect.glsl';p.parent.mkdir(parents=True);p.write_bytes(b'// new shared effect\n')
+            root=Path(tmp);p=root/'shaders/shared/shaders/lib/new_effect.glsl';p.parent.mkdir(parents=True);p.write_bytes(b'// new shared effect\n')
             for v,c in self.configs.items():
                 c=copy.deepcopy(c);c['files']={}
                 self.assertEqual(build.assemble(root,c)['shaders/lib/new_effect.glsl'],p.read_bytes())

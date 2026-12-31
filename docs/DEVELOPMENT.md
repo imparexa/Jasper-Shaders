@@ -1,32 +1,32 @@
 # Building Jasper Shaders
 
-[Downloads](README.md) · [Source map](#source-map) · [Testing](#testing) · [Version history](#version-history)
+[Downloads](../README.md) · [Source map](#source-map) · [Testing](#testing) · [Version history](#version-history)
 
 The three editions share one source tree. Changes to a template can affect every edition that uses it. Build all three before comparing results.
 
 ## First build
 
-Use Python 3.9 or newer. The builder needs only the standard library. Run these commands from the directory containing [build.py](build.py).
+Use Python 3.9 or newer. The builder needs only the standard library. Run these commands from the repository root.
 
 | Platform | Build all three ZIPs | Run the regression tests |
 | --- | --- | --- |
-| Windows | `py build.py --release` | `py -m unittest` |
-| macOS or Linux | `python3 build.py --release` | `python3 -m unittest` |
+| Windows | `py tools/build.py --release` | `py -m unittest` |
+| macOS or Linux | `python3 tools/build.py --release` | `python3 -m unittest` |
 
-On Windows you can also double-click [build.bat](build.bat). The builder replaces same-named ZIPs in `dist/` and writes a validation report for each edition. Put the appropriate ZIP in Minecraft’s `shaderpacks` folder. Keep the ZIP compressed.
+On Windows you can also double-click [tools/build.bat](../tools/build.bat). The builder replaces same-named ZIPs in `dist/` and writes a validation report for each edition. Put the appropriate ZIP in Minecraft’s `shaderpacks` folder. Keep the ZIP compressed.
 
 ## Source map
 
 | Area | Start here |
 | --- | --- |
-| Water and ice | [Wave normals and reflections](src/templates/shaders/lib/water.glsl.jpt) |
-| Sky and weather | [Clouds](src/templates/shaders/lib/distant_clouds.glsl.jpt) · [Atmosphere](src/templates/shaders/lib/atmosphere.glsl.jpt) · [Sun rays](src/templates/shaders/lib/sunrays.glsl.jpt) |
-| Light and shadow | [Lighting](src/templates/shaders/lib/lighting.glsl.jpt) · [Shadows](src/templates/shaders/lib/shadows.glsl.jpt) |
-| Anti-aliasing | [Temporal resolve](src/templates/shaders/lib/taa.fsh.jpt) |
-| Settings | [Defaults](src/templates/shaders/lib/settings.glsl.jpt) · [Menus](src/templates/shaders/shaders.properties.jpt) · [Translations](src/templates/shaders/lang) · [Presets](config/shared-presets.json) |
-| Edition settings | [Iris](config/iris.json) · [macOS](config/macos.json) · [OptiFine](config/optifine.json) |
+| Water and ice | [Wave normals and reflections](../shaders/templates/shaders/lib/water.glsl) |
+| Sky and weather | [Clouds](../shaders/templates/shaders/lib/distant_clouds.glsl) · [Atmosphere](../shaders/templates/shaders/lib/atmosphere.glsl) · [Sun rays](../shaders/templates/shaders/lib/sunrays.glsl) |
+| Light and shadow | [Lighting](../shaders/templates/shaders/lib/lighting.glsl) · [Shadows](../shaders/templates/shaders/lib/shadows.glsl) |
+| Anti-aliasing | [Temporal resolve](../shaders/templates/shaders/lib/taa.fsh) |
+| Settings | [Defaults](../shaders/templates/shaders/lib/settings.glsl) · [Menus](../shaders/templates/shaders/shaders.properties.jpt) · [Translations](../shaders/templates/shaders/lang) · [Presets](../config/shared-presets.json) |
+| Edition settings | [Iris](../config/iris.json) · [macOS](../config/macos.json) · [OptiFine](../config/optifine.json) |
 
-Files in [src/shared](src/shared) ship in every pack. The builder expands [templates](src/templates) and copies [platform files](src/platform) according to each edition’s configuration. Each output path must have a single source. For example, the Iris and macOS configurations both reference files from [iris-macos](src/platform/iris-macos).
+Files in [shaders/shared](../shaders/shared) ship in every pack. Shader templates use normal shader extensions. A mapping with `"template": true` tells the builder to process the directives before packaging. The builder expands [templates](../shaders/templates) and copies [platform files](../shaders/platform) according to each edition’s configuration. Each output path must have a single source. For example, the Iris and macOS configurations both reference files from [iris-macos](../shaders/platform/iris-macos).
 
 ## Template syntax
 
@@ -50,33 +50,33 @@ A feature with several implementations can use a CASE group at the call site, pl
 
 ## Add a new feature
 
-1. For compatible shared code, create `src/shared/shaders/lib/my_effect.glsl`.
+1. For compatible shared code, create `shaders/shared/shaders/lib/my_effect.glsl`.
 2. Include it and call it from the relevant shared/template source. Adding a file alone does not activate an effect.
 3. Add settings, menu entries, translations and preset values as needed.
 4. If it depends on compute, voxel images or Iris-specific attributes, select the Iris implementation with CASE directives. Supply a compatible fallback only if you have implemented one.
-5. For a platform-only file, put it under `src/platform/<platform>/shaders/lib/` and add a mapping in that platform's `files` object, for example:
+5. For a platform-only file, put it under `shaders/platform/<platform>/shaders/lib/` and add a mapping in that platform's `files` object, for example:
 
    ```json
    {
      "shaders/lib/my_effect.glsl": {
-       "source": "src/platform/iris/shaders/lib/my_effect.glsl",
+       "source": "shaders/platform/iris/shaders/lib/my_effect.glsl",
        "template": false
      }
    }
    ```
 
 6. If adding a new shared template, add its output mapping to each intended config and set `template` to `true`.
-7. If moving a shared file into a template, remove the old `src/shared` copy; duplicate output paths are rejected.
+7. If moving a shared file into a template, remove the old `shaders/shared` copy; duplicate output paths are rejected.
 8. Build, inspect diffs, run tests, and test the effect on each actual loader/platform before release.
 
 Platform capabilities are enforced contracts, not switches that synthesize missing implementations. Flipping `compute` or `voxel_lighting` in a fallback config fails validation.
 
 ## Testing
 
-Run the regression suite above, then check the JSON reports in `dist/`. For a quicker iteration, run `python3 build.py --variant iris`, replacing `iris` with `macos` or `optifine` as needed.
+Run the regression suite above, then check the JSON reports in `dist/`. For a quicker iteration, run `python3 tools/build.py --variant iris`, replacing `iris` with `macos` or `optifine` as needed.
 
-- [Baseline hashes](baseline) describe the original migration. The current shaders have intentional changes, so `--check-baseline` is expected to flag differences.
-- [Historical reports](reports) document earlier builds. The optional [Mesa validator](tools/validate_gl.py) checks shader compilation and linking on Linux with Mesa and EGL.
+- [Baseline hashes](../tests/baseline) describe the original migration. The current shaders have intentional changes, so `--check-baseline` is expected to flag differences.
+- [Historical reports](reports) document earlier builds. The optional [Mesa validator](../tools/validate_gl.py) checks shader compilation and linking on Linux with Mesa and EGL.
 - For a release, update the version in each affected configuration, run the tests, build with `--release` to refresh checksums and inspect the changed files.
 
 ### In Minecraft
@@ -90,7 +90,7 @@ Use the same world, camera, time, weather, resolution and preset for each compar
 - macOS on Apple Silicon: colored handheld light, colored shadows, volume reconstruction, MACOS preset, reflection limits and actual Apple driver compilation.
 - Compare FPS/frame times under controlled conditions.
 
-The End planet artwork and aurora are now shared by all three platforms. Only the voxel-shadowed planet shafts remain Iris-only; see `reports/END-PORT.md` for the exact dependency and validation limits.
+The End planet artwork and aurora are now shared by all three platforms. Only the voxel-shadowed planet shafts remain Iris-only; see `docs/reports/END-PORT.md` for the exact dependency and validation limits.
 
 ## Version history
 

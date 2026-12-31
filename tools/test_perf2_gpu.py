@@ -7,8 +7,9 @@ from pathlib import Path
 import sys
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT));import build
-spec=importlib.util.spec_from_file_location('backend',ROOT/'src/platform/iris/tools/validate.py')
+sys.path.insert(0,str(ROOT))
+from tools import build
+spec=importlib.util.spec_from_file_location('backend',ROOT/'shaders/platform/iris/tools/validate.py')
 backend=importlib.util.module_from_spec(spec);spec.loader.exec_module(backend)
 gl=backend.context()
 def fn(n,r,*a):return backend.glfunc(gl,n,r,*a)
@@ -96,5 +97,5 @@ float weight;vec4 value=resolveVolume(testDepth,uv,d,weight);outputColor=vec4(va
  result=render(frag,{'colortex3':layer,'testDepth':depth});assert np.max(result[:,30,3])==0
  checks.append({'kind':'thin_foreground_requests_full_resolution_fallback','pixels':64,'maximum_weight':float(np.max(result[:,30,3]))})
  report={'renderer':getstr(0x1F01).decode(),'minecraft_tested':False,'checks':checks,'status':'passed'}
- (ROOT/'reports/perf2-gpu-pixel-tests.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+ (ROOT/'docs/reports/perf2-gpu-pixel-tests.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':run(sys.argv[1])

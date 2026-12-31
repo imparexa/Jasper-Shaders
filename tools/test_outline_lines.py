@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 c=json.loads((ROOT/'config/optifine.json').read_text())
 with tempfile.TemporaryDirectory() as tmp:
  with zipfile.ZipFile(ROOT/'dist'/f"Jasper-Shaders-v{c['version']}-{c['edition']}.zip") as z:z.extractall(tmp)
- sys.path.insert(0,str(ROOT/'src/platform/iris-optifine/tools'));sys.path.insert(0,str(Path(tmp)/'tools'))
+ sys.path.insert(0,str(ROOT/'shaders/platform/iris-optifine/tools'));sys.path.insert(0,str(Path(tmp)/'tools'))
  import render_smoke as g
  original=g.source
  g.source=lambda p,o:original(p,o).replace('#version 330 compatibility','#version 330 compatibility\n#define MC_RENDER_STAGE_OUTLINE 19',1)
@@ -73,4 +73,4 @@ with tempfile.TemporaryDirectory() as tmp:
  collapsed=g.program('gbuffers_line',{'RAINBOW_BLOCK_OUTLINE':'1'})
  assert not (render(collapsed)[:,:,3]>.1).any(),'Unexpanded duplicate vertices must draw nothing'
  report={'minecraft_tested':False,'missing_expansion_reproduced':True,'checks':results}
- (ROOT/'reports/optifine-outline-lines-gpu.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
+ (ROOT/'docs/reports/optifine-outline-lines-gpu.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

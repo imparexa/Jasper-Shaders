@@ -9,7 +9,7 @@ import re
 import tempfile
 import zipfile
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = {'iris', 'optifine', 'macos'}
 SOURCE_SUFFIXES = {'.glsl', '.fsh', '.vsh', '.csh', '.gsh'}
 
@@ -79,9 +79,9 @@ def assemble(root, config):
     if config['capabilities'] != expected:
         raise ValueError('Capability contract differs from implemented platform')
     files = {}
-    for p in sorted((root / 'src/shared').rglob('*')):
+    for p in sorted((root / 'shaders/shared').rglob('*')):
         if p.is_file():
-            name = safe_path(p.relative_to(root / 'src/shared').as_posix())
+            name = safe_path(p.relative_to(root / 'shaders/shared').as_posix())
             files[name] = source_bytes(root, p.relative_to(root).as_posix())
     for name, entry in config['files'].items():
         safe_path(name)
@@ -194,7 +194,7 @@ def validate(files, platform):
 
 
 def compare_baseline(root, platform, files):
-    baseline = json.loads((root / 'baseline' / (platform + '.json')).read_text())
+    baseline = json.loads((root / 'tests/baseline' / (platform + '.json')).read_text())
     actual = {p: digest(b) for p,b in files.items()}
     return {'added': sorted(actual.keys() - baseline.keys()), 'removed': sorted(baseline.keys() - actual.keys()), 'changed': sorted(p for p in actual.keys() & baseline.keys() if actual[p] != baseline[p]), 'identical_files': sum(actual.get(p) == h for p,h in baseline.items())}
 

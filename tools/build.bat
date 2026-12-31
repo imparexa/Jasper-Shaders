@@ -1,11 +1,11 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 where py >nul 2>nul
 if not errorlevel 1 (
-    py -3 build.py %*
+    py -3 tools\build.py %*
 ) else (
-    python build.py %*
+    python tools\build.py %*
 )
 set "JASPER_RESULT=%ERRORLEVEL%"
 if not "%JASPER_RESULT%"=="0" (

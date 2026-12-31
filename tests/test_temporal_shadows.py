@@ -2,7 +2,7 @@
 import json
 import random
 import unittest
-import build
+from tools import build
 
 class TemporalShadowTests(unittest.TestCase):
     def test_group_expectation_is_original_tent(self):

@@ -53,4 +53,4 @@ with tempfile.TemporaryDirectory() as tmp:
  vox=np.zeros((64,64,64),np.uint32);vox[32,32,32]=words[12300];n['reset'](vox);a=n['run'](20);assert a[:,:,:,:3].max()==0
  vox[32,32,32]=words[12305];n['reset'](vox);n['run'](20);n['upload'](0,np.zeros_like(vox));a=n['run'](40);assert a[:,:,:,:3].max()<.002
  report={'minecraft_tested':False,'actual_voxel_writer_tested':True,'coal_excluded':True,'redstone_states_identical':True,'disable_controls_pass':True,'ore_blocks_transmission':True,'removal_clears_light':True,'probes':probes}
- (ROOT/'reports/ORE-LIGHT-GPU.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
+ (ROOT/'docs/reports/ORE-LIGHT-GPU.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

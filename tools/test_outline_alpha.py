@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 c=json.loads((ROOT/'config/optifine.json').read_text())
 with tempfile.TemporaryDirectory() as tmp:
  with zipfile.ZipFile(ROOT/'dist'/f"Jasper-Shaders-v{c['version']}-{c['edition']}.zip") as z:z.extractall(tmp)
- sys.path.insert(0,str(ROOT/'src/platform/iris-optifine/tools'));sys.path.insert(0,str(Path(tmp)/'tools'))
+ sys.path.insert(0,str(ROOT/'shaders/platform/iris-optifine/tools'));sys.path.insert(0,str(Path(tmp)/'tools'))
  import render_smoke as g
  source=g.source
  g.source=lambda p,o:source(p,o).replace('#version 330 compatibility','#version 330 compatibility\n#define MC_RENDER_STAGE_OUTLINE 19',1)
@@ -32,5 +32,5 @@ with tempfile.TemporaryDirectory() as tmp:
   fs.write_text(fixed)
   results.append({'dimension':dim or 'overworld','alpha_0_4_survives_cutoff_0_5':True,'rainbow_toggle_changes_color':True,'non_outline_unchanged':True,'previous_discard_reproduced':True})
  report={'minecraft_tested':False,'checks':results}
- (ROOT/'reports/optifine-outline-gpu.json').write_text(json.dumps(report,indent=2)+'\n')
+ (ROOT/'docs/reports/optifine-outline-gpu.json').write_text(json.dumps(report,indent=2)+'\n')
  print(json.dumps(report))

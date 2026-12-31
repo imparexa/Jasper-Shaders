@@ -69,5 +69,5 @@ def run(oldroot):
  output=render_frames(shader(new,12,1),inputs,[4095,4096,4097,10000000]);assert output.min()>=0 and output.max()<=1.00001
  checks.append({'test':'sequence_wrap_and_long_session','status':'passed'})
  result={'status':'passed','renderer':b.getstr(0x1F01).decode(),'minecraft_tested':False,'taa_motion_tested':False,'checks':checks}
- (ROOT/'reports/perf3-gpu-tests.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+ (ROOT/'docs/reports/perf3-gpu-tests.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 if __name__=='__main__':run(sys.argv[1])
