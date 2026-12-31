@@ -1,0 +1,8 @@
+# The builder expands these GLSL templates into Minecraft shader programs.
+*.glsl.jpt linguist-language=GLSL linguist-detectable=true
+*.vsh.jpt linguist-language=GLSL linguist-detectable=true
+*.fsh.jpt linguist-language=GLSL linguist-detectable=true
+*.csh.jpt linguist-language=GLSL linguist-detectable=true
+*.vsh linguist-language=GLSL
+*.fsh linguist-language=GLSL
+*.csh linguist-language=GLSL
