@@ -29,7 +29,7 @@
 
 ## Download Jasper Shaders 1.6.0
 
-Version 1.6.0 adds reflections on ice, gentle plant movement and smoother edges with temporal supersampling. [Read the release notes](https://github.com/imparexa/Jasper-Shaders/releases/tag/v1.6.0).
+Version 1.6.0 introduced reflections on ice, gentle plant movement and smoother edges with temporal supersampling. [Read the release notes](https://github.com/imparexa/Jasper-Shaders/releases/tag/v1.6.0).
 
 | Edition | What to expect | Download |
 | --- | --- | --- |

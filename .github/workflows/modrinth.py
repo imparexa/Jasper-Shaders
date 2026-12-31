@@ -54,8 +54,23 @@ def update(text, versions):
                               f"[Read the release notes]({url})", text)
         if count != 1:
             raise ValueError("Check the release notes link")
-        return text, "Bumped version to " + version
-    return text, f"Updated {edition} download to {version}"
+        return text, version
+    return text, current
+
+
+def refresh_labels(version):
+    if not re.fullmatch(VERSION, version):
+        raise ValueError("Invalid version")
+    for filename in (".github/README.md", "config/README.md", "docs/DEVELOPMENT.md",
+                     "shaders/README.md", ".gitattributes", ".gitignore", "LICENSE"):
+        path = Path(filename)
+        label = "Latest Modrinth release: "
+        original = path.read_bytes().decode("utf-8")
+        updated, count = re.subn(label + VERSION, label + version, original)
+        if count != 1:
+            raise ValueError(f"Check the release label in {filename}")
+        if updated != original:
+            path.write_bytes(updated.encode("utf-8"))
 
 
 if __name__ == "__main__":
@@ -66,5 +81,6 @@ if __name__ == "__main__":
     path = Path("README.md")
     result, message = update(path.read_text(encoding="utf-8"), releases)
     if message:
+        refresh_labels(message)
         path.write_bytes(result.encode("utf-8"))
         print(message)

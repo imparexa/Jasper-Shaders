@@ -9,3 +9,5 @@ Each edition file lists the source files and capabilities for one build. The ver
 | OptiFine | [optifine.json](optifine.json) |
 
 [Shared presets](shared-presets.json) control settings across editions. See the [source guide](../docs/DEVELOPMENT.md) for the shader layout.
+
+<!-- Latest Modrinth release: 1.6.0 -->
