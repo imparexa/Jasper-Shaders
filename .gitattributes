@@ -1,13 +1,9 @@
-# Minecraft shader stages, including compute shaders (.csh also means C shell).
+# Minecraft shader stages
 *.glsl linguist-language=GLSL
 *.vsh linguist-language=GLSL
 *.fsh linguist-language=GLSL
 *.csh linguist-language=GLSL
 
-# Keep regression fixtures and test drivers out of the language breakdown.
-# The Python pack builder and validators still count.
-test_*.py linguist-detectable=false
-
-# Keep shader and configuration bytes identical across platforms for checksum verification.
+# Preserve exact shader and configuration bytes across platforms.
 shaders/** -text
 config/** -text
