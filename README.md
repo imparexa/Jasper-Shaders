@@ -29,13 +29,13 @@
 
 ## Download Jasper Shaders 1.6.0
 
-This release adds reflections on ice, gentle plant movement and smoother edges with temporal supersampling. [Read the release notes](https://github.com/imparexa/Jasper-Shaders/releases/tag/v1.6.0).
+Version 1.6.0 adds reflections on ice, gentle plant movement and smoother edges with temporal supersampling. [Read the release notes](https://github.com/imparexa/Jasper-Shaders/releases/tag/v1.6.0).
 
 | Edition | What to expect | Download |
 | --- | --- | --- |
 | **Iris · Windows** | Recommended for colored voxel lighting | [Iris v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-Iris.zip) |
 | **Iris · macOS** | Mac preset and colored handheld light | [macOS v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-macOS.zip) |
-| **OptiFine** | Fallback lighting and less frequent updates | [See Modrinth](https://modrinth.com/shader/jasper-shaders/versions?l=optifine) |
+| **OptiFine** | Fallback lighting and less frequent updates | [OptiFine v1.5.6 ↗](https://modrinth.com/shader/jasper-shaders/version/f9Fw7GBU) |
 
 **Looking for a different version?** Filter by Minecraft version on [Modrinth](https://modrinth.com/shader/jasper-shaders/versions).
 
@@ -69,9 +69,9 @@ Jasper Shaders supports NVIDIA graphics and Intel and AMD processors. Intel and 
 
 ## Source and licence
 
-For a local build, run `python3 tools/build.py --release` from the repository root or double-click `tools/build.bat` on Windows. The three ZIPs appear in `dist/`.
+Use the [Modrinth downloads](https://modrinth.com/shader/jasper-shaders/versions) to play. This repository contains the editable sources.
 
-Explore the [shared shaders](shaders/shared/shaders), [platform files](shaders/platform) and [templates](shaders/templates/shaders). The [development guide](docs/DEVELOPMENT.md) covers building, testing and version history.
+Explore the [shared shaders](shaders/shared/shaders), [platform files](shaders/platform) and [templates](shaders/templates/shaders). The [source guide](docs/DEVELOPMENT.md) maps each effect to its files.
 
 **© 2026 Jasper** · [Jasper Shaders Personal Use Licence](LICENSE)
 
