@@ -1,0 +1,31 @@
+name: Update Modrinth links
+on:
+  schedule:
+    - cron: '12,27,42,57 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/modrinth.yml', '.github/workflows/modrinth.py']
+permissions:
+  contents: write
+concurrency: modrinth-links
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check published editions
+        run: |
+          set -eu
+          title=$(python3 .github/workflows/modrinth.py)
+          if git diff --quiet -- README.md; then
+            echo "Downloads are current."
+            exit 0
+          fi
+          test -n "$title"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$title" -- README.md
+          git push origin HEAD:main
