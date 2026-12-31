@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>A medium-weight shader pack for Minecraft Java Edition</strong><br>
-  Colored lighting, realistic water, soft shadows and sun rays from the Overworld to the End.
+  <strong>Jasper Shaders · Minecraft Java Edition</strong><br>
+  A medium-weight shader pack with colored lighting, realistic water, sun rays and soft shadows.
 </p>
 
 <p align="center">
@@ -15,21 +15,23 @@
 </p>
 
 <p align="center">
-  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/dcff2d48f2aa3b1f0201a3404ecc971ada17f66e.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/dcff2d48f2aa3b1f0201a3404ecc971ada17f66e_350.webp" alt="Mountain with realistic clouds"></a>
-  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/165010042dd3392efd9f8b946eaf906f2773a62f.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/165010042dd3392efd9f8b946eaf906f2773a62f_350.webp" alt="Ores + Colored Lighting"></a><br>
-  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/d8c2a762a609b078d4ec880df6dda75a859022ef.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/d8c2a762a609b078d4ec880df6dda75a859022ef_350.webp" alt="Underwater Sun Rays"></a>
-  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/9623cc016294c6e3c91703b12385609fdc8a23f5.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/9623cc016294c6e3c91703b12385609fdc8a23f5_350.webp" alt="End overhaul"></a>
+  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/dcff2d48f2aa3b1f0201a3404ecc971ada17f66e.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/dcff2d48f2aa3b1f0201a3404ecc971ada17f66e.png" alt="Volumetric clouds above a mountain ridge"></a>
+  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/06bda8bf889e21e8adcc9e769438650dc7c3e204.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/06bda8bf889e21e8adcc9e769438650dc7c3e204.png" alt="Ores + Colored Lighting"></a><br>
+  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/d8c2a762a609b078d4ec880df6dda75a859022ef.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/d8c2a762a609b078d4ec880df6dda75a859022ef.png" alt="Sun rays filtering through water"></a>
+  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/9623cc016294c6e3c91703b12385609fdc8a23f5.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/9623cc016294c6e3c91703b12385609fdc8a23f5.png" alt="Ringed planet in the End"></a>
 </p>
 
-## Choose your edition
+## Download Jasper Shaders 1.6.0
 
-**Iris is recommended.** Choose the ZIP that matches your setup. For older Minecraft versions, check [Versions on Modrinth](https://modrinth.com/shader/jasper-shaders/versions).
+This release adds reflections on ice, gentle plant movement and smoother edges with temporal supersampling. [Read the release notes](https://github.com/imparexa/Jasper-Shaders/releases/tag/v1.6.0).
 
 | Edition | What to expect | Download |
 | --- | --- | --- |
-| **Iris · Windows** | Full effects, including colored voxel lighting | [Iris v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-Iris.zip) |
-| **Iris · macOS** | Mac settings and colored handheld light, with limited effects | [macOS v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-macOS.zip) |
-| **OptiFine** | Alternative lighting for OptiFine, with less frequent updates | [OptiFine v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-OptiFine.zip) |
+| **Iris · Windows** | Recommended for colored voxel lighting | [Iris v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-Iris.zip) |
+| **Iris · macOS** | Mac preset and colored handheld light | [macOS v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-macOS.zip) |
+| **OptiFine** | Fallback lighting and less frequent updates | [OptiFine v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-OptiFine.zip) |
+
+**Looking for a different version?** Filter by Minecraft version on [Modrinth](https://modrinth.com/shader/jasper-shaders/versions).
 
 ## Features
 
@@ -41,8 +43,8 @@
 ## Installation
 
 1. Install [Iris](https://www.irisshaders.dev/) or [OptiFine](https://optifine.net/downloads) for your version of Minecraft.
-2. Download one of the three shader packs above. **Leave the ZIP compressed.**
-3. Open the shader menu in Minecraft, open the shader pack folder and drop the ZIP inside.
+2. Download the ZIP for your setup from the table above. **Leave it compressed.**
+3. In Minecraft’s video settings, open **Shader Packs** (Iris) or **Shaders** (OptiFine). Open the folder from that menu and drop the ZIP inside.
 4. Select **Jasper Shaders** and apply your settings.
 
 > [!TIP]
@@ -54,6 +56,10 @@
 Jasper supports NVIDIA graphics and Intel and AMD processors. Intel and AMD graphics have yet to be confirmed. On Apple hardware, use the macOS edition. Performance and available effects vary by device.
 
 </details>
+
+## Help and feedback
+
+[Report a bug](https://github.com/imparexa/Jasper-Shaders/issues/new) or [join the Discord](https://discord.gg/csYfeBDNfJ). Include your Minecraft version, shader edition, loader version, graphics card and preset. A screenshot and steps to reproduce the issue help too.
 
 ## Source and licence
 

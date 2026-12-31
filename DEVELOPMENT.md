@@ -1,56 +1,32 @@
 # Building Jasper Shaders
 
-[Back to Jasper Shaders](README.md) · [Version history](#version-history)
+[Downloads](README.md) · [Source map](#source-map) · [Testing](#testing) · [Version history](#version-history)
+
+The three editions share one source tree. Changes to a template can affect every edition that uses it. Build all three before comparing results.
 
 ## First build
 
-Use Python 3.9 or newer. The builder uses only the standard library.
+Use Python 3.9 or newer. The builder needs only the standard library. Run these commands from the directory containing [build.py](build.py).
 
-1. Clone the repository or extract the GitHub source ZIP. Open the folder containing `build.py`.
-2. On Windows, double-click **build.bat**. Alternatively open a terminal here and run:
+| Platform | Build all three ZIPs | Run the regression tests |
+| --- | --- | --- |
+| Windows | `py build.py --release` | `py -m unittest` |
+| macOS or Linux | `python3 build.py --release` | `python3 -m unittest` |
 
-   ```sh
-   python build.py --release
-   ```
-3. Find the three Minecraft-ready shaderpack ZIPs in `dist/`:
+On Windows you can also double-click [build.bat](build.bat). The builder replaces same-named ZIPs in `dist/` and writes a validation report for each edition. Put the appropriate ZIP in Minecraft’s `shaderpacks` folder. Keep the ZIP compressed.
 
-   - `Jasper-Shaders-v1.6.0-Iris.zip`
-   - `Jasper-Shaders-v1.6.0-OptiFine.zip`
-   - `Jasper-Shaders-v1.6.0-macOS.zip`
+## Source map
 
-4. Put the appropriate ZIP in Minecraft's `shaderpacks` folder. Do not install this development ZIP as a shaderpack.
-
-The builder writes to `dist/` and replaces existing ZIPs with matching names.
-
-
-## Where to edit
-
-| Location | Purpose |
+| Area | Start here |
 | --- | --- |
-| `src/shared/` | Identical files shared by all three platforms. New files here automatically ship in all three builds. |
-| `src/templates/` | One editable source for similar shaders, settings, translations and pass wrappers. Platform differences use explicit build-time cases. `.jpt` files never ship in the pack. |
-| `src/platform/` | Unique files, substantially separate resources, and files shared by only a subset. Each config explicitly maps these to output paths. |
-| `config/iris.json`, `optifine.json`, `macos.json` | Versions, editions, capability contracts, and output-file selections. |
-| `config/shared-presets.json` | 63 preset tokens that have exactly matching values across the relevant original versions. Edit once to update every applicable profile. |
-| `baseline/` | Original per-file SHA-256 hashes and original upload hashes. Keep these immutable as the migration reference. |
-| `reports/` | Full file comparison, original shader diffs, structure listings and current QA evidence. |
-| `dist/` | Generated packs and per-platform validation reports. Do not edit generated files. |
+| Water and ice | [Wave normals and reflections](src/templates/shaders/lib/water.glsl.jpt) |
+| Sky and weather | [Clouds](src/templates/shaders/lib/distant_clouds.glsl.jpt) · [Atmosphere](src/templates/shaders/lib/atmosphere.glsl.jpt) · [Sun rays](src/templates/shaders/lib/sunrays.glsl.jpt) |
+| Light and shadow | [Lighting](src/templates/shaders/lib/lighting.glsl.jpt) · [Shadows](src/templates/shaders/lib/shadows.glsl.jpt) |
+| Anti-aliasing | [Temporal resolve](src/templates/shaders/lib/taa.fsh.jpt) |
+| Settings | [Defaults](src/templates/shaders/lib/settings.glsl.jpt) · [Menus](src/templates/shaders/shaders.properties.jpt) · [Translations](src/templates/shaders/lang) · [Presets](config/shared-presets.json) |
+| Edition settings | [Iris](config/iris.json) · [macOS](config/macos.json) · [OptiFine](config/optifine.json) |
 
-`src/platform/iris-macos/` means a file is shared by those two platforms. It is stored once and referenced by both configurations. Shared files cannot silently override platform mappings: collisions fail the build.
-
-## Make a shared change once
-
-**Water:** edit `src/templates/shaders/lib/water.glsl.jpt`. For example, `waterNoise`, `waveNormal`, and the common reflection calculation live here once. A normal line outside a CASE group reaches all versions using that template. The macOS early exit and reflection step cap remain in macOS cases.
-
-**Clouds:** edit `src/templates/shaders/lib/distant_clouds.glsl.jpt`. Shared density/noise code propagates to all builds. Keep the macOS layer-return implementation and its separate resolve passes intact.
-
-**Fog/atmosphere:** edit `src/templates/shaders/lib/atmosphere.glsl.jpt`. The OptiFine Nether closure and Iris celestial integration remain explicit platform choices.
-
-**Lighting/shadows:** edit the corresponding `lighting.glsl.jpt` and `shadows.glsl.jpt` files. Common expressions are shared; changing voxel logic requires the Iris branch. Changing a shared function's interface also requires updating callers in the platform branches that use it.
-
-**Settings:** edit `src/templates/shaders/lib/settings.glsl.jpt`. Shared defaults affect all three packs. Presets can override defaults, so update `config/shared-presets.json` for common preset values too. Platform-only preset values remain in `shaders.properties.jpt`.
-
-Run `python build.py` after editing and review `dist/*-validation.json`. Baseline differences are reported, not rejected during normal development.
+Files in [src/shared](src/shared) ship in every pack. The builder expands [templates](src/templates) and copies [platform files](src/platform) according to each edition’s configuration. Each output path must have a single source. For example, the Iris and macOS configurations both reference files from [iris-macos](src/platform/iris-macos).
 
 ## Template syntax
 
@@ -81,9 +57,11 @@ A feature with several implementations can use a CASE group at the call site, pl
 5. For a platform-only file, put it under `src/platform/<platform>/shaders/lib/` and add a mapping in that platform's `files` object, for example:
 
    ```json
-   "shaders/lib/my_effect.glsl": {
-     "source": "src/platform/iris/shaders/lib/my_effect.glsl",
-     "template": false
+   {
+     "shaders/lib/my_effect.glsl": {
+       "source": "src/platform/iris/shaders/lib/my_effect.glsl",
+       "template": false
+     }
    }
    ```
 
@@ -93,63 +71,36 @@ A feature with several implementations can use a CASE group at the call site, pl
 
 Platform capabilities are enforced contracts, not switches that synthesize missing implementations. Flipping `compute` or `voxel_lighting` in a fallback config fails validation.
 
-## Commands and releases
+## Testing
 
-```sh
-python build.py                         # all three; reports changes from migration baseline
-python build.py --variant iris          # only Iris
-python build.py --check-baseline        # exact original reconstruction; fails after intentional edits
-python -m unittest -v test_build test_optimization_math        # migration and builder regression tests
-python build.py --release               # regenerate SHA256SUMS after intentional edits
-python tools/validate_gl.py             # optional Linux Mesa/EGL compile/link checks
-```
+Run the regression suite above, then check the JSON reports in `dist/`. For a quicker iteration, run `python3 build.py --variant iris`, replacing `iris` with `macos` or `optifine` as needed.
 
-The original migration hashes remain immutable. The regression suite compares against fingerprints of the uploaded master in `reports/performance-input-hashes.json` and permits only the reviewed performance files, while retaining End-port and platform checks. `--check-baseline` intentionally fails on all three edited variants. Review future deltas and update scoped tests rather than replacing the migration hashes.
+- [Baseline hashes](baseline) describe the original migration. The current shaders have intentional changes, so `--check-baseline` is expected to flag differences.
+- [Historical reports](reports) document earlier builds. The optional [Mesa validator](tools/validate_gl.py) checks shader compilation and linking on Linux with Mesa and EGL.
+- For a release, update the version in each affected configuration, run the tests, build with `--release` to refresh checksums and inspect the changed files.
 
-For a release:
+### In Minecraft
 
-1. Edit `version` in the applicable `config/*.json` files. Versions are independent.
-2. Update release documentation/changelogs. The builder does not globally search-and-replace version numbers inside historical documents.
-3. Run tests, build with `--release`, and inspect the generated validation reports and changed-file list.
-4. Test inside Minecraft using the checklist below.
-5. Publish the appropriate ZIP from `dist/` on Modrinth/CurseForge. Keep the master project in version control or backed up between updates.
-
-Legacy README files, tools and validation JSON remain preserved for provenance. Current performance evidence is listed in `reports/PERFORMANCE-VALIDATION.json`. The End ports have refreshed SHA256SUMS; Iris retains its original files. Those legacy reports describe past checks, not this build. After edits, `--release` updates SHA256SUMS; current build evidence lives beside the ZIPs and in this project's `reports/`. Legacy prose, file trees and test records need editorial updates before presenting them as current release documentation.
-
-
-## Testing in Minecraft
-
-Static and Mesa checks do not establish in-game compatibility, visual equivalence or FPS. Check each pack against its uploaded original under the same world, time, weather, resolution and preset:
+Use the same world, camera, time, weather, resolution and preset for each comparison. Static checks cannot establish frame rate or visual quality.
 
 - All shipped presets and Overworld, Nether and End; reload and switch dimensions.
 - Clouds at multiple altitudes, water above/below the surface, reflections, shadows, fog, TAA, bloom, DOF and motion blur.
 - Iris: colored block lighting, voxel GI, distance/cascade transitions, portals/gateways, handheld lighting, End aurora and planet shafts.
 - OptiFine: fallback lighting, uniform/resource detection, Nether boundaries, and shader error logs.
 - macOS on Apple Silicon: colored handheld light, colored shadows, volume reconstruction, MACOS preset, reflection limits and actual Apple driver compilation.
-- Compare FPS/frame times under controlled conditions. This migration does not claim an FPS improvement.
+- Compare FPS/frame times under controlled conditions.
 
 The End planet artwork and aurora are now shared by all three platforms. Only the voxel-shadowed planet shafts remain Iris-only; see `reports/END-PORT.md` for the exact dependency and validation limits.
 
 ## Version history
 
-**Jasper Shaders v1.6.0** increases the visibility of scenery on bright ice using the same reflection traces. Adjust Ice Reflection Strength under Water & Reflections. A value of zero disables the effect.
+| Version | Changes |
+| --- | --- |
+| [1.6.0](https://github.com/imparexa/Jasper-Shaders/releases/tag/v1.6.0) | Stronger reflections on bright ice. Adjust **Water & Reflections → Ice Reflection Strength**. |
+| 1.5.11–1.5.12 | Reflections extended from regular and frosted ice to packed ice, blue ice and related blocks. |
+| 1.5.10 | Gentle plant and leaf movement, adjustable in **Vegetation → Plant & Leaf Sway**. |
+| 1.5.8–1.5.9 | [Adaptive anti-aliasing](reports/AA-1.5.8.md) followed by [eight-phase temporal supersampling](reports/AA-1.5.9.md). |
+| 1.5.7 | Resolved an Iris GLSL keyword conflict in ground mist and End effects. |
+| 1.5.1–1.5.2 | [End effects on macOS and OptiFine](reports/END-PORT.md) and an [OptiFine packaging fix](reports/OPTIFINE-PACKAGING-FIX.md). |
 
-**Jasper Shaders v1.5.12** extends scenery reflections to packed ice, chiseled packed ice, packed ice bricks, slabs, stairs, walls, blue ice, brittle ice and ice crystals. Use Water & Reflections → Ice Reflection Strength. Water & Ice Reflection Quality controls screen-space tracing.
-
-**Jasper Shaders v1.5.11** adds reflections on regular and frosted ice, with softer sky reflections on packed and blue ice. Adjust Water & Reflections → Ice Reflection Strength. The default is 1.0 and zero disables it.
-
-**Jasper Shaders v1.5.10** adds gentle wind and underwater movement to all three editions. Disable it in Shader Settings → Vegetation → Plant & Leaf Sway. Motion fades between 32 and 80 blocks to limit distant shimmer.
-
-**Jasper Shaders v1.5.9** uses eight-phase temporal supersampling on all three platforms. TAA is enabled by default. See [test results and limitations](reports/AA-1.5.9.md).
-
-**Jasper Shaders v1.5.8** adds adaptive temporal anti-aliasing to Windows Iris, macOS Iris and OptiFine. Start with default settings. See [motion tests and GPU timings](reports/AA-1.5.8.md).
-
-Previous release **Jasper Shaders v1.5.7 for Iris on Minecraft 26.4 and 26.4.1** uses `patchWeight` in the ground mist and End effects to avoid the Iris 1.12 GLSL keyword conflict. Rebuild just these two packs with `py build.py --variant iris --variant macos --release` on Windows. The OptiFine package is unchanged.
-
-Previous update: **softer snow and desert highlights on all three editions**. Snow, snow layers, powder snow, sand and sandstone receive a modest brightness reduction that fades out in dim lighting. Existing ore glow, subtle Iris ore lighting, rainbow outline and plant-shadow fixes are preserved. See [terrain notes](reports/SOFT-TERRAIN.md).
-
-Previous candidate: **perf3 — Iris temporal surface-shadow test**. Read [changes and the three-mode test](reports/PERF3-NOTES.md) and [validation](reports/PERF3-VALIDATION.json). The Shadows menu has Temporal, Full (perf2 Reference), and Diagnostic: Shadows Off. Temporal is the test default; Full preserves the known-good filter. Minecraft FPS and moving-edge quality still need user testing. OptiFine/macOS remain at perf2 and are byte-identical to the previous builds. Older PERF2/PERFORMANCE reports describe earlier candidates.
-
-Previous update: **OptiFine 1.5.2 ZIP packaging fix**, retaining the macOS 1.5.1 End port. See [packaging fix details](reports/OPTIFINE-PACKAGING-FIX.md). Planet, rings, halo and aurora are now shared with Iris; voxel-shadowed planet shafts remain Iris-only. See [End port details](reports/END-PORT.md).
-
-
+Earlier development notes cover [terrain highlights](reports/SOFT-TERRAIN.md) and [temporal shadows](reports/PERF3-NOTES.md).
