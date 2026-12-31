@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/dcff2d48f2aa3b1f0201a3404ecc971ada17f66e.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/dcff2d48f2aa3b1f0201a3404ecc971ada17f66e.png" alt="Volumetric clouds above a mountain ridge"></a>
-  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/06bda8bf889e21e8adcc9e769438650dc7c3e204.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/06bda8bf889e21e8adcc9e769438650dc7c3e204.png" alt="Ores + Colored Lighting"></a><br>
+  <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/06bda8bf889e21e8adcc9e769438650dc7c3e204.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/06bda8bf889e21e8adcc9e769438650dc7c3e204.png" alt="Sunlight reflected in the water beside a sandy beach"></a><br>
   <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/d8c2a762a609b078d4ec880df6dda75a859022ef.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/d8c2a762a609b078d4ec880df6dda75a859022ef.png" alt="Sun rays filtering through water"></a>
   <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/9623cc016294c6e3c91703b12385609fdc8a23f5.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/9623cc016294c6e3c91703b12385609fdc8a23f5.png" alt="Ringed planet in the End"></a>
 </p>
