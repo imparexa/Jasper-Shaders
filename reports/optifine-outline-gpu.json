@@ -1,0 +1,26 @@
+{
+  "minecraft_tested": false,
+  "checks": [
+    {
+      "dimension": "overworld",
+      "alpha_0_4_survives_cutoff_0_5": true,
+      "rainbow_toggle_changes_color": true,
+      "non_outline_unchanged": true,
+      "previous_discard_reproduced": true
+    },
+    {
+      "dimension": "world-1",
+      "alpha_0_4_survives_cutoff_0_5": true,
+      "rainbow_toggle_changes_color": true,
+      "non_outline_unchanged": true,
+      "previous_discard_reproduced": true
+    },
+    {
+      "dimension": "world1",
+      "alpha_0_4_survives_cutoff_0_5": true,
+      "rainbow_toggle_changes_color": true,
+      "non_outline_unchanged": true,
+      "previous_discard_reproduced": true
+    }
+  ]
+}

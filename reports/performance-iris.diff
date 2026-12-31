@@ -1,0 +1,273 @@
+--- input/shaders/lib/distant_clouds.glsl
++++ perf1/shaders/lib/distant_clouds.glsl
+@@ -51,7 +51,10 @@
+     // Preserve vertical detail when changing horizontal formation size.
+     p.y=((world.y-CLOUD_HEIGHT)*88.0/CLOUD_THICKNESS+CLOUD_HEIGHT)/150.0;
+     float coverage=mix(0.61-0.30*CLOUD_COVERAGE,0.49-0.30*CLOUD_COVERAGE,rainStrength);
+-    float shape=cloudNoise3(p)*0.60+cloudNoise3(p*2.03+17.0)*0.28;
++    float shape=cloudNoise3(p)*0.60;
++    // The two remaining noise octaves contribute at most 0.40.
++    if(shape+0.40<=coverage) return 0.0;
++    shape+=cloudNoise3(p*2.03+17.0)*0.28;
+     // Exact upper-bound rejection: the final octave contributes at most 0.12.
+     if(shape+0.12<=coverage) return 0.0;
+     shape+=cloudNoise3(p*4.11+41.0)*0.12;
+--- input/shaders/lib/end_volumetrics.glsl
++++ perf1/shaders/lib/end_volumetrics.glsl
+@@ -129,6 +129,8 @@
+         // smoothly in world space, independently of the camera.
+         vec2 column=vec2(dot(world,endLightRight()),dot(world,endLightUp()));
+         float focus=endShaftFocus(column);
++        // Exact zero focus contributes no radiance; retain all nonzero samples.
++        if(focus==0.0) continue;
+         float fade=1.0-smoothstep(range*0.65,range,travel);
+         sum+=endAirVisibility(relative)*focus*fade*exp(-travel*0.009)*(finish-start);
+     }
+--- input/shaders/lib/final.fsh
++++ perf1/shaders/lib/final.fsh
+@@ -63,11 +63,13 @@
+     // sky, clouds and bright emission are covered. Darkness uses the stable
+     // effect strength (including fade-in/out), not only the lightmap pulse.
+     // Like Blindness, retain nearby visibility and hide the distant scene.
++    float obscuredVision=max(sat(blindness),sat(darknessFactor));
++    if(obscuredVision>0.0) {
+     float sceneDepth=texture(depthtex0,clamp(texcoord,vec2(0.0),vec2(1.0))).r;
+     float sceneDistance=sceneDepth>=1.0?1e6:length(viewPosition(texcoord,sceneDepth));
+-    float obscuredVision=max(sat(blindness),sat(darknessFactor));
+     float statusFog=obscuredVision*smoothstep(2.0,7.0,sceneDistance);
+     c*=1.0-statusFog;
++    }
+     c=encodeSRGB(c);
+     // Shared RGB noise avoids chromatic speckles; exact black stays black.
+     float ditherWeight=smoothstep(0.0,2.0/255.0,luma(c));
+--- input/shaders/lib/geometry.fsh
++++ perf1/shaders/lib/geometry.fsh
+@@ -22,10 +22,11 @@
+ #ifdef BASIC
+     vec4 base=tint;
+ #else
+-    vec4 base=texture(gtexture,texcoord)*tint;
++    vec4 atlasSample=texture(gtexture,texcoord);
++    vec4 base=atlasSample*tint;
+ #endif
+ #ifdef TERRAIN
+-    if(texture(gtexture,texcoord).a<max(alphaTestRef,0.001)) discard;
++    if(atlasSample.a<max(alphaTestRef,0.001)) discard;
+ #else
+     if(base.a<max(alphaTestRef,0.001)) discard;
+ #endif
+@@ -39,7 +40,7 @@
+ #ifdef TERRAIN
+     // separateAo moves terrain AO from RGB to alpha. Alpha is not translucency here.
+     ao=tint.a;
+-    base.a=texture(gtexture,texcoord).a;
++    base.a=atlasSample.a;
+ #endif
+     float emission=blockEmission;
+     if(material==12020) {
+@@ -57,11 +58,7 @@
+ #ifdef HAND
+     receiveShadow=false;
+ #endif
+-#ifdef UNLIT
+-    vec3 color=albedo;
+-#else
+-    vec3 color=lightSurface(albedo,n,viewPos,lmcoord,ao,emission,receiveShadow);
+-#endif
++    vec3 color;
+ #ifdef WATER
+     if(material==10001) {
+         vec3 wp=(gbufferModelViewInverse*vec4(viewPos,1.0)).xyz+cameraPosition;
+@@ -86,7 +83,7 @@
+         // Do not apply an extra deep-water layer when looking out of the water.
+         if(isEyeInWater==1) absorption=vec3(1.0);
+         // Minecraft animates the atlas sprite; sample its original, tile-safe UV.
+-        float spriteDetail=clamp(luma(texture(gtexture,texcoord).rgb)*1.6+0.55,0.65,1.3);
++        float spriteDetail=clamp(luma(atlasSample.rgb)*1.6+0.55,0.65,1.3);
+         // Retain animated texture on falling curtains, not opaque-looking
+         // atlas patches on a level pool.
+         float surfaceDetail=mix(spriteDetail,1.0,levelSurface);
+@@ -113,7 +110,7 @@
+         float waterAlpha=1.0-transmission;
+         fresnel=min(fresnel,waterAlpha);
+         vec3 reflection=vec3(0.0);
+-        if(levelSurface>0.0) reflection=waterReflection(viewPos,n,skyAccess);
++        if(fresnel>0.0) reflection=waterReflection(viewPos,n,skyAccess);
+         // The intervening air is independent of the viewer's light level.
+         // Match terrain fog on shaded water without a cave-entry switch.
+         float airAccess=skyAccess;
+@@ -136,6 +133,11 @@
+         return;
+     }
+ #endif
++#ifdef UNLIT
++    color=albedo;
++#else
++    color=lightSurface(albedo,n,viewPos,lmcoord,ao,emission,receiveShadow);
++#endif
+ #ifndef HAND
+     color=applyFog(color,viewPos,sat((lmcoord.y-0.03125)/0.9375));
+ #endif
+--- input/shaders/lib/light_propagate.glsl
++++ perf1/shaders/lib/light_propagate.glsl
+@@ -1,7 +1,9 @@
+ #include "/lib/shadows.glsl"
+ #include "/lib/light_palette.glsl"
+ layout(local_size_x=4,local_size_y=4,local_size_z=4) in;
+-#if LIGHT_CASCADES == 1
++#if COLORED_LIGHTING == 0 && VOXEL_GI == 0
++const ivec3 workGroups=ivec3(1,1,1);
++#elif LIGHT_CASCADES == 1
+ const ivec3 workGroups=ivec3(16,16,16);
+ #elif LIGHT_CASCADES == 2
+ const ivec3 workGroups=ivec3(16,16,32);
+@@ -53,6 +55,7 @@
+ #endif
+ }
+ void main() {
++#if COLORED_LIGHTING == 1 || VOXEL_GI == 1
+     ivec3 packedCell=ivec3(gl_GlobalInvocationID);
+     int cascade=packedCell.z/64;
+     ivec3 offset=ivec3(0,0,cascade*64);
+@@ -60,6 +63,13 @@
+     float cellSize=exp2(float(cascade));
+     uint word=imageLoad(voxelMaterial,packedCell).r;
+     uint kind=word>>24u;
++#if VOXEL_GI == 0
++    // Opaque cells discard all transported lamps; GI has no consumer.
++    if(kind==1u) {
++        imageStore(WRITE_LAMP,packedCell,vec4(0.0,0.0,0.0,1.0));
++        return;
++    }
++#endif
+     vec3 albedo=voxelRGB(word);
+     vec3 lamps=vec3(0.0),bounce=vec3(0.0),incident=vec3(0.0);
+     float solarBounce=0.0;
+@@ -129,12 +139,9 @@
+         vec3 source=albedo*(2.2*level*level);
+         lamps=max(lamps,source);
+     }
+-#if COLORED_LIGHTING == 0
+-    // Keep transport available to GI, but hide it in surface shading.
++    imageStore(WRITE_LAMP,packedCell,vec4(clamp(lamps,0.0,8.0),1.0));
++#if VOXEL_GI == 1
++    imageStore(WRITE_GI,packedCell,vec4(clamp(bounce,0.0,4.0),clamp(solarBounce,0.0,4.0)));
+ #endif
+-#if VOXEL_GI == 0
+-    bounce=vec3(0.0);
+ #endif
+-    imageStore(WRITE_LAMP,packedCell,vec4(clamp(lamps,0.0,8.0),1.0));
+-    imageStore(WRITE_GI,packedCell,vec4(clamp(bounce,0.0,4.0),clamp(solarBounce,0.0,4.0)));
+ }
+--- input/shaders/lib/lighting.glsl
++++ perf1/shaders/lib/lighting.glsl
+@@ -28,7 +28,9 @@
+     ambient*=SKY_AMBIENT*sky*(0.65+0.35*sat(worldN.y*0.5+0.5));
+     vec3 L=safeNormalize(shadowLightPosition);
+     float ndl=max(dot(normal,L),0.0);
+-    vec3 visibility=receiveShadow?shadowTransmission(vp,normal):vec3(1.0);
++    vec3 visibility=vec3(1.0);
++    // Zero direct-light factors make shadow visibility irrelevant.
++    if(receiveShadow && ndl>0.0 && sky>0.0) visibility=shadowTransmission(vp,normal);
+     // Skylight prevents unshadowed chunks/caves outside the map receiving sunlight.
+     float horizon=smoothstep(0.015,0.10,abs(sunDirection().y));
+     direct=directColor()*ndl*visibility*pow(sky,3.0)*horizon;
+--- input/shaders/lib/shadows.glsl
++++ perf1/shaders/lib/shadows.glsl
+@@ -6,7 +6,9 @@
+     ivec2 size=textureSize(shadowtex0,0);
+     if(any(lessThan(pixel,ivec2(0))) || any(greaterThanEqual(pixel,size))) return vec3(0.0);
+     float front=step(depth,texelFetch(shadowtex0,pixel,0).r);
++    if(front==1.0) return vec3(1.0);
+     float opaque=step(depth,texelFetch(shadowtex1,pixel,0).r);
++    if(opaque==0.0) return vec3(0.0);
+     vec3 tint=texelFetch(shadowcolor0,pixel,0).rgb;
+     return mix(tint*opaque,vec3(1.0),front);
+ }
+--- input/shaders/lib/sunrays.glsl
++++ perf1/shaders/lib/sunrays.glsl
+@@ -18,6 +18,7 @@
+         ivec2 tap=pixel+ivec2(i&1,i>>1);
+         if(any(lessThan(tap,ivec2(0))) || any(greaterThanEqual(tap,size))) return 0.0;
+         visible=min(visible,step(q.z,texelFetch(shadowtex0,tap,0).r));
++        if(visible==0.0) return 0.0;
+     }
+     return visible*(1.0-smoothstep(shadowDistance*0.76,shadowDistance*0.94,distanceToCamera));
+ }
+@@ -54,6 +55,8 @@
+         float travel=mix(start,end,jitter);
+         vec3 relative=origin+worldRay*travel;
+         float visible=raySunVisibility(relative);
++        // Fully occluded samples contribute zero, including underwater focus.
++        if(visible==0.0) continue;
+         vec3 attenuation=vec3(exp(-travel*0.012));
+         float density=0.00085;
+         if(underwater) {
+--- input/shaders/lib/taa.fsh
++++ perf1/shaders/lib/taa.fsh
+@@ -25,13 +25,17 @@
+ // Fixed spatial edge filter: independent of frameCounter and time.
+ // Work in compressed luminance to keep HDR highlights from dominating direction.
+ float edgeLuma(vec3 c) { float y=luma(max(c,vec3(0.0)));return y/(1.0+y); }
++vec3 currentPixel(ivec2 p) {
++    return texelFetch(colortex0,clamp(p,ivec2(0),textureSize(colortex0,0)-1),0).rgb;
++}
+ vec3 edgeAA(vec2 uv,vec3 center) {
+     if(TAA_EDGE_STRENGTH<=0.0) return center;
+     vec2 pixel=1.0/vec2(viewWidth,viewHeight);
+-    float nw=edgeLuma(sampleLinear(colortex0,uv+vec2(-1,1)*pixel));
+-    float ne=edgeLuma(sampleLinear(colortex0,uv+vec2(1,1)*pixel));
+-    float sw=edgeLuma(sampleLinear(colortex0,uv+vec2(-1,-1)*pixel));
+-    float se=edgeLuma(sampleLinear(colortex0,uv+vec2(1,-1)*pixel));
++    float nw=edgeLuma(currentPixel(ivec2(gl_FragCoord.xy)+ivec2(-1,1)));
++    float ne=edgeLuma(currentPixel(ivec2(gl_FragCoord.xy)+ivec2(1,1)));
++    float sw=edgeLuma(currentPixel(ivec2(gl_FragCoord.xy)+ivec2(-1,-1)));
++    float se=edgeLuma(currentPixel(ivec2(gl_FragCoord.xy)+ivec2(1,-1)));
++
+     float m=edgeLuma(center);
+     float low=min(m,min(min(nw,ne),min(sw,se)));
+     float high=max(m,max(max(nw,ne),max(sw,se)));
+@@ -83,7 +87,8 @@
+     if(valid) {
+         vec3 lo=current,hi=current,mean=vec3(0.0),second=vec3(0.0);
+         for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++) {
+-            vec3 c=sampleLinear(colortex0,clamp(currentUV+vec2(x,y)*pixel,pixel*0.5,1.0-pixel*0.5));
++            vec3 c=currentPixel(ivec2(gl_FragCoord.xy)+ivec2(x,y));
++
+             lo=min(lo,c);hi=max(hi,c);mean+=c;second+=c*c;
+         }
+         mean/=9.0;second/=9.0;
+--- input/shaders/lib/voxel_write.glsl
++++ perf1/shaders/lib/voxel_write.glsl
+@@ -9,6 +9,9 @@
+ // Atomic max avoids undefined writes when several vertices share one cell.
+ void writeLightVoxel(int id) {
+ #if COLORED_LIGHTING == 1 || VOXEL_GI == 1 || defined END
++#if COLORED_LIGHTING == 0 && VOXEL_GI == 0 && defined END
++    if(END_SHAFT_STRENGTH<=0.0) return;
++#endif
+     bool terrain=renderStage==MC_RENDER_STAGE_TERRAIN_SOLID
+         || renderStage==MC_RENDER_STAGE_TERRAIN_CUTOUT
+         || renderStage==MC_RENDER_STAGE_TERRAIN_CUTOUT_MIPPED
+--- input/shaders/lib/water.glsl
++++ perf1/shaders/lib/water.glsl
+@@ -46,6 +46,8 @@
+     for(int i=0;i<WATER_QUALITY+1;i++) {
+         float octave=float(i);
+         float frequency=0.65*pow(2.03,octave);
++        // This and all higher octaves have exactly zero filter weight.
++        if(frequency*footprint>=2.5) break;
+         // Rotate every octave, offset its seed, and advect at a distinct speed.
+         // The third noise coordinate changes shape as well as moving the field.
+         vec2 drift=vec2(0.17,-0.11)*(1.0+0.29*octave);
+--- input/shaders/shaders.properties
++++ perf1/shaders/shaders.properties
+@@ -50,7 +50,7 @@
+ program.world-1/shadowcomp3.enabled=(COLORED_LIGHTING == 1 || VOXEL_GI == 1) && LIGHT_PROPAGATION >= 4
+ program.world-1/shadowcomp4.enabled=(COLORED_LIGHTING == 1 || VOXEL_GI == 1) && LIGHT_PROPAGATION >= 5
+ program.world-1/shadowcomp5.enabled=(COLORED_LIGHTING == 1 || VOXEL_GI == 1) && LIGHT_PROPAGATION >= 6
+-program.world1/shadowcomp.enabled=true
++program.world1/shadowcomp.enabled=(COLORED_LIGHTING == 1 || VOXEL_GI == 1)
+ program.world1/shadowcomp1.enabled=(COLORED_LIGHTING == 1 || VOXEL_GI == 1)
+ program.world1/shadowcomp2.enabled=(COLORED_LIGHTING == 1 || VOXEL_GI == 1) && LIGHT_PROPAGATION >= 3
+ program.world1/shadowcomp3.enabled=(COLORED_LIGHTING == 1 || VOXEL_GI == 1) && LIGHT_PROPAGATION >= 4

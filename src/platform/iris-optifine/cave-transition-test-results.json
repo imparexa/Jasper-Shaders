@@ -1,0 +1,15 @@
+{
+  "tested_in_minecraft": false,
+  "exact_camera_light_invariance_checks": 180,
+  "covers": [
+    "day/dusk/night",
+    "fog and ground mist",
+    "final exposure and colour grading",
+    "terrain",
+    "water"
+  ],
+  "unlit_neutral_surface_brightness_vs_previous_lift": 1.175856113433838,
+  "daytime_cave_exposure_compensated_ratio": 1.1803768873214722,
+  "fully_skylit_and_torchlit_lighting_unchanged": true,
+  "black_preserved": true
+}

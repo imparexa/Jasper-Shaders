@@ -1,0 +1,43 @@
+{
+  "description": "Controlled OpenGL tests of actual atmosphere function and deferred pass; not Minecraft runtime testing.",
+  "checks": [
+    {
+      "test": "Empty Nether pixels and opaque snapshot receive matching fog color",
+      "mean_rgb": 0.0173238143324852
+    },
+    {
+      "test": "Loaded black geometry is not replaced with background",
+      "passed": true
+    },
+    {
+      "test": "Nether fog curve",
+      "distance_blocks": 4.0,
+      "fog_fraction": 0.0
+    },
+    {
+      "test": "Nether fog curve",
+      "distance_blocks": 10.0,
+      "fog_fraction": 0.0
+    },
+    {
+      "test": "Nether fog curve",
+      "distance_blocks": 20.0,
+      "fog_fraction": 0.03564453125
+    },
+    {
+      "test": "Nether fog curve",
+      "distance_blocks": 64.0,
+      "fog_fraction": 0.65283203125
+    },
+    {
+      "test": "Nether fog curve",
+      "distance_blocks": 100.0,
+      "fog_fraction": 0.94677734375
+    },
+    {
+      "test": "Nether fog curve",
+      "distance_blocks": 128.0,
+      "fog_fraction": 1.0
+    }
+  ]
+}

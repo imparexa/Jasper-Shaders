@@ -1,0 +1,127 @@
+{
+  "tested_in_minecraft": false,
+  "nether_ray_code_excluded": true,
+  "nether_exposure_sun_independent": true,
+  "distance_tests": [
+    {
+      "far": 32.0,
+      "distance": 4.0,
+      "center_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 32.0,
+      "distance": 20.0,
+      "center_rgb": [
+        0.03558349609375,
+        0.00711822509765625,
+        0.003559112548828125
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 32.0,
+      "distance": 22.4,
+      "center_rgb": [
+        0.03997802734375,
+        0.00799560546875,
+        0.003997802734375
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 64.0,
+      "distance": 4.0,
+      "center_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 64.0,
+      "distance": 20.0,
+      "center_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 64.0,
+      "distance": 44.8,
+      "center_rgb": [
+        0.03997802734375,
+        0.00799560546875,
+        0.003997802734375
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 128.0,
+      "distance": 4.0,
+      "center_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 128.0,
+      "distance": 20.0,
+      "center_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 128.0,
+      "distance": 89.6,
+      "center_rgb": [
+        0.03997802734375,
+        0.00799560546875,
+        0.003997802734375
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 256.0,
+      "distance": 4.0,
+      "center_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 256.0,
+      "distance": 20.0,
+      "center_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_independent": true
+    },
+    {
+      "far": 256.0,
+      "distance": 96.0,
+      "center_rgb": [
+        0.03997802734375,
+        0.00799560546875,
+        0.003997802734375
+      ],
+      "sun_independent": true
+    }
+  ]
+}

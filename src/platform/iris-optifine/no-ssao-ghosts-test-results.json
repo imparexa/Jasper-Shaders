@@ -1,0 +1,62 @@
+[
+  {
+    "dimension": "overworld",
+    "profile": "LOW",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "overworld",
+    "profile": "MEDIUM",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "overworld",
+    "profile": "HIGH",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "overworld",
+    "profile": "ULTRA",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "world-1",
+    "profile": "LOW",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "world-1",
+    "profile": "MEDIUM",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "world-1",
+    "profile": "HIGH",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "world-1",
+    "profile": "ULTRA",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "world1",
+    "profile": "LOW",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "world1",
+    "profile": "MEDIUM",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "world1",
+    "profile": "HIGH",
+    "max_scene_error": 0.0002929568290710449
+  },
+  {
+    "dimension": "world1",
+    "profile": "ULTRA",
+    "max_scene_error": 0.0002929568290710449
+  }
+]

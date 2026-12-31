@@ -1,0 +1,152 @@
+{
+  "tested_in_minecraft": false,
+  "checks": [
+    {
+      "dimension": "overworld",
+      "depth": "sky",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.8570587635040283,
+        0.7152458429336548,
+        0.5219721794128418,
+        0.0
+      ]
+    },
+    {
+      "dimension": "overworld",
+      "depth": "far",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.8570587635040283,
+        0.7152458429336548,
+        0.5219721794128418,
+        0.0
+      ]
+    },
+    {
+      "dimension": "overworld",
+      "depth": "transition",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.9084696173667908,
+        0.8360458612442017,
+        0.7522878050804138,
+        0.6478073596954346
+      ]
+    },
+    {
+      "dimension": "overworld",
+      "depth": "near",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166
+      ]
+    },
+    {
+      "dimension": "world-1",
+      "depth": "sky",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.8570587635040283,
+        0.7152458429336548,
+        0.5219721794128418,
+        0.0
+      ]
+    },
+    {
+      "dimension": "world-1",
+      "depth": "far",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.8570587635040283,
+        0.7152458429336548,
+        0.5219721794128418,
+        0.0
+      ]
+    },
+    {
+      "dimension": "world-1",
+      "depth": "transition",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.9084696173667908,
+        0.8360458612442017,
+        0.7522878050804138,
+        0.6478073596954346
+      ]
+    },
+    {
+      "dimension": "world-1",
+      "depth": "near",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166
+      ]
+    },
+    {
+      "dimension": "world1",
+      "depth": "sky",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.8570587635040283,
+        0.7152458429336548,
+        0.5219721794128418,
+        0.0
+      ]
+    },
+    {
+      "dimension": "world1",
+      "depth": "far",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.8570587635040283,
+        0.7152458429336548,
+        0.5219721794128418,
+        0.0
+      ]
+    },
+    {
+      "dimension": "world1",
+      "depth": "transition",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.9084696173667908,
+        0.8360458612442017,
+        0.7522878050804138,
+        0.6478073596954346
+      ]
+    },
+    {
+      "dimension": "world1",
+      "depth": "near",
+      "matches_blindness": true,
+      "mean_at_strengths": [
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166,
+        0.973238468170166
+      ]
+    }
+  ],
+  "fade_monotonic": true,
+  "no_double_stacking": true,
+  "clears_after_effect": true
+}

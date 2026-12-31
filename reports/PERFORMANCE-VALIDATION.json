@@ -1,0 +1,76 @@
+{
+  "minecraft_tested": false,
+  "fps_benchmarked": false,
+  "visual_equivalence_in_game_verified": false,
+  "builder_tests_passed": 17,
+  "mathematical_tests_passed": 4,
+  "all_settings_and_profiles_unchanged": true,
+  "platforms": {
+    "iris": {
+      "zip": "Jasper-Shaders-v1.5.3-perf1-Iris.zip",
+      "sha256": "6ac5cbe3f9615badfdc9534d8e03a05c5e00d42a8ffb2a01d0250464de5a2162",
+      "static_validation": "passed",
+      "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "tested_variants": [
+        "DEFAULT",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "ULTRA",
+        "EXTREME",
+        "LIGHTING_OFF",
+        "GI_ONLY",
+        "LAMPS_ONLY",
+        "ALL_VOXEL_CONSUMERS_OFF",
+        "POST_OFF",
+        "END_AURORA_OFF",
+        "END_AURORA_MAX"
+      ],
+      "linked_programs": 1235,
+      "compiled_stages": 2184,
+      "disabled_compute_resource_checks": 54
+    },
+    "optifine": {
+      "zip": "Jasper-Shaders-v1.5.2-perf1-OptiFine.zip",
+      "sha256": "7e93f4ae9e8db8760bc35ea3ae21b8df8d0aeb0590438f4c9c77c1ce3650cd8b",
+      "static_validation": "passed",
+      "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "tested_variants": [
+        "DEFAULT",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "ULTRA",
+        "POST_OFF",
+        "END_AURORA_OFF",
+        "END_AURORA_MAX"
+      ],
+      "linked_programs": 576,
+      "compiled_stages": 1152,
+      "disabled_compute_resource_checks": 0
+    },
+    "macos": {
+      "zip": "Jasper-Shaders-v1.5.1-perf1-macOS.zip",
+      "sha256": "130da80841e9be7a7e68429408e4f5ce1a124b949b3e097b3f5eb8fa3e20772e",
+      "static_validation": "passed",
+      "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "tested_variants": [
+        "DEFAULT",
+        "MACOS",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "ULTRA",
+        "EXTREME",
+        "POST_OFF",
+        "END_AURORA_OFF",
+        "END_AURORA_MAX"
+      ],
+      "linked_programs": 780,
+      "compiled_stages": 1560,
+      "disabled_compute_resource_checks": 0
+    }
+  },
+  "total_program_links": 2591,
+  "total_stage_compiles": 4896
+}

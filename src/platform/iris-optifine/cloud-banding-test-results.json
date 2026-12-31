@@ -1,0 +1,37 @@
+[
+  {
+    "height": 190.0,
+    "before_row_curvature": 0.020623506978154182,
+    "after_row_curvature": 0.012824841775000095
+  },
+  {
+    "height": 191.9,
+    "before_row_curvature": 0.010024537332355976,
+    "after_row_curvature": 0.0074686468578875065
+  },
+  {
+    "height": 192.1,
+    "before_row_curvature": 0.009735966101288795,
+    "after_row_curvature": 0.007263628765940666
+  },
+  {
+    "height": 200.0,
+    "before_row_curvature": 0.013575760647654533,
+    "after_row_curvature": 0.00701683247461915
+  },
+  {
+    "height": 230.0,
+    "before_row_curvature": 0.015519769862294197,
+    "after_row_curvature": 0.008438318967819214
+  },
+  {
+    "height": 279.9,
+    "before_row_curvature": 0.047574568539857864,
+    "after_row_curvature": 0.04795454442501068
+  },
+  {
+    "height": 280.1,
+    "before_row_curvature": 0.04731375351548195,
+    "after_row_curvature": 0.04776596650481224
+  }
+]

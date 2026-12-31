@@ -1,0 +1,48 @@
+{
+  "iris": {
+    "changed": [
+      "shaders/composite.fsh",
+      "shaders/composite1.fsh",
+      "shaders/composite1.vsh",
+      "shaders/composite2.fsh",
+      "shaders/composite2.vsh",
+      "shaders/composite3.fsh",
+      "shaders/deferred.fsh",
+      "shaders/lang/en_us.lang",
+      "shaders/lib/composite.fsh",
+      "shaders/lib/deferred.fsh",
+      "shaders/lib/distant_clouds.glsl",
+      "shaders/lib/settings.glsl",
+      "shaders/lib/shadows.glsl",
+      "shaders/lib/sunrays.glsl",
+      "shaders/shaders.properties"
+    ],
+    "added": [
+      "shaders/composite4.fsh",
+      "shaders/composite4.vsh",
+      "shaders/deferred1.fsh",
+      "shaders/deferred1.vsh",
+      "shaders/lib/cloud_volume.fsh",
+      "shaders/lib/ray_volume.fsh",
+      "shaders/lib/volume_resolve.glsl"
+    ],
+    "removed": []
+  },
+  "macos": {
+    "changed": [
+      "shaders/lang/en_us.lang",
+      "shaders/lib/deferred.fsh",
+      "shaders/lib/sunrays.glsl"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "optifine": {
+    "changed": [
+      "shaders/lang/en_us.lang",
+      "shaders/lib/sunrays.glsl"
+    ],
+    "added": [],
+    "removed": []
+  }
+}

@@ -1,0 +1,248 @@
+screen.SHADOWS=Shadows
+screen.VEGETATION=Vegetation
+option.PLANT_SWAY=Plant & Leaf Sway
+option.PLANT_SWAY.comment=Adds a gentle breeze to nearby foliage and a slow current to underwater plants.
+value.PLANT_SWAY.0=Off
+value.PLANT_SWAY.1=On
+screen.WATER=Water & Reflections
+screen.LIGHTING=Lighting & Atmosphere
+screen.POST=Camera & Color
+option.shadowMapResolution=Shadow resolution
+@@JASPER CASE iris
+option.SHADOW_SAMPLES=Shadow filter quality
+@@JASPER CASE optifine
+option.shadowDistance=Shadow distance (blocks)
+option.SHADOW_SAMPLES=Shadow filter samples
+@@JASPER CASE macos
+option.SHADOW_SAMPLES=Shadow filter samples
+@@JASPER END
+option.WATER_QUALITY=Water wave quality
+option.REFLECTION_QUALITY=Water & Ice Reflection Quality
+option.BLOOM_STRENGTH=Bloom intensity
+option.FOG_DENSITY=Atmospheric fog density
+option.SATURATION=Saturation
+option.CONTRAST=Contrast
+option.EXPOSURE=Exposure
+option.VIGNETTE=Vignette strength
+option.MOTION_BLUR=Camera motion blur
+option.DOF=Depth of field
+option.DOF_STRENGTH=Depth of field strength
+option.WET_SURFACES=Rain surface sheen
+@@JASPER CASE iris,optifine
+profile.LOW=Low
+profile.MEDIUM=Medium
+profile.HIGH=High
+profile.ULTRA=Ultra
+@@JASPER CASE macos
+@@JASPER END
+value.DOF.0=Off
+value.DOF.1=On
+value.MOTION_BLUR.0=Off
+value.MOTION_BLUR.1=On
+value.WET_SURFACES.0=Off
+value.WET_SURFACES.1=On
+value.REFLECTION_QUALITY.0=Sky only
+value.REFLECTION_QUALITY.1=32 steps
+value.REFLECTION_QUALITY.2=64 steps
+value.REFLECTION_QUALITY.3=96 steps
+option.MOTION_BLUR.comment=Camera-only reprojection. No moving-entity vectors or temporal history.
+option.DOF.comment=Focus follows the center of your screen. Off by default.
+option.FOG_DENSITY.comment=Artistic haze. Underwater absorption and chunk-edge fog remain enabled.
+
+screen.CLOUDS=clouds
+option.SKY_STYLE=Sky style
+value.SKY_STYLE.0=Cartoony
+value.SKY_STYLE.1=Realistic
+option.SKY_STYLE.comment=Switch between the original block clouds and softly shaded volumetric clouds. Overworld only.
+option.CLOUD_STEPS=Cloud quality
+value.CLOUD_STEPS.16=Low
+value.CLOUD_STEPS.24=Medium
+value.CLOUD_STEPS.32=High
+value.CLOUD_STEPS.48=Ultra
+option.CLOUD_STEPS.comment=Caps adaptive sampling. Higher quality costs more performance. Only affects Realistic mode.
+
+option.CLOUD_THICKNESS=Cloud thickness
+option.CLOUD_THICKNESS.comment=Vertical depth of realistic clouds, in blocks.
+option.CLOUD_HEIGHT=Cloud base height
+option.CLOUD_COVERAGE=Cloud coverage
+option.CLOUD_COVERAGE.comment=Lower for scattered clouds, higher for an overcast sky. Rain adds coverage.
+option.CLOUD_DENSITY=Cloud density
+option.CLOUD_DENSITY.comment=Controls how opaque and dark the cloud interiors look.
+option.CLOUD_SCALE=Cloud size
+option.CLOUD_SCALE.comment=Horizontal size of cloud formations.
+option.CLOUD_SPEED=Cloud speed
+option.CLOUD_SPEED.comment=Wind animation speed. Zero freezes cloud motion.
+option.CLOUD_DISTANCE=Cloud distance
+option.CLOUD_DISTANCE.comment=Cloud range in blocks, independent of terrain render distance.
+option.CLOUD_SHADOW_QUALITY=Cloud shading
+value.CLOUD_SHADOW_QUALITY.0=Fast
+value.CLOUD_SHADOW_QUALITY.1=Balanced
+value.CLOUD_SHADOW_QUALITY.2=Detailed
+option.CLOUD_SHADOW_QUALITY.comment=Balanced uses one sunward density sample; Detailed uses two. Fast approximates shading.
+
+option.CORNER_SHADING=Block corner shading
+option.CORNER_SHADING.comment=Soft terrain corner shading, independent of SSAO. Requires Minecraft Smooth Lighting. Zero disables this corner shading.
+
+option.CORNER_CURVE=Corner contrast
+option.CORNER_CURVE.comment=Higher values deepen the transition into shaded block corners.
+option.CORNER_SUN_SHADING=Corner sunlight shading
+option.CORNER_SUN_SHADING.comment=How strongly terrain corners reduce sunlight. Higher values give deeper creases.
+option.SKY_AMBIENT=Ambient sky brightness
+option.SKY_AMBIENT.comment=Lower values deepen outdoor shade. Does not reduce torch light or emission.
+
+screen.TAA=TAA
+option.TAA=Temporal Supersampling
+value.TAA.0=Off
+value.TAA.1=On
+option.TAA.comment=Samples eight subpixel positions over time to stabilize foliage, snow and fine geometry.
+option.TAA_BLEND=History Strength
+option.TAA_BLEND.comment=Higher values reduce shimmer but can increase trails and softness.
+option.TAA_CLAMP=History Clamp Range
+option.TAA_CLAMP.comment=Lower values reject old colour more aggressively to reduce ghosting. Higher values favour stability.
+option.TAA_SHARPNESS=Sharpening
+option.TAA_SHARPNESS.comment=Restores detail after TAA. Excessive sharpening can accentuate noise.
+
+option.TAA_EDGE_STRENGTH=Edge Smoothing
+option.TAA_EDGE_STRENGTH.comment=Smooths diagonal edges and isolated pixels. Lower values retain more texture detail.
+
+option.WATER_BLUE=Water Blue Tint
+option.WATER_BLUE.comment=Lower values give a softer, less blue water colour, including underwater fog.
+option.WATER_CLARITY=Water Clarity
+option.WATER_CLARITY.comment=Higher values reveal more of the bottom. A light surface veil keeps shallow streams visible.
+option.WATER_REFLECTION=Water Reflection Strength
+option.ICE_REFLECTION=Ice Reflection Strength
+option.ICE_REFLECTION.comment=Adjusts the sheen on ice. All ice types reflect visible scenery and the sky. Set to zero to disable.
+option.WATER_REFLECTION.comment=Strength of angle-dependent reflections. Nearby visible blocks use screen-space reflections; off-screen objects cannot be reflected.
+option.WATER_WAVES=Wave Strength
+option.WATER_WAVES.comment=Lower values make reflections calmer and clearer. Does not move shoreline geometry.
+option.WATER_CAVE_BRIGHTNESS=Cave Water Brightness
+option.WATER_CAVE_BRIGHTNESS.comment=Scales locally lit cave water colour. Does not add glow or brighten reflections. 1.0 matches normal lighting.
+
+option.NIGHT_SATURATION=Night saturation
+option.NIGHT_SATURATION.comment=Colour multiplier for dark areas at night. 1.0 restores original colours; daytime and bright lights are preserved.
+option.NIGHT_FOG_STRENGTH=Night ground mist
+option.NIGHT_FOG_STRENGTH.comment=Terrain-following dusk/night mist. Zero disables it. Suppressed indoors and underwater.
+
+option.LIGHT_SOURCE_STRENGTH=Light source brightness
+option.LIGHT_SOURCE_STRENGTH.comment=Softens lamp and lava emission and bloom while gently reducing nearby illumination. 1.0 restores original source brightness.
+option.GROUND_MIST_DEPTH=Ground mist depth
+option.GROUND_MIST_DEPTH.comment=Optical depth of shallow ground haze. Applied directly to terrain; no screen-space volume.
+
+option.NIGHT_HAZE=Night atmospheric fog
+option.NIGHT_HAZE.comment=Overall dusk/night haze: gentle nearby, thicker in the distance. Independent of ground mist.
+@@JASPER CASE iris
+
+screen.COLORED_GI=Colored Lighting & GI
+option.COLORED_LIGHTING=Colored Block Lighting
+option.COLORED_LIGHTING.comment=World-space block light. Soul blue, redstone red, warm fire, and more.
+option.VOXEL_GI=Diffuse Global Illumination
+option.VOXEL_GI.comment=Low-cost voxel color bounce from sunlit surfaces and block lights.
+option.COLORED_LIGHT_STRENGTH=Colored Light Brightness
+option.GI_STRENGTH=Bounce Light Strength
+option.GLASS_COLOR_STRENGTH=Stained Glass Color
+option.LIGHT_PROPAGATION=Light Update Quality
+option.LIGHT_PROPAGATION.comment=2: faster; 4: balanced; 6: faster settling. Does not change voxel resolution.
+value.LIGHT_PROPAGATION.2=Fast
+value.LIGHT_PROPAGATION.4=Balanced
+value.LIGHT_PROPAGATION.6=Responsive
+
+option.SHADOW_DISTANCE_CHUNKS=Shadow Render Distance
+option.SHADOW_DISTANCE_CHUNKS.comment=Radius in chunks (16 blocks each). Automatically raised if colored light or GI needs a larger radius. A warning appears in-game when raised.
+option.COLORED_LIGHT_CHUNKS=Colored Lighting Render Distance
+option.COLORED_LIGHT_CHUNKS.comment=Radius in chunks, also used by GI. Nearby lighting stays detailed; farther cascades use coarser cells. Larger distances increase cost and require loaded chunks.
+value.SHADOW_DISTANCE_CHUNKS.2=2 chunks
+value.SHADOW_DISTANCE_CHUNKS.4=4 chunks
+value.SHADOW_DISTANCE_CHUNKS.8=8 chunks
+value.SHADOW_DISTANCE_CHUNKS.16=16 chunks
+value.SHADOW_DISTANCE_CHUNKS.32=32 chunks
+value.COLORED_LIGHT_CHUNKS.2=2 chunks
+value.COLORED_LIGHT_CHUNKS.4=4 chunks
+value.COLORED_LIGHT_CHUNKS.8=8 chunks
+value.COLORED_LIGHT_CHUNKS.16=16 chunks
+value.COLORED_LIGHT_CHUNKS.32=32 chunks
+
+profile.LOW=Low
+profile.MEDIUM=Medium
+profile.HIGH=High
+profile.ULTRA=Ultra
+profile.EXTREME=Extreme
+profile.EXTREME.comment=Maximum rendering quality: Ultra clouds, 32-chunk colored lighting and shadows, 4096 shadows, 20 filter samples, 96-step reflections, wave quality 3, and 6 lighting updates.
+
+@@JASPER CASE optifine,macos
+@@JASPER END
+screen.END_SKY=End Atmosphere
+option.END_VOLUME_STEPS=Aurora Volume Quality
+option.END_VOLUME_STEPS.comment=World-space integration samples. More samples improve distant and grazing-angle curtains.
+option.END_AURORA_STRENGTH=Aurora Brightness
+@@JASPER CASE iris
+option.END_SHAFT_STRENGTH=Planet Light Shafts
+option.END_SHAFT_STRENGTH.comment=Local volumetric purple scattering, shadowed by the voxelized world.
+@@JASPER CASE optifine
+@@JASPER CASE macos
+
+option.GLASS_COLOR_STRENGTH=Stained Glass Color
+
+option.SHADOW_DISTANCE_CHUNKS=Shadow Render Distance
+value.SHADOW_DISTANCE_CHUNKS.2=2 chunks
+value.SHADOW_DISTANCE_CHUNKS.4=4 chunks
+value.SHADOW_DISTANCE_CHUNKS.8=8 chunks
+value.SHADOW_DISTANCE_CHUNKS.16=16 chunks
+value.SHADOW_DISTANCE_CHUNKS.32=32 chunks
+
+
+option.VOLUMETRIC_RESOLUTION=Volumetric rendering
+value.VOLUMETRIC_RESOLUTION.1=Native
+value.VOLUMETRIC_RESOLUTION.2=Optimized
+
+profile.comment=MacOS prioritizes FPS while retaining all Medium effects. Other presets keep their original quality budgets.
+profile.MACOS=\u00a79MacOS\u00a7r
+profile.LOW=\u00a7aLow\u00a7r
+profile.MEDIUM=\u00a7eMedium\u00a7r
+profile.HIGH=\u00a76High\u00a7r
+profile.ULTRA=\u00a7cUltra\u00a7r
+profile.EXTREME=\u00a75Extreme\u00a7r
+profile.MACOS.comment=Maximum-performance Mac preset with all Medium effects retained: quarter-resolution volumes, 16 ray samples, 24 reflection steps, 2 shadow taps. Fine detail is reduced.
+profile.EXTREME.comment=Ultra-quality effects with a 32-chunk shadow radius.
+option.SHADOW_DISTANCE_CHUNKS.comment=Shadow radius in chunks (16 blocks each). Larger radii cost more rendering work.
+screen.PERFORMANCE=Performance
+option.SUNRAY_STEPS=Sun ray samples
+option.SUNRAY_STEPS.comment=Air and underwater ray-march samples. Lower is faster; higher gives smoother occlusion.
+option.REFLECTION_STEP_LIMIT=Reflection step limit
+option.REFLECTION_STEP_LIMIT.comment=Limits screen-space reflection tracing without disabling reflections. Auto keeps the original quality setting.
+value.REFLECTION_STEP_LIMIT.0=Auto
+value.VOLUMETRIC_RESOLUTION.4=Max FPS
+option.VOLUMETRIC_RESOLUTION.comment=Native: full resolution. Optimized: half width/height. Max FPS: quarter width/height. Reconstructs using depth; geometry and water remain full resolution.
+
+option.SHADOW_SOFTNESS=Shadow softness
+option.SHADOW_SOFTNESS.comment=Softens shadows on all presets using the existing TAA history. No extra shadow samples. Higher values spread the edge more. Requires TAA; 0 restores the previous filter.
+@@JASPER END
+
+@@JASPER CASE iris
+option.SHADOW_FILTER_MODE=Surface Shadow Filter
+value.SHADOW_FILTER_MODE.0=Full (perf2 Reference)
+value.SHADOW_FILTER_MODE.1=Temporal (Test)
+value.SHADOW_FILTER_MODE.2=Diagnostic: Shadows Off
+option.SHADOW_FILTER_MODE.comment=Temporal samples the same soft-shadow footprint over multiple frames using TAA. Automatically uses Full when TAA is off. Diagnostic disables surface shadows only; GI and sunrays remain active.
+option.VOLUMETRIC_RESOLUTION=Cloud / Sunray Rendering
+value.VOLUMETRIC_RESOLUTION.1=Full Resolution
+value.VOLUMETRIC_RESOLUTION.2=Depth-Aware Reconstruction
+option.VOLUMETRIC_RESOLUTION.comment=Reconstructs cloud and sunray radiance using scene depth. Full Resolution is the comparison mode. Geometry and water stay full resolution.
+@@JASPER CASE optifine,macos
+@@JASPER END
+
+option.ORE_GLOW_STRENGTH=Glowing Ores
+@@JASPER CASE iris
+option.ORE_GLOW_STRENGTH.comment=Soft mineral glow, including deepslate ores and Nether gold/quartz. Set 0 to disable glow and added ore lighting. Surrounding light is controlled in Colored Lighting & GI.
+@@JASPER CASE optifine,macos
+option.ORE_GLOW_STRENGTH.comment=Soft mineral glow, including deepslate ores and Nether gold/quartz. Default: subtle. Set 0 to disable. Does not cast light onto nearby blocks.
+@@JASPER END
+
+option.RAINBOW_BLOCK_OUTLINE=Rainbow Block Outline
+option.RAINBOW_BLOCK_OUTLINE.comment=Subtle, slowly shifting rainbow on the selected block outline. Off by default. Keeps the original line width.
+value.RAINBOW_BLOCK_OUTLINE.0=Off
+value.RAINBOW_BLOCK_OUTLINE.1=On
+@@JASPER CASE iris
+option.ORE_COLORED_LIGHT_STRENGTH=Ore Colored Light
+option.ORE_COLORED_LIGHT_STRENGTH.comment=Faint mineral-colored light on nearby surfaces. Excludes coal. Requires Colored Block Lighting and Glowing Ores. Set 0 to disable added ore lighting.
+@@JASPER CASE optifine,macos
+@@JASPER END

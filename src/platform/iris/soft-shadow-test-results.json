@@ -1,0 +1,12 @@
+{
+  "tested_in_minecraft": false,
+  "smooth_edge_levels": 29,
+  "fully_lit_and_occluded_passed": true,
+  "comparison_budget": {
+    "LOW": 36,
+    "MEDIUM": 36,
+    "HIGH": 64,
+    "ULTRA": 64,
+    "EXTREME": 64
+  }
+}

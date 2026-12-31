@@ -1,0 +1,22 @@
+{
+  "platform": "macos",
+  "minecraft_tested": false,
+  "checks": [
+    {
+      "dimension": "overworld",
+      "plant_lily_opaque_masks_exact": true,
+      "ao_entity_water_player_checks": true
+    },
+    {
+      "dimension": "world-1",
+      "plant_lily_opaque_masks_exact": true,
+      "ao_entity_water_player_checks": true
+    },
+    {
+      "dimension": "world1",
+      "plant_lily_opaque_masks_exact": true,
+      "ao_entity_water_player_checks": true
+    }
+  ],
+  "old_solid_stage_rectangle_reproduced": true
+}

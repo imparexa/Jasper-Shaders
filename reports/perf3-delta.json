@@ -1,0 +1,12 @@
+{
+  "iris": [
+    "shaders/lang/en_us.lang",
+    "shaders/lib/light_propagate.glsl",
+    "shaders/lib/settings.glsl",
+    "shaders/lib/shadow.vsh",
+    "shaders/lib/shadows.glsl",
+    "shaders/shaders.properties"
+  ],
+  "optifine": [],
+  "macos": []
+}

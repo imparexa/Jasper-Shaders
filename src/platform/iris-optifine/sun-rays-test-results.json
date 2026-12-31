@@ -1,0 +1,24 @@
+{
+  "air": {
+    "mean_added_light": 0.009977269917726517,
+    "max_added_light": 0.018035888671875,
+    "shadow_blocks_shafts": true,
+    "night_off": true,
+    "hand_excluded": true,
+    "near_surface_stops_rays": true,
+    "rain_suppresses_rays": true,
+    "temporal_continuity": true
+  },
+  "underwater": {
+    "mean_added_light": 0.06857751309871674,
+    "max_added_light": 0.13043212890625,
+    "shadow_blocks_shafts": true,
+    "night_off": true,
+    "hand_excluded": true,
+    "near_surface_stops_rays": true,
+    "rain_suppresses_rays": true,
+    "temporal_continuity": true
+  },
+  "world-1": "no sun rays, unchanged composite output for different solar shadow buffers",
+  "world1": "no sun rays, unchanged composite output for different solar shadow buffers"
+}

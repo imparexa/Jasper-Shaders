@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "minecraft_tested": false,
+  "taa_motion_tested": false,
+  "checks": [
+    {
+      "test": "reference_mode",
+      "shadow_samples": 4,
+      "max_absolute_error": 0.0
+    },
+    {
+      "test": "taa_off_fallback",
+      "shadow_samples": 4,
+      "max_absolute_error": 0.0
+    },
+    {
+      "test": "startup_reference",
+      "shadow_samples": 4,
+      "max_absolute_error": 0.0
+    },
+    {
+      "test": "diagnostic_returns_unshadowed",
+      "shadow_samples": 4,
+      "status": "passed"
+    },
+    {
+      "test": "temporal_mean_matches_tent",
+      "shadow_samples": 4,
+      "frames": 1024,
+      "pixels": 1024,
+      "max_absolute_error": 0.002620220184326172,
+      "rmse": 0.000628666253760457
+    },
+    {
+      "test": "reference_mode",
+      "shadow_samples": 12,
+      "max_absolute_error": 0.0
+    },
+    {
+      "test": "taa_off_fallback",
+      "shadow_samples": 12,
+      "max_absolute_error": 0.0
+    },
+    {
+      "test": "startup_reference",
+      "shadow_samples": 12,
+      "max_absolute_error": 0.0
+    },
+    {
+      "test": "diagnostic_returns_unshadowed",
+      "shadow_samples": 12,
+      "status": "passed"
+    },
+    {
+      "test": "temporal_mean_matches_tent",
+      "shadow_samples": 12,
+      "frames": 1024,
+      "pixels": 1024,
+      "max_absolute_error": 0.001919388771057129,
+      "rmse": 0.00045633595436811447
+    },
+    {
+      "test": "stable_clear_interior",
+      "frames": 64,
+      "max_absolute_error": 0.0
+    },
+    {
+      "test": "stable_opaque_interior",
+      "frames": 64,
+      "max_absolute_error": 0.0
+    },
+    {
+      "test": "sequence_wrap_and_long_session",
+      "status": "passed"
+    }
+  ]
+}

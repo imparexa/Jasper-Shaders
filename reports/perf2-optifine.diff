@@ -1,0 +1,50 @@
+--- perf1/shaders/lang/en_us.lang
++++ perf2/shaders/lang/en_us.lang
+@@ -118,3 +118,4 @@
+ option.END_VOLUME_STEPS=Aurora Volume Quality
+ option.END_VOLUME_STEPS.comment=World-space integration samples. More samples improve distant and grazing-angle curtains.
+ option.END_AURORA_STRENGTH=Aurora Brightness
++
+--- perf1/shaders/lib/sunrays.glsl
++++ perf2/shaders/lib/sunrays.glsl
+@@ -4,10 +4,8 @@
+ 
+ // Volumetric visibility is conservative: outside the shadow map is unknown,
+ // not sunlit. Unlike surface lighting, never fade missing shadows to white.
+-float raySunVisibility(vec3 relative) {
+-    float distanceToCamera=length(relative);
++float raySunVisibility(vec4 clip,float distanceToCamera) {
+     if(distanceToCamera>=shadowDistance*0.94) return 0.0;
+-    vec4 clip=shadowProjection*shadowModelView*vec4(relative,1.0);
+     vec3 q=distortShadow(clip.xyz/clip.w)*0.5+0.5;
+     if(any(lessThanEqual(q,vec3(0.003))) || any(greaterThanEqual(q,vec3(0.997)))) return 0.0;
+     float visible=step(q.z-0.000035,texture(shadowtex0,q.xy).r);
+@@ -38,6 +36,10 @@
+     const int raySteps=32;
+     float jitter=hash12(screenPixel+vec2(17.0,43.0));
+     vec3 sum=vec3(0.0);
++    // Transform the ray once; linearity preserves every world-space sample.
++    vec4 shadowOrigin=shadowProjection*shadowModelView*vec4(origin,1.0);
++    vec4 shadowRay=shadowProjection*shadowModelView*vec4(worldRay,0.0);
++    vec3 light=sunDirection();
+     for(int i=0;i<raySteps;i++) {
+         float a=float(i)/float(raySteps);
+         float b=float(i+1)/float(raySteps);
+@@ -45,8 +47,7 @@
+         float end=b*b*rayLength;
+         float travel=mix(start,end,jitter);
+         vec3 relative=origin+worldRay*travel;
+-        float visible=raySunVisibility(relative);
+-        // Fully occluded samples contribute zero, including underwater focus.
++        float visible=raySunVisibility(shadowOrigin+shadowRay*travel,length(relative));
+         if(visible==0.0) continue;
+         vec3 attenuation=vec3(exp(-travel*0.012));
+         float density=0.00085;
+@@ -55,7 +56,6 @@
+             // world-space wave focus varies gently across the sun's direction,
+             // so even open water has faint moving light columns.
+             vec3 world=relative+cameraPosition;
+-            vec3 light=sunDirection();
+             vec2 column=world.xz-light.xz*(world.y/max(light.y,0.15));
+             float ripple=sin(dot(column,vec2(0.72,0.48))+frameTimeCounter*0.65)
+                         *sin(dot(column,vec2(-0.35,0.83))-frameTimeCounter*0.48);

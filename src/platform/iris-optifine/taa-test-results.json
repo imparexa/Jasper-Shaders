@@ -1,0 +1,31 @@
+{
+  "checks": [
+    ": stale frame",
+    ": teleport",
+    ": water transition",
+    ": resize",
+    ": disocclusion",
+    ": history contributes",
+    ": off bypass",
+    ": neighbourhood rejects silhouette",
+    "world-1: stale frame",
+    "world-1: teleport",
+    "world-1: water transition",
+    "world-1: resize",
+    "world-1: disocclusion",
+    "world-1: history contributes",
+    "world-1: off bypass",
+    "world-1: neighbourhood rejects silhouette",
+    "world1: stale frame",
+    "world1: teleport",
+    "world1: water transition",
+    "world1: resize",
+    "world1: disocclusion",
+    "world1: history contributes",
+    "world1: off bypass",
+    "world1: neighbourhood rejects silhouette"
+  ],
+  "raw_edge_std": 0.1649973386582412,
+  "taa_edge_std": 0.047341014602847585,
+  "minecraft_tested": false
+}

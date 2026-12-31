@@ -1,0 +1,180 @@
+{
+  "combinations": [
+    {
+      "shadow_chunks_requested": 2,
+      "colored_chunks": 2,
+      "effective_shadow_blocks": 32.0,
+      "warning": false,
+      "cascades": 1
+    },
+    {
+      "shadow_chunks_requested": 2,
+      "colored_chunks": 4,
+      "effective_shadow_blocks": 64.0,
+      "warning": true,
+      "cascades": 2
+    },
+    {
+      "shadow_chunks_requested": 2,
+      "colored_chunks": 8,
+      "effective_shadow_blocks": 128.0,
+      "warning": true,
+      "cascades": 3
+    },
+    {
+      "shadow_chunks_requested": 2,
+      "colored_chunks": 16,
+      "effective_shadow_blocks": 256.0,
+      "warning": true,
+      "cascades": 4
+    },
+    {
+      "shadow_chunks_requested": 2,
+      "colored_chunks": 32,
+      "effective_shadow_blocks": 512.0,
+      "warning": true,
+      "cascades": 5
+    },
+    {
+      "shadow_chunks_requested": 4,
+      "colored_chunks": 2,
+      "effective_shadow_blocks": 64.0,
+      "warning": false,
+      "cascades": 1
+    },
+    {
+      "shadow_chunks_requested": 4,
+      "colored_chunks": 4,
+      "effective_shadow_blocks": 64.0,
+      "warning": false,
+      "cascades": 2
+    },
+    {
+      "shadow_chunks_requested": 4,
+      "colored_chunks": 8,
+      "effective_shadow_blocks": 128.0,
+      "warning": true,
+      "cascades": 3
+    },
+    {
+      "shadow_chunks_requested": 4,
+      "colored_chunks": 16,
+      "effective_shadow_blocks": 256.0,
+      "warning": true,
+      "cascades": 4
+    },
+    {
+      "shadow_chunks_requested": 4,
+      "colored_chunks": 32,
+      "effective_shadow_blocks": 512.0,
+      "warning": true,
+      "cascades": 5
+    },
+    {
+      "shadow_chunks_requested": 8,
+      "colored_chunks": 2,
+      "effective_shadow_blocks": 128.0,
+      "warning": false,
+      "cascades": 1
+    },
+    {
+      "shadow_chunks_requested": 8,
+      "colored_chunks": 4,
+      "effective_shadow_blocks": 128.0,
+      "warning": false,
+      "cascades": 2
+    },
+    {
+      "shadow_chunks_requested": 8,
+      "colored_chunks": 8,
+      "effective_shadow_blocks": 128.0,
+      "warning": false,
+      "cascades": 3
+    },
+    {
+      "shadow_chunks_requested": 8,
+      "colored_chunks": 16,
+      "effective_shadow_blocks": 256.0,
+      "warning": true,
+      "cascades": 4
+    },
+    {
+      "shadow_chunks_requested": 8,
+      "colored_chunks": 32,
+      "effective_shadow_blocks": 512.0,
+      "warning": true,
+      "cascades": 5
+    },
+    {
+      "shadow_chunks_requested": 16,
+      "colored_chunks": 2,
+      "effective_shadow_blocks": 256.0,
+      "warning": false,
+      "cascades": 1
+    },
+    {
+      "shadow_chunks_requested": 16,
+      "colored_chunks": 4,
+      "effective_shadow_blocks": 256.0,
+      "warning": false,
+      "cascades": 2
+    },
+    {
+      "shadow_chunks_requested": 16,
+      "colored_chunks": 8,
+      "effective_shadow_blocks": 256.0,
+      "warning": false,
+      "cascades": 3
+    },
+    {
+      "shadow_chunks_requested": 16,
+      "colored_chunks": 16,
+      "effective_shadow_blocks": 256.0,
+      "warning": false,
+      "cascades": 4
+    },
+    {
+      "shadow_chunks_requested": 16,
+      "colored_chunks": 32,
+      "effective_shadow_blocks": 512.0,
+      "warning": true,
+      "cascades": 5
+    },
+    {
+      "shadow_chunks_requested": 32,
+      "colored_chunks": 2,
+      "effective_shadow_blocks": 512.0,
+      "warning": false,
+      "cascades": 1
+    },
+    {
+      "shadow_chunks_requested": 32,
+      "colored_chunks": 4,
+      "effective_shadow_blocks": 512.0,
+      "warning": false,
+      "cascades": 2
+    },
+    {
+      "shadow_chunks_requested": 32,
+      "colored_chunks": 8,
+      "effective_shadow_blocks": 512.0,
+      "warning": false,
+      "cascades": 3
+    },
+    {
+      "shadow_chunks_requested": 32,
+      "colored_chunks": 16,
+      "effective_shadow_blocks": 512.0,
+      "warning": false,
+      "cascades": 4
+    },
+    {
+      "shadow_chunks_requested": 32,
+      "colored_chunks": 32,
+      "effective_shadow_blocks": 512.0,
+      "warning": false,
+      "cascades": 5
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,9 @@
+test_cloud_bound_cannot_discard_positive_density (test_optimization_math.OptimizationMathTests.test_cloud_bound_cannot_discard_positive_density) ... ok
+test_shadow_short_circuits_preserve_binary_visibility (test_optimization_math.OptimizationMathTests.test_shadow_short_circuits_preserve_binary_visibility) ... ok
+test_taa_integer_neighbors_equal_bilinear_at_pixel_centers (test_optimization_math.OptimizationMathTests.test_taa_integer_neighbors_equal_bilinear_at_pixel_centers) ... ok
+test_water_zero_weight_exit_preserves_all_later_octaves (test_optimization_math.OptimizationMathTests.test_water_zero_weight_exit_preserves_all_later_octaves) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.050s
+
+OK

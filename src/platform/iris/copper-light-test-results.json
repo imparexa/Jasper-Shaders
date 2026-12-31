@@ -1,0 +1,23 @@
+{
+  "tested_in_minecraft": false,
+  "tests": {
+    "12018": {
+      "five_texture_inputs_identical": true,
+      "linear_light_rgb": [
+        0.31746031746031744,
+        0.6190476190476191,
+        0.4444444444444444
+      ]
+    },
+    "12019": {
+      "five_texture_inputs_identical": true,
+      "linear_light_rgb": [
+        0.25396825396825395,
+        0.5079365079365079,
+        0.36507936507936506
+      ]
+    },
+    "eight_lantern_variants_mapped": true,
+    "torch_both_placements_mapped": true
+  }
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/1b34a7a36d71/qa/Jasper-Shaders-v1.5-macOS/tools/validate.py", line 129, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/1b34a7a36d71/qa/Jasper-Shaders-v1.5-macOS/tools/validate.py", line 88, in main
+    assert len(programs)==72
+           ^^^^^^^^^^^^^^^^^
+AssertionError

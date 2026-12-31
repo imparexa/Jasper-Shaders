@@ -1,0 +1,46 @@
+{
+  "optifine": {
+    "all_file_payloads_unchanged": true,
+    "files": 248,
+    "explicit_directories": [
+      "shaders/",
+      "shaders/lang/",
+      "shaders/lib/",
+      "shaders/world-1/",
+      "shaders/world1/",
+      "test-evidence/",
+      "tools/",
+      "tools/fixtures/"
+    ],
+    "minecraft_tested": false
+  },
+  "iris": {
+    "all_file_payloads_unchanged": true,
+    "files": 319,
+    "explicit_directories": [
+      "shaders/",
+      "shaders/lang/",
+      "shaders/lib/",
+      "shaders/textures/",
+      "shaders/world-1/",
+      "shaders/world1/",
+      "tools/",
+      "tools/fixtures/"
+    ],
+    "minecraft_tested": false
+  },
+  "macos": {
+    "all_file_payloads_unchanged": true,
+    "files": 200,
+    "explicit_directories": [
+      "shaders/",
+      "shaders/lang/",
+      "shaders/lib/",
+      "shaders/textures/",
+      "shaders/world-1/",
+      "shaders/world1/",
+      "tools/"
+    ],
+    "minecraft_tested": false
+  }
+}

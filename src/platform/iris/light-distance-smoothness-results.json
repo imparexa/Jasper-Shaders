@@ -1,0 +1,35 @@
+{
+  "tested_in_minecraft": false,
+  "tests": [
+    {
+      "chunks": 2,
+      "new_max_snap_change": 0.00048828125,
+      "old_max_snap_change": 0.259765625,
+      "transport_halo_dip_removed": false
+    },
+    {
+      "chunks": 4,
+      "new_max_snap_change": 0.0001220703125,
+      "old_max_snap_change": 0.0888671875,
+      "transport_halo_dip_removed": true
+    },
+    {
+      "chunks": 8,
+      "new_max_snap_change": 0.0001220703125,
+      "old_max_snap_change": 0.0888671875,
+      "transport_halo_dip_removed": true
+    },
+    {
+      "chunks": 16,
+      "new_max_snap_change": 0.0001220703125,
+      "old_max_snap_change": 0.0888671875,
+      "transport_halo_dip_removed": true
+    },
+    {
+      "chunks": 32,
+      "new_max_snap_change": 0.0001220703125,
+      "old_max_snap_change": 0.0888671875,
+      "transport_halo_dip_removed": true
+    }
+  ]
+}

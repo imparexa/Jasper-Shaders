@@ -1,0 +1,50 @@
+[
+  {
+    "style": "0",
+    "steps": "16",
+    "cloud_mean": 0.40792691707611084,
+    "terrain_occlusion": true,
+    "far_independent": true,
+    "night_and_altitudes": true
+  },
+  {
+    "style": "0",
+    "steps": "32",
+    "cloud_mean": 0.40792691707611084,
+    "terrain_occlusion": true,
+    "far_independent": true,
+    "night_and_altitudes": true
+  },
+  {
+    "style": "0",
+    "steps": "48",
+    "cloud_mean": 0.40792691707611084,
+    "terrain_occlusion": true,
+    "far_independent": true,
+    "night_and_altitudes": true
+  },
+  {
+    "style": "1",
+    "steps": "16",
+    "cloud_mean": 0.27798694372177124,
+    "terrain_occlusion": true,
+    "far_independent": true,
+    "night_and_altitudes": true
+  },
+  {
+    "style": "1",
+    "steps": "32",
+    "cloud_mean": 0.27805888652801514,
+    "terrain_occlusion": true,
+    "far_independent": true,
+    "night_and_altitudes": true
+  },
+  {
+    "style": "1",
+    "steps": "48",
+    "cloud_mean": 0.2780662178993225,
+    "terrain_occlusion": true,
+    "far_independent": true,
+    "night_and_altitudes": true
+  }
+]

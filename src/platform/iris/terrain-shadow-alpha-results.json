@@ -1,0 +1,12 @@
+{
+  "tested_in_minecraft": false,
+  "old_shadow_hole_reproduced": true,
+  "terrain_stages": {
+    "8": "solid at every tested AO",
+    "9": "solid at every tested AO",
+    "10": "solid at every tested AO",
+    "12": "solid at every tested AO"
+  },
+  "cutout_holes_preserved": true,
+  "entity_alpha_preserved": true
+}

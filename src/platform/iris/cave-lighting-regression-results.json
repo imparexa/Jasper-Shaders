@@ -1,0 +1,12 @@
+{
+  "tested_in_minecraft": false,
+  "tests": {
+    "skyless_cave_alternating_shadow_max": 0.0,
+    "skyless_cave_moonlight_max": 0.0,
+    "held_corner_to_open": 0.3300526484574543,
+    "placed_corner_to_open": 0.3256320607851458,
+    "held_back_face_to_front": 0.15724329379352947,
+    "coarse_solar_leak_rejected": true,
+    "block_light_bounce_preserved": true
+  }
+}

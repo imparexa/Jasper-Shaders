@@ -1,0 +1,150 @@
+@@JASPER CASE iris,macos
+# Jasper 1.5: Java 1.21.1 emission palettes. Iris at_midBlock.w supplies actual state light level.
+@@JASPER CASE optifine
+# Water only, never stained glass. Minecraft Java 1.21.1 IDs.
+@@JASPER END
+block.10001 = minecraft:water
+@@JASPER CASE iris
+block.12000 = minecraft:torch minecraft:wall_torch minecraft:lantern minecraft:fire minecraft:campfire:lit=true minecraft:jack_o_lantern minecraft:candle:lit=true minecraft:candle_cake:lit=true minecraft:white_candle:lit=true minecraft:white_candle_cake:lit=true minecraft:orange_candle:lit=true minecraft:orange_candle_cake:lit=true minecraft:magenta_candle:lit=true minecraft:magenta_candle_cake:lit=true minecraft:light_blue_candle:lit=true minecraft:light_blue_candle_cake:lit=true minecraft:yellow_candle:lit=true minecraft:yellow_candle_cake:lit=true minecraft:lime_candle:lit=true minecraft:lime_candle_cake:lit=true minecraft:pink_candle:lit=true minecraft:pink_candle_cake:lit=true minecraft:gray_candle:lit=true minecraft:gray_candle_cake:lit=true minecraft:light_gray_candle:lit=true minecraft:light_gray_candle_cake:lit=true minecraft:cyan_candle:lit=true minecraft:cyan_candle_cake:lit=true minecraft:purple_candle:lit=true minecraft:purple_candle_cake:lit=true minecraft:blue_candle:lit=true minecraft:blue_candle_cake:lit=true minecraft:brown_candle:lit=true minecraft:brown_candle_cake:lit=true minecraft:green_candle:lit=true minecraft:green_candle_cake:lit=true minecraft:red_candle:lit=true minecraft:red_candle_cake:lit=true minecraft:black_candle:lit=true minecraft:black_candle_cake:lit=true
+block.12001 = minecraft:soul_torch minecraft:soul_wall_torch minecraft:soul_lantern minecraft:soul_fire minecraft:soul_campfire:lit=true
+block.12002 = minecraft:redstone_torch:lit=true minecraft:redstone_wall_torch:lit=true
+block.12020 = minecraft:redstone_ore:lit=true minecraft:deepslate_redstone_ore:lit=true
+block.12003 = minecraft:glowstone minecraft:redstone_lamp:lit=true minecraft:shroomlight
+block.12004 = minecraft:sea_lantern minecraft:beacon
+block.12005 = minecraft:lava minecraft:lava_cauldron minecraft:magma_block
+block.12006 = minecraft:end_rod
+block.12007 = minecraft:ochre_froglight
+block.12008 = minecraft:verdant_froglight
+block.12009 = minecraft:pearlescent_froglight
+block.12010 = minecraft:nether_portal minecraft:crying_obsidian minecraft:respawn_anchor:charges=1,2,3,4 minecraft:amethyst_cluster minecraft:large_amethyst_bud minecraft:medium_amethyst_bud minecraft:small_amethyst_bud
+block.12011 = minecraft:glow_lichen
+block.12012 = minecraft:sea_pickle:waterlogged=true
+block.12013 = minecraft:sculk_catalyst minecraft:sculk_sensor:sculk_sensor_phase=active minecraft:calibrated_sculk_sensor:sculk_sensor_phase=active
+block.12014 = minecraft:furnace:lit=true minecraft:blast_furnace:lit=true minecraft:smoker:lit=true minecraft:brown_mushroom minecraft:dragon_egg minecraft:brewing_stand minecraft:light
+block.12015 = minecraft:copper_bulb:lit=true minecraft:exposed_copper_bulb:lit=true minecraft:weathered_copper_bulb:lit=true minecraft:oxidized_copper_bulb:lit=true minecraft:waxed_copper_bulb:lit=true minecraft:waxed_exposed_copper_bulb:lit=true minecraft:waxed_weathered_copper_bulb:lit=true minecraft:waxed_oxidized_copper_bulb:lit=true
+block.12100 = minecraft:white_stained_glass minecraft:white_stained_glass_pane
+block.12101 = minecraft:orange_stained_glass minecraft:orange_stained_glass_pane
+block.12102 = minecraft:magenta_stained_glass minecraft:magenta_stained_glass_pane
+block.12103 = minecraft:light_blue_stained_glass minecraft:light_blue_stained_glass_pane
+block.12104 = minecraft:yellow_stained_glass minecraft:yellow_stained_glass_pane
+block.12105 = minecraft:lime_stained_glass minecraft:lime_stained_glass_pane
+block.12106 = minecraft:pink_stained_glass minecraft:pink_stained_glass_pane
+block.12107 = minecraft:gray_stained_glass minecraft:gray_stained_glass_pane
+block.12108 = minecraft:light_gray_stained_glass minecraft:light_gray_stained_glass_pane
+block.12109 = minecraft:cyan_stained_glass minecraft:cyan_stained_glass_pane
+block.12110 = minecraft:purple_stained_glass minecraft:purple_stained_glass_pane
+block.12111 = minecraft:blue_stained_glass minecraft:blue_stained_glass_pane
+block.12112 = minecraft:brown_stained_glass minecraft:brown_stained_glass_pane
+block.12113 = minecraft:green_stained_glass minecraft:green_stained_glass_pane
+block.12114 = minecraft:red_stained_glass minecraft:red_stained_glass_pane
+block.12115 = minecraft:black_stained_glass minecraft:black_stained_glass_pane
+block.12200 = minecraft:glass minecraft:glass_pane minecraft:slime_block minecraft:honey_block
+block.12201 = minecraft:ladder minecraft:iron_bars minecraft:tripwire minecraft:rail minecraft:powered_rail minecraft:detector_rail minecraft:activator_rail minecraft:redstone_wire minecraft:chain minecraft:cobweb
+block.12016 = minecraft:cave_vines:berries=true minecraft:cave_vines_plant:berries=true
+block.12017 = minecraft:conduit
+
+# Copper lights: stable mint emission, independent of oxidation/casing texture.
+block.12018 = minecraft:copper_lantern minecraft:exposed_copper_lantern minecraft:weathered_copper_lantern minecraft:oxidized_copper_lantern minecraft:waxed_copper_lantern minecraft:waxed_exposed_copper_lantern minecraft:waxed_weathered_copper_lantern minecraft:waxed_oxidized_copper_lantern
+block.12019 = minecraft:copper_torch minecraft:copper_wall_torch
+
+# Separate portal surfaces from sculk: stable block-entity voxel placement.
+block.12021 = minecraft:end_portal minecraft:end_gateway
+@@JASPER CASE optifine
+block.10002 = minecraft:lava minecraft:glowstone minecraft:sea_lantern minecraft:shroomlight minecraft:lantern minecraft:soul_lantern minecraft:torch minecraft:wall_torch minecraft:soul_torch minecraft:soul_wall_torch minecraft:jack_o_lantern minecraft:magma_block minecraft:ochre_froglight minecraft:verdant_froglight minecraft:pearlescent_froglight minecraft:redstone_lamp:lit=true minecraft:campfire:lit=true minecraft:soul_campfire:lit=true
+@@JASPER CASE macos
+block.12000 = minecraft:torch minecraft:wall_torch minecraft:lantern minecraft:fire minecraft:campfire:lit=true minecraft:jack_o_lantern minecraft:candle:lit=true minecraft:candle_cake:lit=true minecraft:white_candle:lit=true minecraft:white_candle_cake:lit=true minecraft:orange_candle:lit=true minecraft:orange_candle_cake:lit=true minecraft:magenta_candle:lit=true minecraft:magenta_candle_cake:lit=true minecraft:light_blue_candle:lit=true minecraft:light_blue_candle_cake:lit=true minecraft:yellow_candle:lit=true minecraft:yellow_candle_cake:lit=true minecraft:lime_candle:lit=true minecraft:lime_candle_cake:lit=true minecraft:pink_candle:lit=true minecraft:pink_candle_cake:lit=true minecraft:gray_candle:lit=true minecraft:gray_candle_cake:lit=true minecraft:light_gray_candle:lit=true minecraft:light_gray_candle_cake:lit=true minecraft:cyan_candle:lit=true minecraft:cyan_candle_cake:lit=true minecraft:purple_candle:lit=true minecraft:purple_candle_cake:lit=true minecraft:blue_candle:lit=true minecraft:blue_candle_cake:lit=true minecraft:brown_candle:lit=true minecraft:brown_candle_cake:lit=true minecraft:green_candle:lit=true minecraft:green_candle_cake:lit=true minecraft:red_candle:lit=true minecraft:red_candle_cake:lit=true minecraft:black_candle:lit=true minecraft:black_candle_cake:lit=true
+block.12001 = minecraft:soul_torch minecraft:soul_wall_torch minecraft:soul_lantern minecraft:soul_fire minecraft:soul_campfire:lit=true
+block.12002 = minecraft:redstone_torch:lit=true minecraft:redstone_wall_torch:lit=true
+block.12020 = minecraft:redstone_ore:lit=true minecraft:deepslate_redstone_ore:lit=true
+block.12003 = minecraft:glowstone minecraft:redstone_lamp:lit=true minecraft:shroomlight
+block.12004 = minecraft:sea_lantern minecraft:beacon
+block.12005 = minecraft:lava minecraft:lava_cauldron minecraft:magma_block
+block.12006 = minecraft:end_rod
+block.12007 = minecraft:ochre_froglight
+block.12008 = minecraft:verdant_froglight
+block.12009 = minecraft:pearlescent_froglight
+block.12010 = minecraft:nether_portal minecraft:crying_obsidian minecraft:respawn_anchor:charges=1,2,3,4 minecraft:amethyst_cluster minecraft:large_amethyst_bud minecraft:medium_amethyst_bud minecraft:small_amethyst_bud
+block.12011 = minecraft:glow_lichen
+block.12012 = minecraft:sea_pickle:waterlogged=true
+block.12013 = minecraft:end_portal minecraft:end_gateway minecraft:sculk_catalyst minecraft:sculk_sensor:sculk_sensor_phase=active minecraft:calibrated_sculk_sensor:sculk_sensor_phase=active
+block.12014 = minecraft:furnace:lit=true minecraft:blast_furnace:lit=true minecraft:smoker:lit=true minecraft:brown_mushroom minecraft:dragon_egg minecraft:brewing_stand minecraft:light
+block.12015 = minecraft:copper_bulb:lit=true minecraft:exposed_copper_bulb:lit=true minecraft:weathered_copper_bulb:lit=true minecraft:oxidized_copper_bulb:lit=true minecraft:waxed_copper_bulb:lit=true minecraft:waxed_exposed_copper_bulb:lit=true minecraft:waxed_weathered_copper_bulb:lit=true minecraft:waxed_oxidized_copper_bulb:lit=true
+block.12100 = minecraft:white_stained_glass minecraft:white_stained_glass_pane
+block.12101 = minecraft:orange_stained_glass minecraft:orange_stained_glass_pane
+block.12102 = minecraft:magenta_stained_glass minecraft:magenta_stained_glass_pane
+block.12103 = minecraft:light_blue_stained_glass minecraft:light_blue_stained_glass_pane
+block.12104 = minecraft:yellow_stained_glass minecraft:yellow_stained_glass_pane
+block.12105 = minecraft:lime_stained_glass minecraft:lime_stained_glass_pane
+block.12106 = minecraft:pink_stained_glass minecraft:pink_stained_glass_pane
+block.12107 = minecraft:gray_stained_glass minecraft:gray_stained_glass_pane
+block.12108 = minecraft:light_gray_stained_glass minecraft:light_gray_stained_glass_pane
+block.12109 = minecraft:cyan_stained_glass minecraft:cyan_stained_glass_pane
+block.12110 = minecraft:purple_stained_glass minecraft:purple_stained_glass_pane
+block.12111 = minecraft:blue_stained_glass minecraft:blue_stained_glass_pane
+block.12112 = minecraft:brown_stained_glass minecraft:brown_stained_glass_pane
+block.12113 = minecraft:green_stained_glass minecraft:green_stained_glass_pane
+block.12114 = minecraft:red_stained_glass minecraft:red_stained_glass_pane
+block.12115 = minecraft:black_stained_glass minecraft:black_stained_glass_pane
+block.12200 = minecraft:glass minecraft:glass_pane minecraft:slime_block minecraft:honey_block
+block.12201 = minecraft:ladder minecraft:iron_bars minecraft:tripwire minecraft:rail minecraft:powered_rail minecraft:detector_rail minecraft:activator_rail minecraft:redstone_wire minecraft:chain minecraft:cobweb
+block.12016 = minecraft:cave_vines:berries=true minecraft:cave_vines_plant:berries=true
+block.12017 = minecraft:conduit
+
+# Copper lights: stable mint emission, independent of oxidation/casing texture.
+block.12018 = minecraft:copper_lantern minecraft:exposed_copper_lantern minecraft:weathered_copper_lantern minecraft:oxidized_copper_lantern minecraft:waxed_copper_lantern minecraft:waxed_exposed_copper_lantern minecraft:waxed_weathered_copper_lantern minecraft:waxed_oxidized_copper_lantern
+block.12019 = minecraft:copper_torch minecraft:copper_wall_torch
+@@JASPER END
+
+# Surface-only ore glow. Existing lit-redstone palette ID is preserved.
+block.12300 = minecraft:coal_ore minecraft:deepslate_coal_ore
+block.12301 = minecraft:iron_ore minecraft:deepslate_iron_ore
+block.12302 = minecraft:copper_ore minecraft:deepslate_copper_ore
+block.12303 = minecraft:gold_ore minecraft:deepslate_gold_ore minecraft:nether_gold_ore
+block.12304 = minecraft:lapis_ore minecraft:deepslate_lapis_ore
+block.12305 = minecraft:diamond_ore minecraft:deepslate_diamond_ore
+block.12306 = minecraft:emerald_ore minecraft:deepslate_emerald_ore
+block.12307 = minecraft:redstone_ore:lit=false minecraft:deepslate_redstone_ore:lit=false
+block.12308 = minecraft:nether_quartz_ore
+@@JASPER CASE optifine
+block.12020 = minecraft:redstone_ore:lit=true minecraft:deepslate_redstone_ore:lit=true
+@@JASPER CASE iris,macos
+@@JASPER END
+
+# Bright natural terrain: targeted highlight reduction, without biome exposure shifts.
+block.12400 = minecraft:snow minecraft:snow_block minecraft:powder_snow
+block.12401 = minecraft:sand minecraft:sandstone minecraft:cut_sandstone minecraft:chiseled_sandstone minecraft:smooth_sandstone minecraft:sandstone_stairs minecraft:sandstone_slab minecraft:cut_sandstone_slab minecraft:smooth_sandstone_stairs minecraft:smooth_sandstone_slab minecraft:sandstone_wall
+
+# Separate translucent lake ice from opaque ice and glass.
+block.12402 = minecraft:ice minecraft:frosted_ice minecraft:brittle_ice
+block.12403 = minecraft:packed_ice minecraft:chiseled_packed_ice minecraft:packed_ice_bricks minecraft:packed_ice_brick_slab minecraft:packed_ice_brick_stairs minecraft:packed_ice_brick_wall
+block.12404 = minecraft:blue_ice
+block.12405 = minecraft:ice_crystal
+
+# Wind materials shared by terrain and shadows. Keep berries on emissive ID 12016.
+@@JASPER CASE optifine
+block.12016 = minecraft:cave_vines:berries=true minecraft:cave_vines_plant:berries=true
+@@JASPER CASE iris,macos
+@@JASPER END
+block.12202 = minecraft:dead_bush minecraft:bush minecraft:firefly_bush minecraft:short_dry_grass minecraft:tall_dry_grass minecraft:dandelion minecraft:poppy minecraft:blue_orchid minecraft:allium minecraft:azure_bluet minecraft:red_tulip minecraft:orange_tulip minecraft:white_tulip minecraft:pink_tulip minecraft:oxeye_daisy minecraft:cornflower minecraft:lily_of_the_valley minecraft:wither_rose minecraft:torchflower minecraft:torchflower_crop minecraft:open_eyeblossom minecraft:closed_eyeblossom minecraft:cactus_flower minecraft:oak_sapling minecraft:spruce_sapling minecraft:birch_sapling minecraft:jungle_sapling minecraft:acacia_sapling minecraft:dark_oak_sapling minecraft:cherry_sapling minecraft:pale_oak_sapling minecraft:wheat minecraft:carrots minecraft:potatoes minecraft:beetroots minecraft:sweet_berry_bush minecraft:nether_sprouts minecraft:crimson_roots minecraft:warped_roots minecraft:red_shrub minecraft:golden_dandelion minecraft:poplar_sapling minecraft:mangrove_propagule:hanging=false
+block.12203 = minecraft:acacia_leaves minecraft:azalea_leaves minecraft:birch_leaves minecraft:cherry_leaves minecraft:dark_oak_leaves minecraft:flowering_azalea_leaves minecraft:jungle_leaves minecraft:mangrove_leaves minecraft:oak_leaves minecraft:orange_poplar_leaves minecraft:pale_oak_leaves minecraft:red_poplar_leaves minecraft:spruce_leaves minecraft:yellow_poplar_leaves
+block.12204 = minecraft:short_grass minecraft:fern
+block.12205 = minecraft:tall_grass:half=lower minecraft:large_fern:half=lower
+block.12206 = minecraft:tall_grass:half=upper minecraft:large_fern:half=upper
+block.12207 = minecraft:seagrass
+block.12208 = minecraft:tall_seagrass:half=lower
+block.12209 = minecraft:tall_seagrass:half=upper
+block.12210 = minecraft:kelp minecraft:kelp_plant
+block.12211 = minecraft:vine
+block.12212 = minecraft:sunflower:half=lower minecraft:lilac:half=lower minecraft:rose_bush:half=lower minecraft:peony:half=lower minecraft:pitcher_plant:half=lower minecraft:pitcher_crop:half=lower minecraft:small_dripleaf:half=lower
+block.12213 = minecraft:sunflower:half=upper minecraft:lilac:half=upper minecraft:rose_bush:half=upper minecraft:peony:half=upper minecraft:pitcher_plant:half=upper minecraft:pitcher_crop:half=upper minecraft:small_dripleaf:half=upper
+block.12214 = minecraft:hanging_roots minecraft:mangrove_propagule:hanging=true
+block.12215 = minecraft:pale_hanging_moss
+block.12216 = minecraft:pink_petals minecraft:wildflowers
+block.12217 = minecraft:azalea minecraft:flowering_azalea
+block.12218 = minecraft:sugar_cane minecraft:bamboo minecraft:big_dripleaf minecraft:big_dripleaf_stem minecraft:twisting_vines minecraft:twisting_vines_plant
+block.12219 = minecraft:weeping_vines minecraft:weeping_vines_plant minecraft:cave_vines:berries=false minecraft:cave_vines_plant:berries=false
+block.12220 = minecraft:bamboo_sapling minecraft:nether_wart minecraft:pumpkin_stem minecraft:melon_stem minecraft:attached_pumpkin_stem minecraft:attached_melon_stem
+block.12221 = minecraft:potted_acacia_sapling minecraft:potted_allium minecraft:potted_azalea_bush minecraft:potted_azure_bluet minecraft:potted_bamboo minecraft:potted_birch_sapling minecraft:potted_blue_orchid minecraft:potted_cherry_sapling minecraft:potted_closed_eyeblossom minecraft:potted_cornflower minecraft:potted_crimson_roots minecraft:potted_dandelion minecraft:potted_dark_oak_sapling minecraft:potted_dead_bush minecraft:potted_fern minecraft:potted_flowering_azalea_bush minecraft:potted_golden_dandelion minecraft:potted_jungle_sapling minecraft:potted_lily_of_the_valley minecraft:potted_mangrove_propagule minecraft:potted_oak_sapling minecraft:potted_open_eyeblossom minecraft:potted_orange_tulip minecraft:potted_oxeye_daisy minecraft:potted_pale_oak_sapling minecraft:potted_pink_tulip minecraft:potted_poplar_sapling minecraft:potted_poppy minecraft:potted_red_tulip minecraft:potted_spruce_sapling minecraft:potted_torchflower minecraft:potted_warped_roots minecraft:potted_white_tulip minecraft:potted_wither_rose
+block.12222 = minecraft:spore_blossom
+block.12223 = minecraft:lily_pad
+block.12224 = minecraft:leaf_litter minecraft:red_mushroom minecraft:crimson_fungus minecraft:warped_fungus

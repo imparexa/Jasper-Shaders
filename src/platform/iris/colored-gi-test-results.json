@@ -1,0 +1,45 @@
+{
+  "tested_in_minecraft": false,
+  "compute_program_links": 66,
+  "tests": {
+    "soul": [
+      0.061676025390625,
+      0.56494140625,
+      0.81005859375
+    ],
+    "redstone": [
+      0.81005859375,
+      0.02294921875,
+      0.01004791259765625
+    ],
+    "torch": [
+      0.81005859375,
+      0.384033203125,
+      0.10040283203125
+    ],
+    "opaque_wall_blocked": true,
+    "red_glass": [
+      0.59765625,
+      0.076416015625,
+      0.0706787109375
+    ],
+    "blue_glass": [
+      0.08782958984375,
+      0.130615234375,
+      0.59765625
+    ],
+    "red_wall_bounce": [
+      0.0239105224609375,
+      0.0,
+      0.0
+    ],
+    "camera_reprojection_peak": 29,
+    "removed_light_max": 0.0,
+    "sunlit_red_wall_bounce": [
+      0.359130859375,
+      6.216764450073242e-05,
+      0.0
+    ],
+    "shadow_vertex_voxelization": true
+  }
+}

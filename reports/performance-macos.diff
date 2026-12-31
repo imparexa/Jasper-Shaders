@@ -1,0 +1,90 @@
+--- input/shaders/lib/distant_clouds.glsl
++++ perf1/shaders/lib/distant_clouds.glsl
+@@ -52,6 +52,7 @@
+     p.y=((world.y-CLOUD_HEIGHT)*88.0/CLOUD_THICKNESS+CLOUD_HEIGHT)/150.0;
+     float coverage=mix(0.61-0.30*CLOUD_COVERAGE,0.49-0.30*CLOUD_COVERAGE,rainStrength);
+     float shape=cloudNoise3(p)*0.60;
++    // The two remaining noise octaves contribute at most 0.40.
+     if(shape+0.40<=coverage) return 0.0;
+     shape+=cloudNoise3(p*2.03+17.0)*0.28;
+     // Exact upper-bound rejection: the final octave contributes at most 0.12.
+--- input/shaders/lib/geometry.fsh
++++ perf1/shaders/lib/geometry.fsh
+@@ -22,10 +22,11 @@
+ #ifdef BASIC
+     vec4 base=tint;
+ #else
+-    vec4 base=texture(gtexture,texcoord)*tint;
++    vec4 atlasSample=texture(gtexture,texcoord);
++    vec4 base=atlasSample*tint;
+ #endif
+ #ifdef TERRAIN
+-    if(texture(gtexture,texcoord).a<max(alphaTestRef,0.001)) discard;
++    if(atlasSample.a<max(alphaTestRef,0.001)) discard;
+ #else
+     if(base.a<max(alphaTestRef,0.001)) discard;
+ #endif
+@@ -39,7 +40,7 @@
+ #ifdef TERRAIN
+     // separateAo moves terrain AO from RGB to alpha. Alpha is not translucency here.
+     ao=tint.a;
+-    base.a=texture(gtexture,texcoord).a;
++    base.a=atlasSample.a;
+ #endif
+     float emission=blockEmission;
+     if(material==12020) {
+@@ -57,7 +58,7 @@
+ #ifdef HAND
+     receiveShadow=false;
+ #endif
+-vec3 color;
++    vec3 color;
+ #ifdef WATER
+     if(material==10001) {
+         vec3 wp=(gbufferModelViewInverse*vec4(viewPos,1.0)).xyz+cameraPosition;
+@@ -82,7 +83,7 @@
+         // Do not apply an extra deep-water layer when looking out of the water.
+         if(isEyeInWater==1) absorption=vec3(1.0);
+         // Minecraft animates the atlas sprite; sample its original, tile-safe UV.
+-        float spriteDetail=clamp(luma(texture(gtexture,texcoord).rgb)*1.6+0.55,0.65,1.3);
++        float spriteDetail=clamp(luma(atlasSample.rgb)*1.6+0.55,0.65,1.3);
+         // Retain animated texture on falling curtains, not opaque-looking
+         // atlas patches on a level pool.
+         float surfaceDetail=mix(spriteDetail,1.0,levelSurface);
+@@ -109,7 +110,7 @@
+         float waterAlpha=1.0-transmission;
+         fresnel=min(fresnel,waterAlpha);
+         vec3 reflection=vec3(0.0);
+-        if(levelSurface>0.0) reflection=waterReflection(viewPos,n,skyAccess);
++        if(fresnel>0.0) reflection=waterReflection(viewPos,n,skyAccess);
+         // The intervening air is independent of the viewer's light level.
+         // Match terrain fog on shaded water without a cave-entry switch.
+         float airAccess=skyAccess;
+--- input/shaders/lib/taa.fsh
++++ perf1/shaders/lib/taa.fsh
+@@ -35,6 +35,7 @@
+     float ne=edgeLuma(currentPixel(ivec2(gl_FragCoord.xy)+ivec2(1,1)));
+     float sw=edgeLuma(currentPixel(ivec2(gl_FragCoord.xy)+ivec2(-1,-1)));
+     float se=edgeLuma(currentPixel(ivec2(gl_FragCoord.xy)+ivec2(1,-1)));
++
+     float m=edgeLuma(center);
+     float low=min(m,min(min(nw,ne),min(sw,se)));
+     float high=max(m,max(max(nw,ne),max(sw,se)));
+@@ -87,6 +88,7 @@
+         vec3 lo=current,hi=current,mean=vec3(0.0),second=vec3(0.0);
+         for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++) {
+             vec3 c=currentPixel(ivec2(gl_FragCoord.xy)+ivec2(x,y));
++
+             lo=min(lo,c);hi=max(hi,c);mean+=c;second+=c*c;
+         }
+         mean/=9.0;second/=9.0;
+--- input/shaders/lib/water.glsl
++++ perf1/shaders/lib/water.glsl
+@@ -46,6 +46,7 @@
+     for(int i=0;i<WATER_QUALITY+1;i++) {
+         float octave=float(i);
+         float frequency=0.65*pow(2.03,octave);
++        // This and all higher octaves have exactly zero filter weight.
+         if(frequency*footprint>=2.5) break;
+         // Rotate every octave, offset its seed, and advect at a distinct speed.
+         // The third noise coordinate changes shape as well as moving the field.

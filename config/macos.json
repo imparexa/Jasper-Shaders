@@ -1,0 +1,300 @@
+{
+  "platform": "macos",
+  "version": "1.6.0",
+  "edition": "macOS",
+  "capabilities": {
+    "voxel_lighting": false,
+    "colored_handheld": true,
+    "compute": false
+  },
+  "files": {
+    "README.md": {
+      "source": "src/platform/macos/README.md",
+      "template": false
+    },
+    "SHA256SUMS": {
+      "source": "src/platform/macos/SHA256SUMS",
+      "template": false
+    },
+    "macos-validation-results.json": {
+      "source": "src/platform/macos/macos-validation-results.json",
+      "template": false
+    },
+    "profile-validation.json": {
+      "source": "src/platform/macos/profile-validation.json",
+      "template": false
+    },
+    "shaders/block.properties": {
+      "source": "src/templates/shaders/block.properties.jpt",
+      "template": true
+    },
+    "shaders/composite.fsh": {
+      "source": "src/templates/shaders/composite.fsh.jpt",
+      "template": true
+    },
+    "shaders/composite1.fsh": {
+      "source": "src/templates/shaders/composite1.fsh.jpt",
+      "template": true
+    },
+    "shaders/composite1.vsh": {
+      "source": "src/templates/shaders/composite1.vsh.jpt",
+      "template": true
+    },
+    "shaders/composite2.fsh": {
+      "source": "src/templates/shaders/composite2.fsh.jpt",
+      "template": true
+    },
+    "shaders/composite2.vsh": {
+      "source": "src/templates/shaders/composite2.vsh.jpt",
+      "template": true
+    },
+    "shaders/composite3.fsh": {
+      "source": "src/templates/shaders/composite3.fsh.jpt",
+      "template": true
+    },
+    "shaders/composite4.fsh": {
+      "source": "src/platform/iris-macos/shaders/composite4.fsh",
+      "template": false
+    },
+    "shaders/composite4.vsh": {
+      "source": "src/platform/iris-macos/shaders/composite4.vsh",
+      "template": false
+    },
+    "shaders/deferred.fsh": {
+      "source": "src/templates/shaders/deferred.fsh.jpt",
+      "template": true
+    },
+    "shaders/deferred1.fsh": {
+      "source": "src/platform/iris-macos/shaders/deferred1.fsh",
+      "template": false
+    },
+    "shaders/deferred1.vsh": {
+      "source": "src/platform/iris-macos/shaders/deferred1.vsh",
+      "template": false
+    },
+    "shaders/item.properties": {
+      "source": "src/platform/iris-macos/shaders/item.properties",
+      "template": false
+    },
+    "shaders/lang/en_us.lang": {
+      "source": "src/templates/shaders/lang/en_us.lang.jpt",
+      "template": true
+    },
+    "shaders/lib/atmosphere.glsl": {
+      "source": "src/templates/shaders/lib/atmosphere.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/cloud_volume.fsh": {
+      "source": "src/platform/iris-macos/shaders/lib/cloud_volume.fsh",
+      "template": false
+    },
+    "shaders/lib/common.glsl": {
+      "source": "src/templates/shaders/lib/common.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/composite.fsh": {
+      "source": "src/templates/shaders/lib/composite.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/deferred.fsh": {
+      "source": "src/templates/shaders/lib/deferred.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/distant_clouds.glsl": {
+      "source": "src/templates/shaders/lib/distant_clouds.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/final.fsh": {
+      "source": "src/templates/shaders/lib/final.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/geometry.fsh": {
+      "source": "src/templates/shaders/lib/geometry.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/geometry.vsh": {
+      "source": "src/templates/shaders/lib/geometry.vsh.jpt",
+      "template": true
+    },
+    "shaders/lib/light_palette.glsl": {
+      "source": "src/templates/shaders/lib/light_palette.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/lighting.glsl": {
+      "source": "src/templates/shaders/lib/lighting.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/ray_volume.fsh": {
+      "source": "src/platform/iris-macos/shaders/lib/ray_volume.fsh",
+      "template": false
+    },
+    "shaders/lib/settings.glsl": {
+      "source": "src/templates/shaders/lib/settings.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/shadow.fsh": {
+      "source": "src/templates/shaders/lib/shadow.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/shadow.vsh": {
+      "source": "src/templates/shaders/lib/shadow.vsh.jpt",
+      "template": true
+    },
+    "shaders/lib/shadows.glsl": {
+      "source": "src/templates/shaders/lib/shadows.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/sunrays.glsl": {
+      "source": "src/templates/shaders/lib/sunrays.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/taa.fsh": {
+      "source": "src/templates/shaders/lib/taa.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/volume_resolve.glsl": {
+      "source": "src/platform/iris-macos/shaders/lib/volume_resolve.glsl",
+      "template": false
+    },
+    "shaders/lib/water.glsl": {
+      "source": "src/templates/shaders/lib/water.glsl.jpt",
+      "template": true
+    },
+    "shaders/shaders.properties": {
+      "source": "src/templates/shaders/shaders.properties.jpt",
+      "template": true
+    },
+    "shaders/shadow.vsh": {
+      "source": "src/templates/shaders/shadow.vsh.jpt",
+      "template": true
+    },
+    "shaders/textures/distance-warning.png.mcmeta": {
+      "source": "src/platform/iris-macos/shaders/textures/distance-warning.png.mcmeta",
+      "template": false
+    },
+    "shaders/world-1/composite.fsh": {
+      "source": "src/templates/shaders/world-1/composite.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite1.fsh": {
+      "source": "src/templates/shaders/world-1/composite1.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite1.vsh": {
+      "source": "src/templates/shaders/world-1/composite1.vsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite2.fsh": {
+      "source": "src/templates/shaders/world-1/composite2.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite2.vsh": {
+      "source": "src/templates/shaders/world-1/composite2.vsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite3.fsh": {
+      "source": "src/templates/shaders/world-1/composite3.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite4.fsh": {
+      "source": "src/platform/macos/shaders/world-1/composite4.fsh",
+      "template": false
+    },
+    "shaders/world-1/composite4.vsh": {
+      "source": "src/platform/macos/shaders/world-1/composite4.vsh",
+      "template": false
+    },
+    "shaders/world-1/deferred.fsh": {
+      "source": "src/templates/shaders/world-1/deferred.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/deferred1.fsh": {
+      "source": "src/platform/macos/shaders/world-1/deferred1.fsh",
+      "template": false
+    },
+    "shaders/world-1/deferred1.vsh": {
+      "source": "src/platform/macos/shaders/world-1/deferred1.vsh",
+      "template": false
+    },
+    "shaders/world-1/shadow.vsh": {
+      "source": "src/templates/shaders/world-1/shadow.vsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite.fsh": {
+      "source": "src/templates/shaders/world1/composite.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite1.fsh": {
+      "source": "src/templates/shaders/world1/composite1.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite1.vsh": {
+      "source": "src/templates/shaders/world1/composite1.vsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite2.fsh": {
+      "source": "src/templates/shaders/world1/composite2.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite2.vsh": {
+      "source": "src/templates/shaders/world1/composite2.vsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite3.fsh": {
+      "source": "src/templates/shaders/world1/composite3.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite4.fsh": {
+      "source": "src/platform/iris-macos/shaders/world1/composite4.fsh",
+      "template": false
+    },
+    "shaders/world1/composite4.vsh": {
+      "source": "src/platform/iris-macos/shaders/world1/composite4.vsh",
+      "template": false
+    },
+    "shaders/world1/deferred.fsh": {
+      "source": "src/templates/shaders/world1/deferred.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/deferred1.fsh": {
+      "source": "src/platform/macos/shaders/world1/deferred1.fsh",
+      "template": false
+    },
+    "shaders/world1/deferred1.vsh": {
+      "source": "src/platform/macos/shaders/world1/deferred1.vsh",
+      "template": false
+    },
+    "shaders/world1/shadow.vsh": {
+      "source": "src/templates/shaders/world1/shadow.vsh.jpt",
+      "template": true
+    },
+    "shadow-options-validation.json": {
+      "source": "src/platform/macos/shadow-options-validation.json",
+      "template": false
+    },
+    "shadow-softness-validation.json": {
+      "source": "src/platform/macos/shadow-softness-validation.json",
+      "template": false
+    },
+    "synthetic-render-validation.json": {
+      "source": "src/platform/macos/synthetic-render-validation.json",
+      "template": false
+    },
+    "tools/build.py": {
+      "source": "src/platform/macos/tools/build.py",
+      "template": false
+    },
+    "tools/validate.py": {
+      "source": "src/platform/macos/tools/validate.py",
+      "template": false
+    },
+    "tools/validate_macos.py": {
+      "source": "src/platform/macos/tools/validate_macos.py",
+      "template": false
+    },
+    "shaders/lib/end_volumetrics.glsl": {
+      "source": "src/templates/shaders/lib/end_volumetrics.glsl.jpt",
+      "template": true
+    }
+  }
+}

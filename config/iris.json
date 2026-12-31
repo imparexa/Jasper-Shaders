@@ -1,0 +1,804 @@
+{
+  "platform": "iris",
+  "version": "1.6.0",
+  "edition": "Iris",
+  "capabilities": {
+    "voxel_lighting": true,
+    "colored_handheld": true,
+    "compute": true
+  },
+  "files": {
+    "ARCHITECTURE.md": {
+      "source": "src/platform/iris/ARCHITECTURE.md",
+      "template": false
+    },
+    "CAVE-LIGHTING-FIX.md": {
+      "source": "src/platform/iris/CAVE-LIGHTING-FIX.md",
+      "template": false
+    },
+    "COLORED-LIGHTING-GI.md": {
+      "source": "src/platform/iris/COLORED-LIGHTING-GI.md",
+      "template": false
+    },
+    "COPPER-LIGHT-FIX.md": {
+      "source": "src/platform/iris/COPPER-LIGHT-FIX.md",
+      "template": false
+    },
+    "DOORWAY-LIGHT-FIX.md": {
+      "source": "src/platform/iris/DOORWAY-LIGHT-FIX.md",
+      "template": false
+    },
+    "END-CELESTIAL.md": {
+      "source": "src/platform/iris/END-CELESTIAL.md",
+      "template": false
+    },
+    "END-VOLUMETRICS.md": {
+      "source": "src/platform/iris/END-VOLUMETRICS.md",
+      "template": false
+    },
+    "FILE_TREE.md": {
+      "source": "src/platform/iris/FILE_TREE.md",
+      "template": false
+    },
+    "HILL-LIGHTING-FIX.md": {
+      "source": "src/platform/iris/HILL-LIGHTING-FIX.md",
+      "template": false
+    },
+    "LIGHT-DISTANCE-FIX.md": {
+      "source": "src/platform/iris/LIGHT-DISTANCE-FIX.md",
+      "template": false
+    },
+    "PLANET-SHAFT-FIX.md": {
+      "source": "src/platform/iris/PLANET-SHAFT-FIX.md",
+      "template": false
+    },
+    "PORTAL-LIGHT-FIX.md": {
+      "source": "src/platform/iris/PORTAL-LIGHT-FIX.md",
+      "template": false
+    },
+    "PROFILE-UPDATE.md": {
+      "source": "src/platform/iris/PROFILE-UPDATE.md",
+      "template": false
+    },
+    "README.md": {
+      "source": "src/platform/iris/README.md",
+      "template": false
+    },
+    "SHA256SUMS": {
+      "source": "src/platform/iris/SHA256SUMS",
+      "template": false
+    },
+    "SHADOW-FLICKER-FIX.md": {
+      "source": "src/platform/iris/SHADOW-FLICKER-FIX.md",
+      "template": false
+    },
+    "SOFT-SHADOWS.md": {
+      "source": "src/platform/iris/SOFT-SHADOWS.md",
+      "template": false
+    },
+    "TERRAIN-SHADOW-FIX.md": {
+      "source": "src/platform/iris/TERRAIN-SHADOW-FIX.md",
+      "template": false
+    },
+    "VALIDATION.md": {
+      "source": "src/platform/iris/VALIDATION.md",
+      "template": false
+    },
+    "VEGETATION-LIGHTING-FIX.md": {
+      "source": "src/platform/iris/VEGETATION-LIGHTING-FIX.md",
+      "template": false
+    },
+    "blindness-test-results.json": {
+      "source": "src/platform/iris-optifine/blindness-test-results.json",
+      "template": false
+    },
+    "cave-brightness-test-results.json": {
+      "source": "src/platform/iris-optifine/cave-brightness-test-results.json",
+      "template": false
+    },
+    "cave-fog-test-results.json": {
+      "source": "src/platform/iris-optifine/cave-fog-test-results.json",
+      "template": false
+    },
+    "cave-lighting-regression-results.json": {
+      "source": "src/platform/iris/cave-lighting-regression-results.json",
+      "template": false
+    },
+    "cave-transition-test-results.json": {
+      "source": "src/platform/iris-optifine/cave-transition-test-results.json",
+      "template": false
+    },
+    "cave-water-test-results.json": {
+      "source": "src/platform/iris-optifine/cave-water-test-results.json",
+      "template": false
+    },
+    "cloud-banding-test-results.json": {
+      "source": "src/platform/iris-optifine/cloud-banding-test-results.json",
+      "template": false
+    },
+    "cloud-controls-test-results.json": {
+      "source": "src/platform/iris-optifine/cloud-controls-test-results.json",
+      "template": false
+    },
+    "cloud-style-test-results.json": {
+      "source": "src/platform/iris/cloud-style-test-results.json",
+      "template": false
+    },
+    "colored-gi-test-results.json": {
+      "source": "src/platform/iris/colored-gi-test-results.json",
+      "template": false
+    },
+    "copper-light-test-results.json": {
+      "source": "src/platform/iris/copper-light-test-results.json",
+      "template": false
+    },
+    "corner-shading-test-results.json": {
+      "source": "src/platform/iris-optifine/corner-shading-test-results.json",
+      "template": false
+    },
+    "dark-color-test-results.json": {
+      "source": "src/platform/iris-optifine/dark-color-test-results.json",
+      "template": false
+    },
+    "darkness-test-results.json": {
+      "source": "src/platform/iris-optifine/darkness-test-results.json",
+      "template": false
+    },
+    "distance-32-gpu-results.json": {
+      "source": "src/platform/iris/distance-32-gpu-results.json",
+      "template": false
+    },
+    "distance-options-test-results.json": {
+      "source": "src/platform/iris/distance-options-test-results.json",
+      "template": false
+    },
+    "doorway-lighting-results.json": {
+      "source": "src/platform/iris/doorway-lighting-results.json",
+      "template": false
+    },
+    "end-celestial-test-results.json": {
+      "source": "src/platform/iris/end-celestial-test-results.json",
+      "template": false
+    },
+    "end-sky-test-results.json": {
+      "source": "src/platform/iris/end-sky-test-results.json",
+      "template": false
+    },
+    "end-volume-cache-test-results.json": {
+      "source": "src/platform/iris/end-volume-cache-test-results.json",
+      "template": false
+    },
+    "end-volumetric-test-results.json": {
+      "source": "src/platform/iris/end-volumetric-test-results.json",
+      "template": false
+    },
+    "hill-shadow-test-results.json": {
+      "source": "src/platform/iris/hill-shadow-test-results.json",
+      "template": false
+    },
+    "light-distance-smoothness-results.json": {
+      "source": "src/platform/iris/light-distance-smoothness-results.json",
+      "template": false
+    },
+    "nether-test-results.json": {
+      "source": "src/platform/iris/nether-test-results.json",
+      "template": false
+    },
+    "night-mist-test-results.json": {
+      "source": "src/platform/iris-optifine/night-mist-test-results.json",
+      "template": false
+    },
+    "no-ssao-ghosts-test-results.json": {
+      "source": "src/platform/iris-optifine/no-ssao-ghosts-test-results.json",
+      "template": false
+    },
+    "portal-stability-test-results.json": {
+      "source": "src/platform/iris/portal-stability-test-results.json",
+      "template": false
+    },
+    "redstone-ore-test-results.json": {
+      "source": "src/platform/iris/redstone-ore-test-results.json",
+      "template": false
+    },
+    "render-test-results.json": {
+      "source": "src/platform/iris-optifine/render-test-results.json",
+      "template": false
+    },
+    "shaders/block.properties": {
+      "source": "src/templates/shaders/block.properties.jpt",
+      "template": true
+    },
+    "shaders/composite.fsh": {
+      "source": "src/templates/shaders/composite.fsh.jpt",
+      "template": true
+    },
+    "shaders/composite1.fsh": {
+      "source": "src/templates/shaders/composite1.fsh.jpt",
+      "template": true
+    },
+    "shaders/composite1.vsh": {
+      "source": "src/templates/shaders/composite1.vsh.jpt",
+      "template": true
+    },
+    "shaders/composite2.fsh": {
+      "source": "src/templates/shaders/composite2.fsh.jpt",
+      "template": true
+    },
+    "shaders/composite2.vsh": {
+      "source": "src/templates/shaders/composite2.vsh.jpt",
+      "template": true
+    },
+    "shaders/composite3.fsh": {
+      "source": "src/templates/shaders/composite3.fsh.jpt",
+      "template": true
+    },
+    "shaders/deferred.fsh": {
+      "source": "src/templates/shaders/deferred.fsh.jpt",
+      "template": true
+    },
+    "shaders/item.properties": {
+      "source": "src/platform/iris-macos/shaders/item.properties",
+      "template": false
+    },
+    "shaders/lang/en_us.lang": {
+      "source": "src/templates/shaders/lang/en_us.lang.jpt",
+      "template": true
+    },
+    "shaders/lib/atmosphere.glsl": {
+      "source": "src/templates/shaders/lib/atmosphere.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/common.glsl": {
+      "source": "src/templates/shaders/lib/common.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/composite.fsh": {
+      "source": "src/templates/shaders/lib/composite.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/deferred.fsh": {
+      "source": "src/templates/shaders/lib/deferred.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/distant_clouds.glsl": {
+      "source": "src/templates/shaders/lib/distant_clouds.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/end_planet_shadow.glsl": {
+      "source": "src/platform/iris/shaders/lib/end_planet_shadow.glsl",
+      "template": false
+    },
+    "shaders/lib/end_ray_pass.fsh": {
+      "source": "src/platform/iris/shaders/lib/end_ray_pass.fsh",
+      "template": false
+    },
+    "shaders/lib/end_ray_resolve.glsl": {
+      "source": "src/platform/iris/shaders/lib/end_ray_resolve.glsl",
+      "template": false
+    },
+    "shaders/lib/end_volumetrics.glsl": {
+      "source": "src/templates/shaders/lib/end_volumetrics.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/final.fsh": {
+      "source": "src/templates/shaders/lib/final.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/geometry.fsh": {
+      "source": "src/templates/shaders/lib/geometry.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/geometry.vsh": {
+      "source": "src/templates/shaders/lib/geometry.vsh.jpt",
+      "template": true
+    },
+    "shaders/lib/light_palette.glsl": {
+      "source": "src/templates/shaders/lib/light_palette.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/light_propagate.glsl": {
+      "source": "src/platform/iris/shaders/lib/light_propagate.glsl",
+      "template": false
+    },
+    "shaders/lib/lighting.glsl": {
+      "source": "src/templates/shaders/lib/lighting.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/settings.glsl": {
+      "source": "src/templates/shaders/lib/settings.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/shadow.fsh": {
+      "source": "src/templates/shaders/lib/shadow.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/shadow.vsh": {
+      "source": "src/templates/shaders/lib/shadow.vsh.jpt",
+      "template": true
+    },
+    "shaders/lib/shadows.glsl": {
+      "source": "src/templates/shaders/lib/shadows.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/sunrays.glsl": {
+      "source": "src/templates/shaders/lib/sunrays.glsl.jpt",
+      "template": true
+    },
+    "shaders/lib/taa.fsh": {
+      "source": "src/templates/shaders/lib/taa.fsh.jpt",
+      "template": true
+    },
+    "shaders/lib/voxel_sample.glsl": {
+      "source": "src/platform/iris/shaders/lib/voxel_sample.glsl",
+      "template": false
+    },
+    "shaders/lib/voxel_write.glsl": {
+      "source": "src/platform/iris/shaders/lib/voxel_write.glsl",
+      "template": false
+    },
+    "shaders/lib/water.glsl": {
+      "source": "src/templates/shaders/lib/water.glsl.jpt",
+      "template": true
+    },
+    "shaders/setup.csh": {
+      "source": "src/platform/iris/shaders/setup.csh",
+      "template": false
+    },
+    "shaders/shaders.properties": {
+      "source": "src/templates/shaders/shaders.properties.jpt",
+      "template": true
+    },
+    "shaders/shadow.vsh": {
+      "source": "src/templates/shaders/shadow.vsh.jpt",
+      "template": true
+    },
+    "shaders/shadowcomp.csh": {
+      "source": "src/platform/iris/shaders/shadowcomp.csh",
+      "template": false
+    },
+    "shaders/shadowcomp1.csh": {
+      "source": "src/platform/iris/shaders/shadowcomp1.csh",
+      "template": false
+    },
+    "shaders/shadowcomp2.csh": {
+      "source": "src/platform/iris/shaders/shadowcomp2.csh",
+      "template": false
+    },
+    "shaders/shadowcomp3.csh": {
+      "source": "src/platform/iris/shaders/shadowcomp3.csh",
+      "template": false
+    },
+    "shaders/shadowcomp4.csh": {
+      "source": "src/platform/iris/shaders/shadowcomp4.csh",
+      "template": false
+    },
+    "shaders/shadowcomp5.csh": {
+      "source": "src/platform/iris/shaders/shadowcomp5.csh",
+      "template": false
+    },
+    "shaders/textures/distance-warning.png": {
+      "source": "src/platform/iris/shaders/textures/distance-warning.png",
+      "template": false
+    },
+    "shaders/textures/distance-warning.png.mcmeta": {
+      "source": "src/platform/iris-macos/shaders/textures/distance-warning.png.mcmeta",
+      "template": false
+    },
+    "shaders/world-1/composite.fsh": {
+      "source": "src/templates/shaders/world-1/composite.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite1.fsh": {
+      "source": "src/templates/shaders/world-1/composite1.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite1.vsh": {
+      "source": "src/templates/shaders/world-1/composite1.vsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite2.fsh": {
+      "source": "src/templates/shaders/world-1/composite2.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite2.vsh": {
+      "source": "src/templates/shaders/world-1/composite2.vsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/composite3.fsh": {
+      "source": "src/templates/shaders/world-1/composite3.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/deferred.fsh": {
+      "source": "src/templates/shaders/world-1/deferred.fsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/setup.csh": {
+      "source": "src/platform/iris/shaders/world-1/setup.csh",
+      "template": false
+    },
+    "shaders/world-1/shadow.vsh": {
+      "source": "src/templates/shaders/world-1/shadow.vsh.jpt",
+      "template": true
+    },
+    "shaders/world-1/shadowcomp.csh": {
+      "source": "src/platform/iris/shaders/world-1/shadowcomp.csh",
+      "template": false
+    },
+    "shaders/world-1/shadowcomp1.csh": {
+      "source": "src/platform/iris/shaders/world-1/shadowcomp1.csh",
+      "template": false
+    },
+    "shaders/world-1/shadowcomp2.csh": {
+      "source": "src/platform/iris/shaders/world-1/shadowcomp2.csh",
+      "template": false
+    },
+    "shaders/world-1/shadowcomp3.csh": {
+      "source": "src/platform/iris/shaders/world-1/shadowcomp3.csh",
+      "template": false
+    },
+    "shaders/world-1/shadowcomp4.csh": {
+      "source": "src/platform/iris/shaders/world-1/shadowcomp4.csh",
+      "template": false
+    },
+    "shaders/world-1/shadowcomp5.csh": {
+      "source": "src/platform/iris/shaders/world-1/shadowcomp5.csh",
+      "template": false
+    },
+    "shaders/world1/composite.fsh": {
+      "source": "src/templates/shaders/world1/composite.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite1.fsh": {
+      "source": "src/templates/shaders/world1/composite1.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite1.vsh": {
+      "source": "src/templates/shaders/world1/composite1.vsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite2.fsh": {
+      "source": "src/templates/shaders/world1/composite2.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite2.vsh": {
+      "source": "src/templates/shaders/world1/composite2.vsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite3.fsh": {
+      "source": "src/templates/shaders/world1/composite3.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/composite4.fsh": {
+      "source": "src/platform/iris-macos/shaders/world1/composite4.fsh",
+      "template": false
+    },
+    "shaders/world1/composite4.vsh": {
+      "source": "src/platform/iris-macos/shaders/world1/composite4.vsh",
+      "template": false
+    },
+    "shaders/world1/deferred.fsh": {
+      "source": "src/templates/shaders/world1/deferred.fsh.jpt",
+      "template": true
+    },
+    "shaders/world1/setup.csh": {
+      "source": "src/platform/iris/shaders/world1/setup.csh",
+      "template": false
+    },
+    "shaders/world1/shadow.vsh": {
+      "source": "src/templates/shaders/world1/shadow.vsh.jpt",
+      "template": true
+    },
+    "shaders/world1/shadowcomp.csh": {
+      "source": "src/platform/iris/shaders/world1/shadowcomp.csh",
+      "template": false
+    },
+    "shaders/world1/shadowcomp1.csh": {
+      "source": "src/platform/iris/shaders/world1/shadowcomp1.csh",
+      "template": false
+    },
+    "shaders/world1/shadowcomp2.csh": {
+      "source": "src/platform/iris/shaders/world1/shadowcomp2.csh",
+      "template": false
+    },
+    "shaders/world1/shadowcomp3.csh": {
+      "source": "src/platform/iris/shaders/world1/shadowcomp3.csh",
+      "template": false
+    },
+    "shaders/world1/shadowcomp4.csh": {
+      "source": "src/platform/iris/shaders/world1/shadowcomp4.csh",
+      "template": false
+    },
+    "shaders/world1/shadowcomp5.csh": {
+      "source": "src/platform/iris/shaders/world1/shadowcomp5.csh",
+      "template": false
+    },
+    "shaders/world1/shadowcomp6.csh": {
+      "source": "src/platform/iris/shaders/world1/shadowcomp6.csh",
+      "template": false
+    },
+    "shadow-flicker-test-results.json": {
+      "source": "src/platform/iris/shadow-flicker-test-results.json",
+      "template": false
+    },
+    "soft-shadow-test-results.json": {
+      "source": "src/platform/iris/soft-shadow-test-results.json",
+      "template": false
+    },
+    "stream-surface-test-results.json": {
+      "source": "src/platform/iris-optifine/stream-surface-test-results.json",
+      "template": false
+    },
+    "sun-rays-test-results.json": {
+      "source": "src/platform/iris-optifine/sun-rays-test-results.json",
+      "template": false
+    },
+    "sunset-fog-test-results.json": {
+      "source": "src/platform/iris-optifine/sunset-fog-test-results.json",
+      "template": false
+    },
+    "taa-stability-results.json": {
+      "source": "src/platform/iris-optifine/taa-stability-results.json",
+      "template": false
+    },
+    "taa-test-results.json": {
+      "source": "src/platform/iris-optifine/taa-test-results.json",
+      "template": false
+    },
+    "terrain-shadow-alpha-results.json": {
+      "source": "src/platform/iris/terrain-shadow-alpha-results.json",
+      "template": false
+    },
+    "tools/build.py": {
+      "source": "src/platform/iris/tools/build.py",
+      "template": false
+    },
+    "tools/fixtures/atmosphere-before-sunset-fog-fix.glsl": {
+      "source": "src/platform/iris-optifine/tools/fixtures/atmosphere-before-sunset-fog-fix.glsl",
+      "template": false
+    },
+    "tools/fixtures/clouds-before-banding-fix.glsl": {
+      "source": "src/platform/iris-optifine/tools/fixtures/clouds-before-banding-fix.glsl",
+      "template": false
+    },
+    "tools/fixtures/clouds-before-optimization.glsl": {
+      "source": "src/platform/iris-optifine/tools/fixtures/clouds-before-optimization.glsl",
+      "template": false
+    },
+    "tools/fixtures/voxel-sample-before-distance-fix.glsl": {
+      "source": "src/platform/iris/tools/fixtures/voxel-sample-before-distance-fix.glsl",
+      "template": false
+    },
+    "tools/fixtures/voxel-write-before-portal-stability.glsl": {
+      "source": "src/platform/iris/tools/fixtures/voxel-write-before-portal-stability.glsl",
+      "template": false
+    },
+    "tools/render_smoke.py": {
+      "source": "src/platform/iris-optifine/tools/render_smoke.py",
+      "template": false
+    },
+    "tools/test_blindness.py": {
+      "source": "src/platform/iris-optifine/tools/test_blindness.py",
+      "template": false
+    },
+    "tools/test_cave_brightness.py": {
+      "source": "src/platform/iris-optifine/tools/test_cave_brightness.py",
+      "template": false
+    },
+    "tools/test_cave_fog.py": {
+      "source": "src/platform/iris-optifine/tools/test_cave_fog.py",
+      "template": false
+    },
+    "tools/test_cave_lighting_regression.py": {
+      "source": "src/platform/iris/tools/test_cave_lighting_regression.py",
+      "template": false
+    },
+    "tools/test_cave_transition.py": {
+      "source": "src/platform/iris-optifine/tools/test_cave_transition.py",
+      "template": false
+    },
+    "tools/test_cave_water.py": {
+      "source": "src/platform/iris-optifine/tools/test_cave_water.py",
+      "template": false
+    },
+    "tools/test_cloud_banding.py": {
+      "source": "src/platform/iris-optifine/tools/test_cloud_banding.py",
+      "template": false
+    },
+    "tools/test_cloud_controls.py": {
+      "source": "src/platform/iris-optifine/tools/test_cloud_controls.py",
+      "template": false
+    },
+    "tools/test_cloud_fog.py": {
+      "source": "src/platform/iris-optifine/tools/test_cloud_fog.py",
+      "template": false
+    },
+    "tools/test_cloud_styles.py": {
+      "source": "src/platform/iris-optifine/tools/test_cloud_styles.py",
+      "template": false
+    },
+    "tools/test_colored_gi.py": {
+      "source": "src/platform/iris/tools/test_colored_gi.py",
+      "template": false
+    },
+    "tools/test_copper_lights.py": {
+      "source": "src/platform/iris/tools/test_copper_lights.py",
+      "template": false
+    },
+    "tools/test_corner_shading.py": {
+      "source": "src/platform/iris-optifine/tools/test_corner_shading.py",
+      "template": false
+    },
+    "tools/test_dark_colors.py": {
+      "source": "src/platform/iris-optifine/tools/test_dark_colors.py",
+      "template": false
+    },
+    "tools/test_darkness.py": {
+      "source": "src/platform/iris-optifine/tools/test_darkness.py",
+      "template": false
+    },
+    "tools/test_distance_options.py": {
+      "source": "src/platform/iris/tools/test_distance_options.py",
+      "template": false
+    },
+    "tools/test_doorway_lighting.py": {
+      "source": "src/platform/iris/tools/test_doorway_lighting.py",
+      "template": false
+    },
+    "tools/test_end_celestial.py": {
+      "source": "src/platform/iris/tools/test_end_celestial.py",
+      "template": false
+    },
+    "tools/test_end_sky.py": {
+      "source": "src/platform/iris/tools/test_end_sky.py",
+      "template": false
+    },
+    "tools/test_end_volume_cache.py": {
+      "source": "src/platform/iris/tools/test_end_volume_cache.py",
+      "template": false
+    },
+    "tools/test_end_volumetrics.py": {
+      "source": "src/platform/iris/tools/test_end_volumetrics.py",
+      "template": false
+    },
+    "tools/test_hill_shadows.py": {
+      "source": "src/platform/iris/tools/test_hill_shadows.py",
+      "template": false
+    },
+    "tools/test_light_distance_smoothness.py": {
+      "source": "src/platform/iris/tools/test_light_distance_smoothness.py",
+      "template": false
+    },
+    "tools/test_nether.py": {
+      "source": "src/platform/iris/tools/test_nether.py",
+      "template": false
+    },
+    "tools/test_night_haze.py": {
+      "source": "src/platform/iris-optifine/tools/test_night_haze.py",
+      "template": false
+    },
+    "tools/test_night_mist.py": {
+      "source": "src/platform/iris-optifine/tools/test_night_mist.py",
+      "template": false
+    },
+    "tools/test_no_ssao_ghosts.py": {
+      "source": "src/platform/iris-optifine/tools/test_no_ssao_ghosts.py",
+      "template": false
+    },
+    "tools/test_portal_stability.py": {
+      "source": "src/platform/iris/tools/test_portal_stability.py",
+      "template": false
+    },
+    "tools/test_redstone_ore.py": {
+      "source": "src/platform/iris/tools/test_redstone_ore.py",
+      "template": false
+    },
+    "tools/test_shadow_flicker.py": {
+      "source": "src/platform/iris/tools/test_shadow_flicker.py",
+      "template": false
+    },
+    "tools/test_soft_shadows.py": {
+      "source": "src/platform/iris/tools/test_soft_shadows.py",
+      "template": false
+    },
+    "tools/test_stream_surface.py": {
+      "source": "src/platform/iris-optifine/tools/test_stream_surface.py",
+      "template": false
+    },
+    "tools/test_sunrays.py": {
+      "source": "src/platform/iris-optifine/tools/test_sunrays.py",
+      "template": false
+    },
+    "tools/test_sunset_fog.py": {
+      "source": "src/platform/iris-optifine/tools/test_sunset_fog.py",
+      "template": false
+    },
+    "tools/test_taa.py": {
+      "source": "src/platform/iris-optifine/tools/test_taa.py",
+      "template": false
+    },
+    "tools/test_taa_stability.py": {
+      "source": "src/platform/iris-optifine/tools/test_taa_stability.py",
+      "template": false
+    },
+    "tools/test_terrain_shadow_alpha.py": {
+      "source": "src/platform/iris/tools/test_terrain_shadow_alpha.py",
+      "template": false
+    },
+    "tools/test_underwater_mask.py": {
+      "source": "src/platform/iris-optifine/tools/test_underwater_mask.py",
+      "template": false
+    },
+    "tools/test_underwater_player_shadow.py": {
+      "source": "src/platform/iris-optifine/tools/test_underwater_player_shadow.py",
+      "template": false
+    },
+    "tools/test_vegetation_lighting.py": {
+      "source": "src/platform/iris/tools/test_vegetation_lighting.py",
+      "template": false
+    },
+    "tools/test_water_entities.py": {
+      "source": "src/platform/iris-optifine/tools/test_water_entities.py",
+      "template": false
+    },
+    "tools/test_water_update.py": {
+      "source": "src/platform/iris-optifine/tools/test_water_update.py",
+      "template": false
+    },
+    "tools/validate.py": {
+      "source": "src/platform/iris/tools/validate.py",
+      "template": false
+    },
+    "underwater-mask-test-results.json": {
+      "source": "src/platform/iris-optifine/underwater-mask-test-results.json",
+      "template": false
+    },
+    "underwater-player-shadow-test-results.json": {
+      "source": "src/platform/iris-optifine/underwater-player-shadow-test-results.json",
+      "template": false
+    },
+    "validation-results.json": {
+      "source": "src/platform/iris/validation-results.json",
+      "template": false
+    },
+    "vegetation-lighting-test-results.json": {
+      "source": "src/platform/iris/vegetation-lighting-test-results.json",
+      "template": false
+    },
+    "water-entity-test-results.json": {
+      "source": "src/platform/iris-optifine/water-entity-test-results.json",
+      "template": false
+    },
+    "water-update-test-results.json": {
+      "source": "src/platform/iris-optifine/water-update-test-results.json",
+      "template": false
+    },
+    "shaders/lib/cloud_volume.fsh": {
+      "source": "src/platform/iris-macos/shaders/lib/cloud_volume.fsh",
+      "template": false
+    },
+    "shaders/lib/ray_volume.fsh": {
+      "source": "src/platform/iris-macos/shaders/lib/ray_volume.fsh",
+      "template": false
+    },
+    "shaders/lib/volume_resolve.glsl": {
+      "source": "src/platform/iris-macos/shaders/lib/volume_resolve.glsl",
+      "template": false
+    },
+    "shaders/deferred1.fsh": {
+      "source": "src/platform/iris-macos/shaders/deferred1.fsh",
+      "template": false
+    },
+    "shaders/deferred1.vsh": {
+      "source": "src/platform/iris-macos/shaders/deferred1.vsh",
+      "template": false
+    },
+    "shaders/composite4.fsh": {
+      "source": "src/platform/iris-macos/shaders/composite4.fsh",
+      "template": false
+    },
+    "shaders/composite4.vsh": {
+      "source": "src/platform/iris-macos/shaders/composite4.vsh",
+      "template": false
+    }
+  }
+}

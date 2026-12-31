@@ -1,0 +1,22 @@
+test_bad_templates_rejected (test_build.BuilderTests.test_bad_templates_rejected) ... ok
+test_capability_change_requires_implementation (test_build.BuilderTests.test_capability_change_requires_implementation) ... ok
+test_collision_rejected (test_build.BuilderTests.test_collision_rejected) ... ok
+test_end_aurora_and_planet_are_shared_without_voxel_leaks (test_build.BuilderTests.test_end_aurora_and_planet_are_shared_without_voxel_leaks) ... ok
+test_explicit_dimension_directories_survive_packaging (test_build.BuilderTests.test_explicit_dimension_directories_survive_packaging) ... ok
+test_include_cycle_rejected (test_build.BuilderTests.test_include_cycle_rejected) ... ok
+test_incompatible_code_rejected (test_build.BuilderTests.test_incompatible_code_rejected) ... ok
+test_macos_aurora_is_in_full_resolution_resolve_pass (test_build.BuilderTests.test_macos_aurora_is_in_full_resolution_resolve_pass) ... ok
+test_missing_include_rejected (test_build.BuilderTests.test_missing_include_rejected) ... ok
+test_new_shared_file_automatically_in_all_variants (test_build.BuilderTests.test_new_shared_file_automatically_in_all_variants) ... ok
+test_only_reviewed_performance_files_change_from_input (test_build.BuilderTests.test_only_reviewed_performance_files_change_from_input) ... ok
+test_previous_file_only_zip_format_is_rejected (test_build.BuilderTests.test_previous_file_only_zip_format_is_rejected) ... ok
+test_reproducible_zip_and_exact_contents (test_build.BuilderTests.test_reproducible_zip_and_exact_contents) ... ok
+test_shared_preset_edits_reach_every_applicable_platform (test_build.BuilderTests.test_shared_preset_edits_reach_every_applicable_platform) ... ok
+test_shared_water_edit_propagates_once (test_build.BuilderTests.test_shared_water_edit_propagates_once) ... ok
+test_unsafe_paths_rejected (test_build.BuilderTests.test_unsafe_paths_rejected) ... ok
+test_zero_weight_water_exit_is_shared (test_build.BuilderTests.test_zero_weight_water_exit_is_shared) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.413s
+
+OK

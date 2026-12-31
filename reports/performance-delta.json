@@ -1,0 +1,52 @@
+{
+  "iris": {
+    "changed_files": [
+      "shaders/lib/distant_clouds.glsl",
+      "shaders/lib/end_volumetrics.glsl",
+      "shaders/lib/final.fsh",
+      "shaders/lib/geometry.fsh",
+      "shaders/lib/light_propagate.glsl",
+      "shaders/lib/lighting.glsl",
+      "shaders/lib/shadows.glsl",
+      "shaders/lib/sunrays.glsl",
+      "shaders/lib/taa.fsh",
+      "shaders/lib/voxel_write.glsl",
+      "shaders/lib/water.glsl",
+      "shaders/shaders.properties"
+    ],
+    "added_files": [],
+    "removed_files": [],
+    "settings_identical": true,
+    "profiles_identical": true,
+    "buffer_format_and_resolution_changes": false
+  },
+  "macos": {
+    "changed_files": [
+      "shaders/lib/distant_clouds.glsl",
+      "shaders/lib/geometry.fsh",
+      "shaders/lib/taa.fsh",
+      "shaders/lib/water.glsl"
+    ],
+    "added_files": [],
+    "removed_files": [],
+    "settings_identical": true,
+    "profiles_identical": true,
+    "buffer_format_and_resolution_changes": false
+  },
+  "optifine": {
+    "changed_files": [
+      "shaders/lib/distant_clouds.glsl",
+      "shaders/lib/final.fsh",
+      "shaders/lib/geometry.fsh",
+      "shaders/lib/lighting.glsl",
+      "shaders/lib/sunrays.glsl",
+      "shaders/lib/taa.fsh",
+      "shaders/lib/water.glsl"
+    ],
+    "added_files": [],
+    "removed_files": [],
+    "settings_identical": true,
+    "profiles_identical": true,
+    "buffer_format_and_resolution_changes": false
+  }
+}

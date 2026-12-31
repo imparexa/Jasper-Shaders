@@ -1,0 +1,535 @@
+{
+  "platform": "iris",
+  "driver": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.2",
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "minecraft_tested": false,
+  "checks": [
+    {
+      "profile": "DEFAULT",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "RAINBOW_OUTLINE_ON",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "LOW",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "MEDIUM",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "HIGH",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "ULTRA",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "EXTREME",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "ORE_LIGHT_OFF",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "ORE_GLOW_OFF",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "GI_ONLY",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "SHADOW_REFERENCE",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "SHADOW_DIAGNOSTIC",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "SHADOW_TEMPORAL_TAA_OFF",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "VOLUMES_NATIVE",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "VOLUMES_CARTOON",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "POST_OFF",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "END_AURORA_OFF",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    },
+    {
+      "profile": "END_AURORA_MAX",
+      "linked_programs": 97,
+      "compiled_stages": 172
+    }
+  ],
+  "disabled_compute_checks": [
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/shadowcomp.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/shadowcomp1.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/shadowcomp2.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/shadowcomp3.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/shadowcomp4.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/shadowcomp5.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world-1/shadowcomp.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world-1/shadowcomp1.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world-1/shadowcomp2.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world-1/shadowcomp3.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world-1/shadowcomp4.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world-1/shadowcomp5.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world1/shadowcomp.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world1/shadowcomp1.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world1/shadowcomp2.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world1/shadowcomp3.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world1/shadowcomp4.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LIGHTING_OFF",
+      "program": "shaders/world1/shadowcomp5.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/shadowcomp.csh",
+      "active_uniforms": [
+        "cameraPosition",
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB",
+        "previousCameraPosition"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/shadowcomp1.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/shadowcomp2.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/shadowcomp3.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/shadowcomp4.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/shadowcomp5.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world-1/shadowcomp.csh",
+      "active_uniforms": [
+        "cameraPosition",
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB",
+        "previousCameraPosition"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world-1/shadowcomp1.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world-1/shadowcomp2.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world-1/shadowcomp3.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world-1/shadowcomp4.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world-1/shadowcomp5.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world1/shadowcomp.csh",
+      "active_uniforms": [
+        "cameraPosition",
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB",
+        "previousCameraPosition"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world1/shadowcomp1.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world1/shadowcomp2.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world1/shadowcomp3.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world1/shadowcomp4.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampA",
+        "lampB"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "LAMPS_ONLY",
+      "program": "shaders/world1/shadowcomp5.csh",
+      "active_uniforms": [
+        "frameCounter",
+        "voxelMaterial",
+        "lampB",
+        "lampA"
+      ],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/shadowcomp.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/shadowcomp1.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/shadowcomp2.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/shadowcomp3.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/shadowcomp4.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/shadowcomp5.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world-1/shadowcomp.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world-1/shadowcomp1.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world-1/shadowcomp2.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world-1/shadowcomp3.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world-1/shadowcomp4.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world-1/shadowcomp5.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world1/shadowcomp.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world1/shadowcomp1.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world1/shadowcomp2.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world1/shadowcomp3.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world1/shadowcomp4.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    },
+    {
+      "profile": "ALL_VOXEL_CONSUMERS_OFF",
+      "program": "shaders/world1/shadowcomp5.csh",
+      "active_uniforms": [],
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "description": "Synthetic GL framebuffer blending of a late scene marker absent from the snapshot. Not an Iris multiplayer test or a test of every entity draw order.",
+  "checks": [
+    {
+      "profile": "LOW",
+      "eye_underwater": false,
+      "late_red_visibility": 0.6628840565681458,
+      "late_blue_visibility": 0.662890613079071
+    },
+    {
+      "profile": "LOW",
+      "eye_underwater": true,
+      "late_red_visibility": 0.7219669818878174,
+      "late_blue_visibility": 0.7219698429107666
+    },
+    {
+      "profile": "HIGH",
+      "eye_underwater": false,
+      "late_red_visibility": 0.6628844738006592,
+      "late_blue_visibility": 0.6628925800323486
+    },
+    {
+      "profile": "HIGH",
+      "eye_underwater": true,
+      "late_red_visibility": 0.7219706773757935,
+      "late_blue_visibility": 0.7219722270965576
+    },
+    {
+      "profile": "ULTRA",
+      "eye_underwater": false,
+      "late_red_visibility": 0.662883996963501,
+      "late_blue_visibility": 0.6628944277763367
+    },
+    {
+      "profile": "ULTRA",
+      "eye_underwater": true,
+      "late_red_visibility": 0.7219669818878174,
+      "late_blue_visibility": 0.7219724059104919
+    }
+  ]
+}
