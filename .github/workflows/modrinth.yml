@@ -27,5 +27,5 @@ jobs:
           test -n "$title"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "$title" -- README.md .github/README.md config/README.md docs/DEVELOPMENT.md shaders/README.md .gitattributes .gitignore LICENSE
+          git commit -m "$title" -- README.md .github/modrinth.md config/README.md docs/DEVELOPMENT.md shaders/README.md .gitattributes .gitignore LICENSE
           git push origin HEAD:main

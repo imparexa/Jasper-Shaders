@@ -61,7 +61,7 @@ def update(text, versions):
 def refresh_labels(version):
     if not re.fullmatch(VERSION, version):
         raise ValueError("Invalid version")
-    for filename in (".github/README.md", "config/README.md", "docs/DEVELOPMENT.md",
+    for filename in (".github/modrinth.md", "config/README.md", "docs/DEVELOPMENT.md",
                      "shaders/README.md", ".gitattributes", ".gitignore", "LICENSE"):
         path = Path(filename)
         label = "Latest Modrinth release: "
