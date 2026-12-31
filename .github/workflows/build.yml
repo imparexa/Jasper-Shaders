@@ -23,5 +23,27 @@ jobs:
           python-version: '3.12'
       - name: Run regression tests
         run: python -m unittest -v
-      - name: Build and verify Iris, macOS and OptiFine
+      - name: Build all editions with the Windows launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call tools\build.bat
+      - name: Build all editions with Python
+        if: runner.os != 'Windows'
         run: python tools/build.py --release
+      - name: Verify the three ZIPs and every packaged checksum
+        shell: python
+        run: |
+          import hashlib
+          import zipfile
+          from pathlib import Path
+
+          packs = sorted(Path('dist').glob('*.zip'))
+          editions = [p.stem.rsplit('-', 1)[1] for p in packs]
+          assert sorted(editions) == ['Iris', 'OptiFine', 'macOS'], editions
+          for pack in packs:
+              with zipfile.ZipFile(pack) as archive:
+                  manifest = archive.read('SHA256SUMS').decode().splitlines()
+                  files = sorted(n for n in archive.namelist() if not n.endswith('/') and n != 'SHA256SUMS')
+                  expected = [hashlib.sha256(archive.read(n)).hexdigest() + '  ' + n for n in files]
+                  assert manifest == expected, pack.name
+                  print(f'{pack.name}: {len(files)} checksums verified')
