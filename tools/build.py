@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Jasper's dependency-free, deterministic multi-platform pack builder (Python 3.9+)."""
+"""Jasper's dependency-free, deterministic multi-platform pack builder (Python 3.9+).
+
+Run python tools/build.py --release from the repository root to build all
+three edition ZIPs in dist/ and refresh their packaged checksums.
+"""
 import argparse
 import hashlib
 import json

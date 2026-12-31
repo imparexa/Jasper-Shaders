@@ -1,4 +1,9 @@
+# Python bytecode
 __pycache__/
 *.pyc
+
+# Generated shader packs
 dist/
+
+# macOS folder metadata
 .DS_Store

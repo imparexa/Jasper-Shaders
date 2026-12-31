@@ -35,7 +35,7 @@ This release adds reflections on ice, gentle plant movement and smoother edges w
 | --- | --- | --- |
 | **Iris · Windows** | Recommended for colored voxel lighting | [Iris v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-Iris.zip) |
 | **Iris · macOS** | Mac preset and colored handheld light | [macOS v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-macOS.zip) |
-| **OptiFine** | Fallback lighting and less frequent updates | See Modrinth
+| **OptiFine** | Fallback lighting and less frequent updates | [See Modrinth](https://modrinth.com/shader/jasper-shaders/versions?l=optifine) |
 
 **Looking for a different version?** Filter by Minecraft version on [Modrinth](https://modrinth.com/shader/jasper-shaders/versions).
 

@@ -2,6 +2,8 @@
 
 [Downloads](../README.md) · [Source map](#source-map) · [Testing](#testing) · [Version history](#version-history)
 
+Compare the [Modrinth versions](https://modrinth.com/shader/jasper-shaders/versions) with the [GitHub releases](https://github.com/imparexa/Jasper-Shaders/releases) when choosing a build to reproduce.
+
 The three editions share one source tree. Changes to a template can affect every edition that uses it. Build all three before comparing results.
 
 ## First build

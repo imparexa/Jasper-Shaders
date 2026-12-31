@@ -8,6 +8,6 @@
 # The Python pack builder and validators still count.
 test_*.py linguist-detectable=false
 
-# Preserve exact shader and configuration bytes on Windows checkouts.
+# Keep shader and configuration bytes identical across platforms for checksum verification.
 shaders/** -text
 config/** -text

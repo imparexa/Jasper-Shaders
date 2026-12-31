@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   build:
+    name: Build and verify (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:

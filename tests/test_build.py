@@ -13,6 +13,10 @@ class BuilderTests(unittest.TestCase):
         cls.configs = {v:json.loads((build.ROOT/'config'/f'{v}.json').read_text()) for v in build.PLATFORMS}
         cls.packs = {v:build.assemble(build.ROOT,c) for v,c in cls.configs.items()}
 
+    def test_unique_release_filenames(self):
+        names = [f"Jasper-Shaders-v{c['version']}-{c['edition']}.zip" for c in self.configs.values()]
+        self.assertEqual(len(names), len(set(names)), names)
+
     def test_only_reviewed_performance_files_change_from_input(self):
         inputs=json.loads((build.ROOT/'docs/reports/performance-input-hashes.json').read_text())
         shared={'shaders/lib/deferred.fsh','shaders/lib/shadow.vsh','shaders/lib/shadow.fsh','shaders/lib/geometry.fsh','shaders/block.properties','shaders/lib/settings.glsl','shaders/shaders.properties'}
