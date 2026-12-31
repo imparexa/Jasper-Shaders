@@ -8,7 +8,7 @@
 <!-- release-badge:end -->
   <a href="https://modrinth.com/shader/jasper-shaders/versions"><img alt="Modrinth downloads" src="https://img.shields.io/modrinth/dt/8gcPgAgn?label=Downloads&amp;color=178556&amp;logo=modrinth&amp;logoColor=white"></a>
   <a href="https://modrinth.com/shader/jasper-shaders/versions"><img alt="Supported Minecraft versions" src="https://img.shields.io/modrinth/game-versions/8gcPgAgn?label=Minecraft&amp;color=557e40"></a>
-  <a href="https://discord.gg/csYfeBDNfJ"><img alt="Jasper Shaders Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FcsYfeBDNfJ%3Fwith_counts%3Dtrue&amp;query=%24.guild.name&amp;label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2"></a>
+  <a href="https://discord.gg/MH8VmZNvJn"><img alt="Jasper Shaders Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FMH8VmZNvJn%3Fwith_counts%3Dtrue&amp;query=%24.guild.name&amp;label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2"></a>
 </p>
 
 <p align="center">
@@ -77,7 +77,7 @@ Jasper Shaders supports NVIDIA graphics and Intel and AMD processors. Intel and 
 
 ## Help and feedback
 
-[Report a bug](https://github.com/imparexa/Jasper-Shaders/issues/new) or [join the Discord](https://discord.gg/csYfeBDNfJ). Include your Minecraft version, shader edition, loader version, graphics card and preset. A screenshot and steps to reproduce the issue help too.
+[Report a bug](https://github.com/imparexa/Jasper-Shaders/issues/new) or [join the Discord](https://discord.gg/MH8VmZNvJn). Include your Minecraft version, shader edition, loader version, graphics card and preset. A screenshot and steps to reproduce the issue help too.
 
 ## Source and licence
 
