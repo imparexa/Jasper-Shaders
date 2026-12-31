@@ -1,0 +1,33 @@
+name: Import Jasper Shaders v1.6.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/main.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the master archive and publish the three editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive=Jasper-Shaders-Master-v1.6.0.zip
+          echo "7b4b959acd9d99b422a7d2ba517af471455f271f2e009683f7306d446d49f779  $archive" | sha256sum -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          source_dir="$RUNNER_TEMP/Jasper-Master"
+          mv "$source_dir/dist" "$RUNNER_TEMP/packs"
+          cp -R "$source_dir/." .
+          git rm "$archive"
+          git add .
+          export GIT_INDEX_FILE="$RUNNER_TEMP/source-index"
+          git add . ':!.github'
+          test "$(git write-tree)" = 0760b2adcf305f982ff536511ca785db10d110ab
+          unset GIT_INDEX_FILE
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish Jasper Shaders v1.6.0 source, build tools and tests'
+          git push origin HEAD:main
+          gh release create v1.6.0 "$RUNNER_TEMP"/packs/*.zip --target "$(git rev-parse HEAD)" --title 'Jasper Shaders v1.6.0' --notes 'Choose Iris for Windows, macOS for Iris on Mac, or OptiFine. Place the selected ZIP in your Minecraft shaderpacks folder and select Jasper Shaders in the shader menu. Leave the ZIP compressed.'
