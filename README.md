@@ -35,16 +35,16 @@ This release adds reflections on ice, gentle plant movement and smoother edges w
 | --- | --- | --- |
 | **Iris · Windows** | Recommended for colored voxel lighting | [Iris v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-Iris.zip) |
 | **Iris · macOS** | Mac preset and colored handheld light | [macOS v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-macOS.zip) |
-| **OptiFine** | Fallback lighting and less frequent updates | [OptiFine v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-OptiFine.zip) |
+| **OptiFine** | Fallback lighting and less frequent updates | See Modrinth
 
 **Looking for a different version?** Filter by Minecraft version on [Modrinth](https://modrinth.com/shader/jasper-shaders/versions).
 
 ## Features
 
-- **Light and shadow** — Torches and glowstone cast colored light on Iris for Windows. Soft daylight shadows give way to clear, playable nights.
-- **Rain and clouds** — Rain leaves a sheen on surfaces. Switch between volumetric clouds and a lighter, more stylized sky.
-- **Water and ice** — Waves catch reflections, sunlight streams underwater and bright ice reflects the landscape around it.
-- **Nether and End** — High contrast brings out the Nether’s glow. A ringed planet and aurora fill the End sky.
+- **Light and shadow** — Torches and glowstone cast colored light on Iris for Windows.
+- **Rain and clouds** — Rain leaves a sheen on surfaces. Switch between volumetric clouds and a lighter cartoony sky.
+- **Water and ice** — Waves catch reflections, sun rays cast underwater and ice reflects around it.
+- **Nether and End** — The nether looks dark and spooky. A planet and aurora in the End sky.
 
 ## Installation
 
@@ -54,12 +54,12 @@ This release adds reflections on ice, gentle plant movement and smoother edges w
 4. Select **Jasper Shaders** and apply your settings.
 
 > [!TIP]
-> Jasper can have a medium to high impact on frame rate. Try a lighter profile in Shader Settings, switch to stylized clouds or disable colored voxel lighting where available.
+> Jasper Shaders can have a medium to high impact on frame rate. Try a lighter profile in Shader Settings, switch to cartoony clouds, turn down ice reflections, or disable colored voxel lighting where available.
 
 <details>
 <summary><strong>Hardware compatibility</strong></summary>
 
-Jasper supports NVIDIA graphics and Intel and AMD processors. Intel and AMD graphics have yet to be confirmed. On Apple hardware, use the macOS edition. Performance and available effects vary by device.
+Jasper Shaders supports NVIDIA graphics and Intel and AMD processors. Intel and AMD graphics have yet to be confirmed. On Apple hardware, use the macOS edition. Performance and available effects vary by device.
 
 </details>
 
