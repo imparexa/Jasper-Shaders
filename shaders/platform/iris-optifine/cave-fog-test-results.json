@@ -1,5 +1,0 @@
-{
-  "tested_in_minecraft": false,
-  "air_fog_and_terrain_independent_of_camera_light": true,
-  "supersedes": "camera-driven cave fog suppression"
-}

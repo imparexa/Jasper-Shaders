@@ -8,22 +8,6 @@
     "compute": false
   },
   "files": {
-    "README.md": {
-      "source": "shaders/platform/macos/README.md",
-      "template": false
-    },
-    "SHA256SUMS": {
-      "source": "shaders/platform/macos/SHA256SUMS",
-      "template": false
-    },
-    "macos-validation-results.json": {
-      "source": "shaders/platform/macos/macos-validation-results.json",
-      "template": false
-    },
-    "profile-validation.json": {
-      "source": "shaders/platform/macos/profile-validation.json",
-      "template": false
-    },
     "shaders/block.properties": {
       "source": "shaders/templates/shaders/block.properties.jpt",
       "template": true
@@ -267,30 +251,6 @@
     "shaders/world1/shadow.vsh": {
       "source": "shaders/templates/shaders/world1/shadow.vsh",
       "template": true
-    },
-    "shadow-options-validation.json": {
-      "source": "shaders/platform/macos/shadow-options-validation.json",
-      "template": false
-    },
-    "shadow-softness-validation.json": {
-      "source": "shaders/platform/macos/shadow-softness-validation.json",
-      "template": false
-    },
-    "synthetic-render-validation.json": {
-      "source": "shaders/platform/macos/synthetic-render-validation.json",
-      "template": false
-    },
-    "tools/build.py": {
-      "source": "shaders/platform/macos/tools/build.py",
-      "template": false
-    },
-    "tools/validate.py": {
-      "source": "shaders/platform/macos/tools/validate.py",
-      "template": false
-    },
-    "tools/validate_macos.py": {
-      "source": "shaders/platform/macos/tools/validate_macos.py",
-      "template": false
     },
     "shaders/lib/end_volumetrics.glsl": {
       "source": "shaders/templates/shaders/lib/end_volumetrics.glsl",

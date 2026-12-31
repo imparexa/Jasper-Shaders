@@ -1,9 +1,0 @@
-{
-  "tested_in_minecraft": false,
-  "geometry_occlusion": true,
-  "blindness": true,
-  "six_directions_finite": true,
-  "world_space_aurora_parallax": true,
-  "animated_aurora": true,
-  "frame_delta_max": 0.00244140625
-}

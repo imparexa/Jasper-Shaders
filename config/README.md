@@ -1,6 +1,6 @@
 # Edition settings
 
-Each JSON file lists the source files and capabilities for one build. The builder uses the version and edition to name the ZIP.
+Each edition file lists the source files and capabilities for one build. The version identifies the source snapshot. Published downloads may be newer.
 
 | Edition | Configuration |
 | --- | --- |
@@ -8,4 +8,4 @@ Each JSON file lists the source files and capabilities for one build. The builde
 | Iris for macOS | [macos.json](macos.json) |
 | OptiFine | [optifine.json](optifine.json) |
 
-[Shared presets](shared-presets.json) control settings across editions. See the [build guide](../docs/DEVELOPMENT.md) for testing instructions.
+[Shared presets](shared-presets.json) control settings across editions. See the [source guide](../docs/DEVELOPMENT.md) for the shader layout.

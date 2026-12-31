@@ -1,9 +1,0 @@
-{
-  "description": "Synthetic OpenGL dark ramp. The 8-bit fixture models premature scene quantization; it does not measure actual Iris allocation on the user GPU.",
-  "symbolic_format_declarations_checked": true,
-  "absolute_black_preserved": true,
-  "neutral_shadows_remain_neutral": true,
-  "smooth_dark_ramp_levels": 131,
-  "simulated_8bit_dark_ramp_levels": 12,
-  "monotonic_within_dither_tolerance": true
-}
