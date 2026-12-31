@@ -1,0 +1,101 @@
+name: Verify and apply shader layout
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build.yml']
+permissions:
+  contents: write
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Compare all editions before publishing
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 7322452412c16939462197f53a81c5f9c78cdfd0
+          python3 build.py --release
+          mv dist "$RUNNER_TEMP/original"
+          python3 - <<'PYTHON'
+          from pathlib import Path as P
+          import re
+          for name in ['docs','tests']:
+              P(name).mkdir()
+          for old,new in [('src','shaders'),('baseline','tests/baseline'),('reports','docs/reports'),('DEVELOPMENT.md','docs/DEVELOPMENT.md'),('build.py','tools/build.py'),('build.bat','tools/build.bat')]:
+              P(old).rename(new)
+          for f in P().glob('test_*.py'):
+              f.rename(P('tests')/f)
+          P('tests/__init__.py').write_text('"""Regression tests for the three Jasper editions."""\n')
+          def edit(path,*pairs):
+              p=P(path)
+              text=p.read_bytes().decode()
+              for before,after in pairs:
+                  text=text.replace(before,after)
+              p.write_bytes(text.encode())
+          # Use native extensions for shader templates. Config entries still select rendering.
+          exts=[('.'+ext+'.jpt','.'+ext) for ext in ('glsl','fsh','vsh','csh')]
+          for f in P('shaders/templates').rglob('*.jpt'):
+              if any(f.name.endswith(x) for x,_ in exts):
+                  f.rename(f.with_suffix(''))
+          paths=[('src/','shaders/'),('reports/','docs/reports/'),("'reports'","'docs/reports'"),*exts]
+          for d,pattern in [('config','*.json'),('tests','*.py'),('tools','*.py')]:
+              for f in P(d).glob(pattern):
+                  edit(f,*paths)
+          for f in P('tests').glob('test_*.py'):
+              edit(f,('import build','from tools import build'),('-v test_build','-v tests.test_build'))
+          edit('tools/build.py',('Path(__file__).resolve().parent','Path(__file__).resolve().parents[1]'),("root / 'baseline'","root / 'tests/baseline'"))
+          edit('tools/test_perf2_gpu.py',('sys.path.insert(0,str(ROOT));import build','sys.path.insert(0,str(ROOT))\nfrom tools import build'))
+          edit('tools/validate_gl.py',('Run build.py first','Run python3 tools/build.py first'))
+          edit('tools/build.bat',('cd /d "%~dp0"','cd /d "%~dp0.."'),(' build.py',' tools\\build.py'))
+          edit('docs/DEVELOPMENT.md',('src/','shaders/'),*exts,('](README.md)','](../README.md)'),('Run these commands from the directory containing [build.py](build.py).','Run these commands from the repository root.'),(' build.py',' tools/build.py'),('[build.bat](build.bat)','[tools/build.bat](../tools/build.bat)'),('](shaders/','](../shaders/'),('](config/','](../config/'),('](tools/','](../tools/'),('](baseline)','](../tests/baseline)'),('`reports/','`docs/reports/'),('The builder expands','Shader templates use normal shader extensions. A mapping with `"template": true` tells the builder to process the directives before packaging. The builder expands'))
+          edit('docs/reports/README.md',('](../baseline)','](../../tests/baseline)'),('## Rendering','Older reports use the directory names from the build they describe. The former `src/`, `baseline/` and `reports/` directories now live in `shaders/`, `tests/baseline/` and `docs/reports/`.\n\n## Rendering'))
+          P('.gitattributes').write_text("""# Minecraft shader stages, including compute shaders (.csh also means C shell).
+          *.glsl linguist-language=GLSL
+          *.vsh linguist-language=GLSL
+          *.fsh linguist-language=GLSL
+          *.csh linguist-language=GLSL
+
+          # Keep regression fixtures and test drivers out of the language breakdown.
+          # The Python pack builder and validators still count.
+          test_*.py linguist-detectable=false
+
+          # Preserve exact shader and configuration bytes on Windows checkouts.
+          shaders/** -text
+          config/** -text
+          """)
+          edit('.gitignore',('dist/','dist/\n.DS_Store'))
+          mod='https://modrinth.com/shader/jasper-shaders'
+          repo='https://github.com/imparexa/Jasper-Shaders'
+          badges=[
+          (repo+'/releases/latest','Latest GitHub release','github/v/release/imparexa/Jasper-Shaders?label=Release&color=bc53a3&logo=github'),
+          (mod+'/versions','Modrinth downloads','modrinth/dt/8gcPgAgn?label=Downloads&color=178556&logo=modrinth&logoColor=white'),
+          (mod+'/versions','Supported Minecraft versions','modrinth/game-versions/8gcPgAgn?label=Minecraft&color=557e40'),
+          ('https://discord.gg/csYfeBDNfJ','Jasper Shaders Discord','badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FcsYfeBDNfJ%3Fwith_counts%3Dtrue&query=%24.guild.name&label=Discord&logo=discord&logoColor=white&color=5865F2')]
+          row='<p align="center">\n'+''.join(f'  <a href="{href}"><img alt="{label}" src="https://img.shields.io/{url.replace("&","&amp;")}"></a>\n' for href,label,url in badges)+'</p>\n\n'
+          edit('README.md',('src/','shaders/'),('](DEVELOPMENT.md)','](docs/DEVELOPMENT.md)'),('<p align="center">\n  <strong>',row+'<p align="center">\n  <strong>'),('  <a href="https://discord.gg/csYfeBDNfJ">Discord</a> ·\n',''),('Explore the [shared shaders]', 'For a local build, run `python3 tools/build.py --release` from the repository root or double-click `tools/build.bat` on Windows. The three ZIPs appear in `dist/`.\n\nExplore the [shared shaders]'))
+          PYTHON
+          python3 -m unittest
+          python3 tools/build.py --release
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import os, zipfile
+          original = Path(os.environ["RUNNER_TEMP"]) / "original"
+          packs = sorted(Path("dist").glob("*.zip"))
+          assert len(packs) == 3
+          for pack in packs:
+              with zipfile.ZipFile(original / pack.name) as a, zipfile.ZipFile(pack) as b:
+                  assert a.namelist() == b.namelist()
+                  assert all(a.read(n) == b.read(n) for n in a.namelist())
+                  print(pack.name, "matches the original build")
+          PYTHON
+          git add -A
+          export GIT_INDEX_FILE="$RUNNER_TEMP/layout-index"
+          git add . ':!.github'
+          test "$(git write-tree)" = 5241494776acc60876dde33e008b1822d379df86
+          unset GIT_INDEX_FILE
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Organize shader sources, tools, tests and docs and add live project badges"
+          git push origin HEAD:main
