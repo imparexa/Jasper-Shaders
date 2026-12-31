@@ -81,8 +81,11 @@ def update(text, versions):
         badge = (f'  <a href="{BASE}{item["id"]}"><img alt="Latest Modrinth release" '
                  f'src="https://img.shields.io/badge/Release-v{version}-bc53a3?logo=github"></a>')
         text = replace_block(text, "release-badge", badge)
-        text = replace_block(text, "release-notes", notes_block(item))
         current = version
+    # Keep the previous Windows notes until the matching Windows release is listed.
+    windows = latest.get("Iris")
+    if windows and windows[0] == current:
+        text = replace_block(text, "release-notes", notes_block(windows[1]))
     return text, current if text != original else ""
 
 
