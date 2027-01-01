@@ -7,6 +7,12 @@ from urllib.request import Request, urlopen
 
 PROJECT = "8gcPgAgn"
 BASE = "https://modrinth.com/shader/jasper-shaders/version/"
+# The original 1.6.0 uploads have GitHub mirrors. Reuploads get new IDs.
+MIRROR = "https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/"
+MIRRORS = {
+    "aEBSCaNy": MIRROR + "Jasper-Shaders-v1.6.0-Iris.zip",
+    "QyaDJybS": MIRROR + "Jasper-Shaders-v1.6.0-macOS.zip",
+}
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
 
 
@@ -64,28 +70,34 @@ def update(text, versions):
         if edition not in latest or release_order((version, item)) > release_order(latest[edition]):
             latest[edition] = (version, item)
 
-    heading = "## Download Jasper Shaders "
-    current = re.search(heading + f"({VERSION})", text)[1]
-    for edition, (version, item) in latest.items():
-        url = BASE + item["id"]
-        link = re.search(rf"\[{edition} v({VERSION}) ↗\]\([^)]+\)", text)
-        if not link:
-            raise ValueError(f"Missing download link for {edition}")
-        if number(version) > number(link[1]):
-            text = text.replace(link[0], f"[{edition} v{version} ↗]({url})")
     if not latest:
         return original, ""
-    version, item = max(latest.values(), key=release_order)
-    if number(version) >= number(current):
-        text = text.replace(heading + current, heading + version, 1)
-        badge = (f'  <a href="{BASE}{item["id"]}"><img alt="Latest Modrinth release" '
-                 f'src="https://img.shields.io/badge/Release-v{version}-bc53a3?logo=github"></a>')
-        text = replace_block(text, "release-badge", badge)
-        current = version
-    # Keep the previous Windows notes until the matching Windows release is listed.
+    # Rebuild each target from the listed releases, even after a rollback
+    # or a replacement with the same version number.
+    for edition in ("Iris", "macOS", "OptiFine"):
+        unavailable = f"{edition} unavailable"
+        target = unavailable
+        if edition in latest:
+            version, item = latest[edition]
+            url = MIRRORS.get(item["id"], BASE + item["id"])
+            target = f"[{edition} v{version} ↗]({url})"
+        pattern = rf"(?<=\| )(?:\[{edition} v{VERSION} ↗\]\([^)]+\)|{unavailable})(?= \|)"
+        text, count = re.subn(pattern, lambda _: target, text)
+        if count != 1:
+            raise ValueError(f"Check download link for {edition}")
+
+    heading = "## Download Jasper Shaders "
+    current, item = max(latest.values(), key=release_order)
+    text, count = re.subn(heading + VERSION, heading + current, text)
+    if count != 1:
+        raise ValueError("Check download heading")
+    badge = (f'  <a href="{BASE}{item["id"]}"><img alt="Latest Modrinth release" '
+             f'src="https://img.shields.io/badge/Release-v{current}-bc53a3?logo=github"></a>')
+    text = replace_block(text, "release-badge", badge)
+    # A macOS-first upload keeps the latest available Windows notes.
     windows = latest.get("Iris")
-    if windows and windows[0] == current:
-        text = replace_block(text, "release-notes", notes_block(windows[1]))
+    notes = notes_block(windows[1]) if windows else "Windows release notes unavailable."
+    text = replace_block(text, "release-notes", notes)
     return text, current if text != original else ""
 
 
