@@ -1,5 +1,4 @@
 """Refresh published edition links without changing source versions."""
-import html
 import json
 import re
 from pathlib import Path
@@ -18,19 +17,6 @@ VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
 
 def number(value):
     return tuple(map(int, value.split(".")))
-
-
-def notes_block(item):
-    # Keep paragraphs and bullets, without embedding remote HTML or images.
-    lines = []
-    for line in (item.get("changelog") or "").strip().splitlines():
-        line = line.strip()
-        bullet = line.startswith(("- ", "* ", "+ "))
-        value = html.escape(line[2:] if bullet else line, quote=False)
-        value = re.sub(r"([\\\x60*_{}\[\]()#+!|~-])", r"\\\1", value)
-        lines.append(("- " if bullet else "") + value)
-    link = f"[Read the release notes]({BASE}{item['id']})."
-    return "\n\n".join(filter(None, ["\n".join(lines), link]))
 
 
 def replace_block(text, key, content):
@@ -94,10 +80,12 @@ def update(text, versions):
     badge = (f'  <a href="{BASE}{item["id"]}"><img alt="Latest Modrinth release" '
              f'src="https://img.shields.io/badge/Release-v{current}-bc53a3?logo=github"></a>')
     text = replace_block(text, "release-badge", badge)
-    # A macOS-first upload keeps the latest available Windows notes.
-    windows = latest.get("Iris")
-    notes = notes_block(windows[1]) if windows else "Windows release notes unavailable."
-    text = replace_block(text, "release-notes", notes)
+    platforms = [label for edition, label in (("Iris", "Windows"), ("macOS", "MacOS"))
+                 if edition in latest and latest[edition][0] == current]
+    summary = f"Jasper Shaders {current}"
+    if platforms:
+        summary += " for Iris on " + " and ".join(platforms)
+    text = replace_block(text, "release-notes", summary + ".")
     return text, current if text != original else ""
 
 

@@ -32,15 +32,7 @@
 ## Download Jasper Shaders 1.6.0
 
 <!-- release-notes:start -->
-Jasper Shaders 1.6.0 for Iris on Windows.
-
-Added:
-
-- Upgraded anti aliasing system \(temporal supersampling\)
-- Subtle leaf and plant sway
-- Reflection to all ice related blocks
-
-[Read the release notes](https://modrinth.com/shader/jasper-shaders/version/aEBSCaNy).
+Jasper Shaders 1.6.0 for Iris on Windows and MacOS.
 <!-- release-notes:end -->
 
 | Edition | What to expect | Download |
