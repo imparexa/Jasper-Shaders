@@ -1,4 +1,4 @@
-# Latest Modrinth release: 1.6.1
+# Latest Modrinth release: 1.6.0
 # Minecraft shader stages
 *.glsl linguist-language=GLSL
 *.vsh linguist-language=GLSL

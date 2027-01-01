@@ -32,4 +32,4 @@ For example, Iris on Windows and macOS both use [iris-macos](../shaders/platform
 | 1.5.7 | Resolved an Iris GLSL keyword conflict in ground mist and End effects. |
 | 1.5.1–1.5.2 | End effects on macOS and OptiFine and an OptiFine packaging fix. |
 
-<!-- Latest Modrinth release: 1.6.1 -->
+<!-- Latest Modrinth release: 1.6.0 -->
