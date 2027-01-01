@@ -8,4 +8,4 @@ For an example, follow the [water shader](templates/shaders/lib/water.glsl) from
 
 The [source map](../docs/DEVELOPMENT.md#source-map) links directly to water, clouds, lighting and other effects.
 
-<!-- Latest Modrinth release: 1.6.0 -->
+<!-- Latest Modrinth release: 1.6.1 -->

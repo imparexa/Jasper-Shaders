@@ -4,7 +4,7 @@
 
 <p align="center">
 <!-- release-badge:start -->
-  <a href="https://modrinth.com/shader/jasper-shaders/version/aEBSCaNy"><img alt="Latest Modrinth release" src="https://img.shields.io/badge/Release-v1.6.0-bc53a3?logo=github"></a>
+  <a href="https://modrinth.com/shader/jasper-shaders/version/5bGXsc9K"><img alt="Latest Modrinth release" src="https://img.shields.io/badge/Release-v1.6.1-bc53a3?logo=github"></a>
 <!-- release-badge:end -->
   <a href="https://modrinth.com/shader/jasper-shaders/versions"><img alt="Modrinth downloads" src="https://img.shields.io/modrinth/dt/8gcPgAgn?label=Downloads&amp;color=178556&amp;logo=modrinth&amp;logoColor=white"></a>
   <a href="https://modrinth.com/shader/jasper-shaders/versions"><img alt="Supported Minecraft versions" src="https://img.shields.io/modrinth/game-versions/8gcPgAgn?label=Minecraft&amp;color=557e40"></a>
@@ -29,23 +29,17 @@
   <a href="https://cdn.modrinth.com/data/8gcPgAgn/images/9623cc016294c6e3c91703b12385609fdc8a23f5.png"><img width="49%" src="https://cdn.modrinth.com/data/8gcPgAgn/images/9623cc016294c6e3c91703b12385609fdc8a23f5.png" alt="Ringed planet in the End"></a>
 </p>
 
-## Download Jasper Shaders 1.6.0
+## Download Jasper Shaders 1.6.1
 
 <!-- release-notes:start -->
-Jasper Shaders 1.6.0 for Iris on Windows.
+this is a test version to see if github syncing works
 
-Added:
-
-- Upgraded anti aliasing system \(temporal supersampling\)
-- Subtle leaf and plant sway
-- Reflection to all ice related blocks
-
-[Read the release notes](https://modrinth.com/shader/jasper-shaders/version/aEBSCaNy).
+[Read the release notes](https://modrinth.com/shader/jasper-shaders/version/5bGXsc9K).
 <!-- release-notes:end -->
 
 | Edition | What to expect | Download |
 | --- | --- | --- |
-| **Iris · Windows** | Recommended for colored voxel lighting | [Iris v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-Iris.zip) |
+| **Iris · Windows** | Recommended for colored voxel lighting | [Iris v1.6.1 ↗](https://modrinth.com/shader/jasper-shaders/version/5bGXsc9K) |
 | **Iris · macOS** | Mac preset and colored handheld light | [macOS v1.6.0 ↗](https://github.com/imparexa/Jasper-Shaders/releases/download/v1.6.0/Jasper-Shaders-v1.6.0-macOS.zip) |
 | **OptiFine** | Fallback lighting and less frequent updates | [OptiFine v1.5.6 ↗](https://modrinth.com/shader/jasper-shaders/version/f9Fw7GBU) |
 
